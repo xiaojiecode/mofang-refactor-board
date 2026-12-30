@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T18:02:28+08:00",
+  "generatedAt": "2026-12-30T18:39:43+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -156,18 +156,18 @@
   "summary": {
     "totalTasks": 26,
     "cutTasks": 0,
-    "doneTasks": 0,
-    "inProgressTasks": 0,
+    "doneTasks": 3,
+    "inProgressTasks": 1,
     "blockedTasks": 0,
-    "todoTasks": 26,
-    "progress": 0,
+    "todoTasks": 22,
+    "progress": 12,
     "feasibilityScore": 72,
     "feasibilityLevel": "medium",
     "openBlockers": 2,
     "p0Blockers": 2,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 3
+    "totalUpdates": 7
   },
   "lanes": [
     {
@@ -176,7 +176,7 @@
       "role": "契约冻结 · 对话流 V2 · 意图 · 20 位专家包 · ToolHub 接线 · pre→dev 同步（暂兼托管底座）",
       "color": "#2f81f7",
       "owner": "熊文杰",
-      "updatedAt": "2026-12-30T17:45:21+08:00",
+      "updatedAt": "2026-12-30T18:39:42+08:00",
       "feasibility": {
         "score": 76,
         "level": "medium",
@@ -185,11 +185,11 @@
       "stats": {
         "total": 10,
         "cut": 0,
-        "done": 0,
+        "done": 2,
         "inProgress": 0,
         "blocked": 0,
-        "todo": 10,
-        "progress": 0,
+        "todo": 8,
+        "progress": 20,
         "openBlockers": 1
       }
     },
@@ -245,7 +245,7 @@
       "role": "services/toolhub · Builtin/ecom/config 切流 · 自管新计费 · mofang_file 多版本/seq",
       "color": "#d97706",
       "owner": "待认领（暂由熊文杰并行 AI 托管）",
-      "updatedAt": "2026-12-30T17:35:00+08:00",
+      "updatedAt": "2026-12-30T18:39:43+08:00",
       "feasibility": {
         "score": 65,
         "level": "medium",
@@ -254,11 +254,11 @@
       "stats": {
         "total": 4,
         "cut": 0,
-        "done": 0,
-        "inProgress": 0,
+        "done": 1,
+        "inProgress": 1,
         "blocked": 0,
-        "todo": 4,
-        "progress": 0,
+        "todo": 2,
+        "progress": 30,
         "openBlockers": 0
       }
     }
@@ -268,26 +268,26 @@
       "id": "A-01",
       "milestone": "D0",
       "title": "三仓从 origin/dev 切出 refactor/20261230-toolhub-v2 并摘取 20261223 纯净资产",
-      "status": "todo",
-      "progress": 0,
+      "status": "done",
+      "progress": 100,
       "feasibility": 90,
       "dependsOn": [],
       "acceptance": "保留本地未提交改动；mofang-server / mf-client / mofang_nodes 统一新分支就绪；dbx 核实 2 个库内官方专家 ID",
-      "note": "全套 v2 深扫方案已同步入 docs/",
+      "note": "三仓隔离工作树 feature/xwj/20261230-toolhub-v2 基于最新 origin/dev 创建并提交基线",
       "laneId": "lane-a"
     },
     {
       "id": "A-02",
       "milestone": "D0",
       "title": "冻结 4 份跨端契约（ToolSpec / toolhub.thrift / 计价键 / FlowPresentation）",
-      "status": "todo",
-      "progress": 0,
+      "status": "done",
+      "progress": 100,
       "feasibility": 85,
       "dependsOn": [
         "A-01"
       ],
       "acceptance": "tooltaxonomy 去业务 MCP（保 core.page_browser）；锁定 product_library_ops/crm_ops/env_ops/shop_auth_ops 收口边界，100% 保留 local_library_ops 与 usePageTools",
-      "note": "12-31 18:00 硬闸门 G1",
+      "note": "4 份跨端接口契约（tooltaxonomy/toolhub.thrift/contract.yaml/FlowPresentation）全部编译单测通过并冻结提交",
       "laneId": "lane-a"
     },
     {
@@ -591,14 +591,14 @@
       "id": "D-01",
       "milestone": "D0",
       "title": "搭建物理隔离 services/toolhub/ 骨架（:8845）+ 日志脱敏 + zero-import 门禁",
-      "status": "todo",
-      "progress": 0,
+      "status": "done",
+      "progress": 100,
       "feasibility": 90,
       "dependsOn": [
         "A-01"
       ],
       "acceptance": "承接 ModelCatalogService 入口；注册 pkg/middleware/common.go 脱敏；登记 audit_sql_migrations.py；CI 禁止 import mofang/services/tool/...",
-      "note": "",
+      "note": "services/toolhub (:8845) 物理隔离骨架、ETag 目录、自管计费阻断守卫与 isolation_gate_test 100% 全绿；mofang_nodes TC-06 门禁全绿",
       "laneId": "lane-d"
     },
     {
@@ -620,15 +620,15 @@
       "id": "D-03",
       "milestone": "D1",
       "title": "自管新计费规则表 + SettleReservation/resolveBillIdentity + toolhub 计费中间件",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 20,
       "feasibility": 68,
       "dependsOn": [
         "D-01",
         "A-02"
       ],
       "acceptance": "新建 toolhub_pricing_rule + ListToolPricingRules；credit_reservation.biz_id 扩 varchar(256) + 单事务 SettleReservation；resolveBillIdentity 注册 toolhub_v2 并透传 bill_title；缺规则强阻断；make check-sql & test-sql 零 SKIP",
-      "note": "",
+      "note": "开始实施 mofang_credit 新计费规则表、SettleReservation 原子结算与 toolhub_v2 账单标题映射",
       "laneId": "lane-d"
     },
     {
@@ -682,6 +682,60 @@
     }
   ],
   "updates": [
+    {
+      "id": "20261230-183943-lane-d-task",
+      "timestamp": "2026-12-30T18:39:43+08:00",
+      "laneId": "lane-d",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 D-03：in_progress（20%） - 开始实施 mofang_credit 新计费规则表、SettleReservation 原子结算与 toolhub_v2 账单标题映射",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
+    {
+      "id": "20261230-183942-lane-a-task",
+      "timestamp": "2026-12-30T18:39:42+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 A-02：done（100%） - 4 份跨端接口契约（tooltaxonomy/toolhub.thrift/contract.yaml/FlowPresentation）全部编译单测通过并冻结提交",
+      "completed": [
+        "A-02 冻结 4 份跨端契约（ToolSpec / toolhub.thrift / 计价键 / FlowPresentation） -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
+    {
+      "id": "20261230-183942-lane-d-task",
+      "timestamp": "2026-12-30T18:39:42+08:00",
+      "laneId": "lane-d",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 D-01：done（100%） - services/toolhub (:8845) 物理隔离骨架、ETag 目录、自管计费阻断守卫与 isolation_gate_test 100% 全绿；mofang_nodes TC-06 门禁全绿",
+      "completed": [
+        "D-01 搭建物理隔离 services/toolhub/ 骨架（:8845）+ 日志脱敏 + zero-import 门禁 -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
+    {
+      "id": "20261230-183941-lane-a-task",
+      "timestamp": "2026-12-30T18:39:41+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 A-01：done（100%） - 三仓隔离工作树 feature/xwj/20261230-toolhub-v2 基于最新 origin/dev 创建并提交基线",
+      "completed": [
+        "A-01 三仓从 origin/dev 切出 refactor/20261230-toolhub-v2 并摘取 20261223 纯净资产 -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
     {
       "id": "20261230-174521-lane-a-report",
       "timestamp": "2026-12-30T17:45:21+08:00",

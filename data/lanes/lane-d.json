@@ -1,7 +1,7 @@
 {
   "laneId": "lane-d",
   "owner": "待认领（暂由熊文杰并行 AI 托管）",
-  "updatedAt": "2026-12-30T17:35:00+08:00",
+  "updatedAt": "2026-12-30T18:39:43+08:00",
   "feasibility": {
     "score": 65,
     "level": "medium",
@@ -12,12 +12,14 @@
       "id": "D-01",
       "milestone": "D0",
       "title": "搭建物理隔离 services/toolhub/ 骨架（:8845）+ 日志脱敏 + zero-import 门禁",
-      "status": "todo",
-      "progress": 0,
+      "status": "done",
+      "progress": 100,
       "feasibility": 90,
-      "dependsOn": ["A-01"],
+      "dependsOn": [
+        "A-01"
+      ],
       "acceptance": "承接 ModelCatalogService 入口；注册 pkg/middleware/common.go 脱敏；登记 audit_sql_migrations.py；CI 禁止 import mofang/services/tool/...",
-      "note": ""
+      "note": "services/toolhub (:8845) 物理隔离骨架、ETag 目录、自管计费阻断守卫与 isolation_gate_test 100% 全绿；mofang_nodes TC-06 门禁全绿"
     },
     {
       "id": "D-02",
@@ -26,7 +28,10 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 65,
-      "dependsOn": ["D-01", "A-02"],
+      "dependsOn": [
+        "D-01",
+        "A-02"
+      ],
       "acceptance": "剥空串/siteFormat/复合合账；Builtin 覆盖 ERP(商品库/经营看板/TikTok价卡/三级类目字典)、CRM 15工具+退订拦截、ecom桥接、套图多步编排、合规导出投影；解除 config expert/tool_catalog.go 旧表死锁并切换 services/ecom",
       "note": ""
     },
@@ -34,12 +39,15 @@
       "id": "D-03",
       "milestone": "D1",
       "title": "自管新计费规则表 + SettleReservation/resolveBillIdentity + toolhub 计费中间件",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 20,
       "feasibility": 68,
-      "dependsOn": ["D-01", "A-02"],
+      "dependsOn": [
+        "D-01",
+        "A-02"
+      ],
       "acceptance": "新建 toolhub_pricing_rule + ListToolPricingRules；credit_reservation.biz_id 扩 varchar(256) + 单事务 SettleReservation；resolveBillIdentity 注册 toolhub_v2 并透传 bill_title；缺规则强阻断；make check-sql & test-sql 零 SKIP",
-      "note": ""
+      "note": "开始实施 mofang_credit 新计费规则表、SettleReservation 原子结算与 toolhub_v2 账单标题映射"
     },
     {
       "id": "D-04",
@@ -48,7 +56,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 75,
-      "dependsOn": ["A-02"],
+      "dependsOn": [
+        "A-02"
+      ],
       "acceptance": "mofang_file.file 部分唯一索引含分区键 (workspace_id, asset_group_id) 且补齐 schema_pg_test.go 分区基表测试；services/cloud 快照支持 seq 单调校验与缺序拉取",
       "note": ""
     }

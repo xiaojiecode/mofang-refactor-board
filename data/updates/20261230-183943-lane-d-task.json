@@ -1,0 +1,12 @@
+{
+  "id": "20261230-183943-lane-d-task",
+  "timestamp": "2026-12-30T18:39:43+08:00",
+  "laneId": "lane-d",
+  "author": "熊文杰",
+  "kind": "task",
+  "summary": "更新任务 D-03：in_progress（20%） - 开始实施 mofang_credit 新计费规则表、SettleReservation 原子结算与 toolhub_v2 账单标题映射",
+  "completed": [],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": []
+}
