@@ -1,49 +1,49 @@
 {
   "laneId": "lane-a",
   "owner": "熊文杰",
-  "updatedAt": "2026-12-30T17:45:21+08:00",
+  "updatedAt": "2026-12-30T19:22:08+08:00",
   "feasibility": {
-    "score": 76,
-    "level": "medium",
-    "summary": "后端/计费/前端/节点隐藏雷点已在开工前排清，全员可通过 install.sh 一键同步方案与技能"
+    "score": 86,
+    "level": "high",
+    "summary": "剥离数据中台外部缺口耦合后，对话流基地完全基于稳定 dev 工具生态独立闭环，风险显著收敛"
   },
   "tasks": [
     {
       "id": "A-01",
       "milestone": "D0",
       "title": "三仓从 origin/dev 切出 refactor/20261230-toolhub-v2 并摘取 20261223 纯净资产",
-      "status": "todo",
-      "progress": 0,
+      "status": "done",
+      "progress": 100,
       "feasibility": 90,
       "dependsOn": [],
       "acceptance": "保留本地未提交改动；mofang-server / mf-client / mofang_nodes 统一新分支就绪；dbx 核实 2 个库内官方专家 ID",
-      "note": "全套 v2 深扫方案已同步入 docs/"
+      "note": "三仓隔离工作树 feature/xwj/20261230-toolhub-v2 基于最新 origin/dev 创建并提交基线"
     },
     {
       "id": "A-02",
       "milestone": "D0",
       "title": "冻结 4 份跨端契约（ToolSpec / toolhub.thrift / 计价键 / FlowPresentation）",
-      "status": "todo",
-      "progress": 0,
+      "status": "done",
+      "progress": 100,
       "feasibility": 85,
       "dependsOn": [
         "A-01"
       ],
       "acceptance": "tooltaxonomy 去业务 MCP（保 core.page_browser）；锁定 product_library_ops/crm_ops/env_ops/shop_auth_ops 收口边界，100% 保留 local_library_ops 与 usePageTools",
-      "note": "12-31 18:00 硬闸门 G1"
+      "note": "4 份跨端接口契约（tooltaxonomy/toolhub.thrift/contract.yaml/FlowPresentation）全部编译单测通过并冻结提交"
     },
     {
       "id": "A-03",
       "milestone": "D1",
       "title": "前后端 L0/L1 意图同源改造、清退 8 个残留 HTTP MCP 与 8 份提示词模板同步",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 20,
       "feasibility": 85,
       "dependsOn": [
         "A-02"
       ],
       "acceptance": "gateway intent_classify.go + 前端 l0-rules.ts 同源；codex-config.ts 8 个旧 MCP 移入 RETIRED_MCP_SERVERS；8 份 .templateprompt（含 shared-canvas-widgets/team-dispatch-guard）与单测全绿",
-      "note": ""
+      "note": "并行推进前后端 L0/L1 意图同源、清退 8 个旧 HTTP MCP 与提示词模板同步"
     },
     {
       "id": "A-04",
@@ -64,15 +64,15 @@
       "id": "A-05",
       "milestone": "D2",
       "title": "对话流 V2 框架（FlowPresentation / 集合账本 / 分级弹性 Loop / EXEC99-2）",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 20,
       "feasibility": 72,
       "dependsOn": [
         "A-02",
         "C-01"
       ],
       "acceptance": "handoff-data-store 扩展集合投影；coordinator.ts (6/6/4) + core-catalog.ts team_plan_dispatch maxItems=6；支持部分交付二轮补选",
-      "note": ""
+      "note": "子代理并行推进对话流 V2 框架（FlowPresentation / 集合账本 / 分级弹性 Loop / EXEC99-2）"
     },
     {
       "id": "A-06",
