@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T18:49:52+08:00",
+  "generatedAt": "2026-12-30T19:07:30+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -156,18 +156,18 @@
   "summary": {
     "totalTasks": 26,
     "cutTasks": 0,
-    "doneTasks": 4,
-    "inProgressTasks": 1,
+    "doneTasks": 5,
+    "inProgressTasks": 5,
     "blockedTasks": 0,
-    "todoTasks": 21,
-    "progress": 16,
+    "todoTasks": 16,
+    "progress": 24,
     "feasibilityScore": 72,
     "feasibilityLevel": "medium",
     "openBlockers": 2,
     "p0Blockers": 2,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 9
+    "totalUpdates": 14
   },
   "lanes": [
     {
@@ -176,7 +176,7 @@
       "role": "契约冻结 · 对话流 V2 · 意图 · 20 位专家包 · ToolHub 接线 · pre→dev 同步（暂兼托管底座）",
       "color": "#2f81f7",
       "owner": "熊文杰",
-      "updatedAt": "2026-12-30T18:39:42+08:00",
+      "updatedAt": "2026-12-30T19:07:29+08:00",
       "feasibility": {
         "score": 76,
         "level": "medium",
@@ -186,10 +186,10 @@
         "total": 10,
         "cut": 0,
         "done": 2,
-        "inProgress": 0,
+        "inProgress": 2,
         "blocked": 0,
-        "todo": 8,
-        "progress": 20,
+        "todo": 6,
+        "progress": 24,
         "openBlockers": 1
       }
     },
@@ -222,7 +222,7 @@
       "role": "card-kit 统一收口 · V2 新积木 · v099 白名单清理 · 暗色/窄屏/焦点/老会话验收",
       "color": "#8250df",
       "owner": "时忻序",
-      "updatedAt": "2026-12-30T17:35:00+08:00",
+      "updatedAt": "2026-12-30T19:07:29+08:00",
       "feasibility": {
         "score": 82,
         "level": "high",
@@ -232,10 +232,10 @@
         "total": 5,
         "cut": 0,
         "done": 0,
-        "inProgress": 0,
+        "inProgress": 2,
         "blocked": 0,
-        "todo": 5,
-        "progress": 0,
+        "todo": 3,
+        "progress": 14,
         "openBlockers": 0
       }
     },
@@ -245,7 +245,7 @@
       "role": "services/toolhub · Builtin/ecom/config 切流 · 自管新计费 · mofang_file 多版本/seq",
       "color": "#d97706",
       "owner": "待认领（暂由熊文杰并行 AI 托管）",
-      "updatedAt": "2026-12-30T18:49:52+08:00",
+      "updatedAt": "2026-12-30T19:07:30+08:00",
       "feasibility": {
         "score": 65,
         "level": "medium",
@@ -254,11 +254,11 @@
       "stats": {
         "total": 4,
         "cut": 0,
-        "done": 2,
+        "done": 3,
         "inProgress": 1,
         "blocked": 0,
-        "todo": 1,
-        "progress": 55,
+        "todo": 0,
+        "progress": 80,
         "openBlockers": 0
       }
     }
@@ -294,14 +294,14 @@
       "id": "A-03",
       "milestone": "D1",
       "title": "前后端 L0/L1 意图同源改造、清退 8 个残留 HTTP MCP 与 8 份提示词模板同步",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 20,
       "feasibility": 85,
       "dependsOn": [
         "A-02"
       ],
       "acceptance": "gateway intent_classify.go + 前端 l0-rules.ts 同源；codex-config.ts 8 个旧 MCP 移入 RETIRED_MCP_SERVERS；8 份 .templateprompt（含 shared-canvas-widgets/team-dispatch-guard）与单测全绿",
-      "note": "",
+      "note": "并行推进前后端 L0/L1 意图同源、清退 8 个旧 HTTP MCP 与提示词模板同步",
       "laneId": "lane-a"
     },
     {
@@ -324,15 +324,15 @@
       "id": "A-05",
       "milestone": "D2",
       "title": "对话流 V2 框架（FlowPresentation / 集合账本 / 分级弹性 Loop / EXEC99-2）",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 20,
       "feasibility": 72,
       "dependsOn": [
         "A-02",
         "C-01"
       ],
       "acceptance": "handoff-data-store 扩展集合投影；coordinator.ts (6/6/4) + core-catalog.ts team_plan_dispatch maxItems=6；支持部分交付二轮补选",
-      "note": "",
+      "note": "子代理并行推进对话流 V2 框架（FlowPresentation / 集合账本 / 分级弹性 Loop / EXEC99-2）",
       "laneId": "lane-a"
     },
     {
@@ -521,26 +521,26 @@
       "id": "C-01",
       "milestone": "D0",
       "title": "对齐 FlowPresentation props、card-kit 3+1 目录收口清单与 v099 白名单",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 50,
       "feasibility": 90,
       "dependsOn": [],
       "acceptance": "确认 TeamCard*（16 文件）替换范围与 card-host/v099/ 13 个可删旧卡白名单（明确保护 business-data 共享图表与 report-* 图文报告引擎）",
-      "note": "详见 docs/chat-v2-spec.md 第 00 节源码映射表",
+      "note": "子代理并行推进 card-kit 目录收口与 v099 白名单对齐",
       "laneId": "lane-c"
     },
     {
       "id": "C-02",
       "milestone": "D1",
       "title": "card-kit 主体收口（行内协作区/状态栏联动/单专家无框 + message.tsx 与右栏回看修复）",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 20,
       "feasibility": 85,
       "dependsOn": [
         "C-01"
       ],
       "acceptance": "解除 message.tsx teamAbsorbsReply 吞主回复；修复 output-subagent-workspace.tsx 终态自动关页签；本地 mock 态全部可交互预览",
-      "note": "",
+      "note": "子代理并行推进 card-kit 行内协作区、单专家无框、message.tsx 与右栏回看修复",
       "laneId": "lane-c"
     },
     {
@@ -605,15 +605,15 @@
       "id": "D-02",
       "milestone": "D1",
       "title": "toolhub 中台同步索引 + Builtin 全套重写 + services/config 与 services/ecom 切流",
-      "status": "in_progress",
-      "progress": 20,
+      "status": "done",
+      "progress": 100,
       "feasibility": 65,
       "dependsOn": [
         "D-01",
         "A-02"
       ],
       "acceptance": "剥空串/siteFormat/复合合账；Builtin 覆盖 ERP(商品库/经营看板/TikTok价卡/三级类目字典)、CRM 15工具+退订拦截、ecom桥接、套图多步编排、合规导出投影；解除 config expert/tool_catalog.go 旧表死锁并切换 services/ecom",
-      "note": "开始实施 services/toolhub 数据中台执行客户端、Builtin 适配层及 config/ecom/gateway 切流",
+      "note": "完成 services/toolhub 数据中台 V2 客户端、20 项第一方 Builtin 目录（含 CRM 退订拦截与 TikTok/Amazon 物流价卡）、复合分项合账执行器，并打通 config/ecom/gateway (/v1/client/tools/{catalog,search,call}) 切流与 zero-import 门禁",
       "laneId": "lane-d"
     },
     {
@@ -635,14 +635,14 @@
       "id": "D-04",
       "milestone": "D2",
       "title": "mofang_file 分区表素材多版本（is_primary）与 mf_clond 快照 seq 接口",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 20,
       "feasibility": 75,
       "dependsOn": [
         "A-02"
       ],
       "acceptance": "mofang_file.file 部分唯一索引含分区键 (workspace_id, asset_group_id) 且补齐 schema_pg_test.go 分区基表测试；services/cloud 快照支持 seq 单调校验与缺序拉取",
-      "note": "",
+      "note": "子代理并行推进 mofang_file 分区表素材多版本与 mf_clond 快照 seq 接口",
       "laneId": "lane-d"
     }
   ],
@@ -682,6 +682,68 @@
     }
   ],
   "updates": [
+    {
+      "id": "20261230-190730-lane-d-task",
+      "timestamp": "2026-12-30T19:07:30+08:00",
+      "laneId": "lane-d",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 D-04：in_progress（20%） - 子代理并行推进 mofang_file 分区表素材多版本与 mf_clond 快照 seq 接口",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
+    {
+      "id": "20261230-190729-lane-a-task",
+      "timestamp": "2026-12-30T19:07:29+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 A-05：in_progress（20%） - 子代理并行推进对话流 V2 框架（FlowPresentation / 集合账本 / 分级弹性 Loop / EXEC99-2）",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
+    {
+      "id": "20261230-190729-lane-c-task",
+      "timestamp": "2026-12-30T19:07:29+08:00",
+      "laneId": "lane-c",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 C-02：in_progress（20%） - 子代理并行推进 card-kit 行内协作区、单专家无框、message.tsx 与右栏回看修复",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
+    {
+      "id": "20261230-190728-lane-a-task",
+      "timestamp": "2026-12-30T19:07:28+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 A-03：in_progress（20%） - 并行推进前后端 L0/L1 意图同源、清退 8 个旧 HTTP MCP 与提示词模板同步",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
+    {
+      "id": "20261230-190728-lane-d-task",
+      "timestamp": "2026-12-30T19:07:28+08:00",
+      "laneId": "lane-d",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 D-02：done（100%） - 完成 services/toolhub 数据中台 V2 客户端、20 项第一方 Builtin 目录（含 CRM 退订拦截与 TikTok/Amazon 物流价卡）、复合分项合账执行器，并打通 config/ecom/gateway (/v1/client/tools/{catalog,search,call}) 切流与 zero-import 门禁",
+      "completed": [
+        "D-02 toolhub 中台同步索引 + Builtin 全套重写 + services/config 与 services/ecom 切流 -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
     {
       "id": "20261230-184952-lane-d-task",
       "timestamp": "2026-12-30T18:49:52+08:00",

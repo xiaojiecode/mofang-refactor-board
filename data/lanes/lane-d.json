@@ -1,7 +1,7 @@
 {
   "laneId": "lane-d",
   "owner": "待认领（暂由熊文杰并行 AI 托管）",
-  "updatedAt": "2026-12-30T18:49:52+08:00",
+  "updatedAt": "2026-12-30T19:07:30+08:00",
   "feasibility": {
     "score": 65,
     "level": "medium",
@@ -25,15 +25,15 @@
       "id": "D-02",
       "milestone": "D1",
       "title": "toolhub 中台同步索引 + Builtin 全套重写 + services/config 与 services/ecom 切流",
-      "status": "in_progress",
-      "progress": 20,
+      "status": "done",
+      "progress": 100,
       "feasibility": 65,
       "dependsOn": [
         "D-01",
         "A-02"
       ],
       "acceptance": "剥空串/siteFormat/复合合账；Builtin 覆盖 ERP(商品库/经营看板/TikTok价卡/三级类目字典)、CRM 15工具+退订拦截、ecom桥接、套图多步编排、合规导出投影；解除 config expert/tool_catalog.go 旧表死锁并切换 services/ecom",
-      "note": "开始实施 services/toolhub 数据中台执行客户端、Builtin 适配层及 config/ecom/gateway 切流"
+      "note": "完成 services/toolhub 数据中台 V2 客户端、20 项第一方 Builtin 目录（含 CRM 退订拦截与 TikTok/Amazon 物流价卡）、复合分项合账执行器，并打通 config/ecom/gateway (/v1/client/tools/{catalog,search,call}) 切流与 zero-import 门禁"
     },
     {
       "id": "D-03",
@@ -53,14 +53,14 @@
       "id": "D-04",
       "milestone": "D2",
       "title": "mofang_file 分区表素材多版本（is_primary）与 mf_clond 快照 seq 接口",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 20,
       "feasibility": 75,
       "dependsOn": [
         "A-02"
       ],
       "acceptance": "mofang_file.file 部分唯一索引含分区键 (workspace_id, asset_group_id) 且补齐 schema_pg_test.go 分区基表测试；services/cloud 快照支持 seq 单调校验与缺序拉取",
-      "note": ""
+      "note": "子代理并行推进 mofang_file 分区表素材多版本与 mf_clond 快照 seq 接口"
     }
   ],
   "blockers": []
