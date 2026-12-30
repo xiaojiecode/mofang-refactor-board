@@ -27,27 +27,27 @@
 ```mermaid
 flowchart TD
     subgraph Client["客户端 mf-client（对话流 V2 + ToolHub）"]
-        UI["对话流 V2 展示层\nFlowPresentation + card-kit\n单专家无框 / 多专家行内协作区"]
-        Loop["Thin-Shell 运行时\n确定性集合账本 + 分级弹性 Loop\nEXEC99-2 (单轮≤6 / 并发≤4)"]
-        LHub["前端 UnifiedToolHub\nETag 缓存精修快照 + 保留纯客户端工具\n(UI/文件/画布/local_library_ops/usePageTools)"]
-        CM["Code Mode (mofang_data)\n按 ToolSpec.effectMode == 'read' 精确放行"]
+        UI["对话流 V2 展示层<br/>FlowPresentation + card-kit<br/>单专家无框 / 多专家行内协作区"]
+        Loop["Thin-Shell 运行时<br/>确定性集合账本 + 分级弹性 Loop<br/>EXEC99-2 (单轮≤6 / 并发≤4)"]
+        LHub["前端 UnifiedToolHub<br/>ETag 缓存精修快照 + 保留纯客户端工具<br/>(UI/文件/画布/local_library_ops/usePageTools)"]
+        CM["Code Mode (mofang_data)<br/>按 ToolSpec.effectMode == 'read' 精确放行"]
         UI <--> Loop
         Loop --> LHub
         Loop --> CM --> LHub
     end
 
     subgraph GW["gateway 薄代理"]
-        Intent["L1 intent_classify (+ 前端 L0 l0-rules)\n同源读取 tooltaxonomy 域名"]
-        ToolGW["/v1/client/tools/{catalog,search,call}\n+ selection-categories + ai/polish"]
-        ChatGW["对话/快照/资源接口\nmofang_file 多版本 + mf_clond 快照 seq"]
+        Intent["L1 intent_classify (+ 前端 L0 l0-rules)<br/>同源读取 tooltaxonomy 域名"]
+        ToolGW["/v1/client/tools/catalog,search,call<br/>+ selection-categories + ai/polish"]
+        ChatGW["对话/快照/资源接口<br/>mofang_file 多版本 + mf_clond 快照 seq"]
     end
 
     subgraph Toolhub["新建独立微服务 mofang-server/services/toolhub/（物理隔离）"]
-        Catalog["统一工具注册与合并索引\n定时拉取中台全量 + Builtin 目录 + 精修覆盖配置\n+ ModelCatalogService 模型目录同步"]
-        Adapter["内置工具统一封装适配层 (internal/builtin/)\nERP(含商品库/经营看板/价卡) / CRM(15工具+退订拦截)\necom批次桥接 / 多步媒体编排 / 浏览器环境 / 知识库 / OSS / 合规导出"]
-        DPClient["数据中台统一适配层\n定时同步目录 + 变更通知 + 调用执行\n剥空串 / 逐能力 siteFormat / 脱敏 / 用量留档对账"]
-        BillMW["统一计费中间件\n缺规则强阻断 / 入口预检或预冻结\n复合单笔合账 / 透传 bill_title"]
-        Ledger["OperationLedger + 日志脱敏\nunknown 挂起禁重试"]
+        Catalog["统一工具注册与合并索引<br/>定时拉取中台全量 + Builtin 目录 + 精修覆盖配置<br/>+ ModelCatalogService 模型目录同步"]
+        Adapter["内置工具统一封装适配层 (internal/builtin/)<br/>ERP(含商品库/经营看板/价卡) / CRM(15工具+退订拦截)<br/>ecom批次桥接 / 多步媒体编排 / 浏览器环境 / 知识库 / OSS / 合规导出"]
+        DPClient["数据中台统一适配层<br/>定时同步目录 + 变更通知 + 调用执行<br/>剥空串 / 逐能力 siteFormat / 脱敏 / 用量留档对账"]
+        BillMW["统一计费中间件<br/>缺规则强阻断 / 入口预检或预冻结<br/>复合单笔合账 / 透传 bill_title"]
+        Ledger["OperationLedger + 日志脱敏<br/>unknown 挂起禁重试"]
         Catalog --> BillMW
         BillMW --> Adapter
         BillMW --> DPClient
@@ -55,31 +55,31 @@ flowchart TD
     end
 
     subgraph DataPlatform["数据中台（外部能力与模型源）"]
-        DP["全量外部数据 + 原子多模态/AI 模型\n汇率 + 联网搜索 + 原业务 MCP 替代\n三方调用审计与周期对账参考"]
+        DP["全量外部数据 + 原子多模态/AI 模型<br/>汇率 + 联网搜索 + 原业务 MCP 替代<br/>三方调用审计与周期对账参考"]
     end
 
     subgraph UserSvc["services/user (mofang_credit)"]
-        Credit["credit_account / credit_reservation\ncredit_log / credit_bill_summary\n+ ListToolPricingRules / SettleReservation"]
+        Credit["credit_account / credit_reservation<br/>credit_log / credit_bill_summary<br/>+ ListToolPricingRules / SettleReservation"]
     end
 
     subgraph Callers["其它后端调用方（同步切流）"]
-        WFEngine["services/workflow + mofang_nodes\n(24 个正式生产节点)"]
-        EcomSvc["services/ecom\n(电商处理中心批量作业)"]
-        CfgSvc["services/config\n(专家包 toolGrants 目录校验器)"]
+        WFEngine["services/workflow + mofang_nodes<br/>(24 个正式生产节点)"]
+        EcomSvc["services/ecom<br/>(电商处理中心批量作业)"]
+        CfgSvc["services/config<br/>(专家包 toolGrants 目录校验器)"]
     end
 
     subgraph Legacy["老目录 mofang-server/services/tool/（冻结不动）"]
-        Old["vendors/* · upstream/* · dataplatform v1\n切流观察稳定后整体归档下线"]
+        Old["vendors/* · upstream/* · dataplatform v1<br/>切流观察稳定后整体归档下线"]
     end
 
     LHub --> ToolGW --> Catalog
-    Intent -.同源域名.-> Catalog
+    Intent -.->|"同源域名"| Catalog
     UI --> ChatGW
     DPClient --> DP
     BillMW --> Credit
     WFEngine --> Toolhub
     EcomSvc --> Toolhub
-    CfgSvc -.校验目录快照.-> Toolhub
+    CfgSvc -.->|"校验目录快照"| Toolhub
 ```
 
 ### 物理隔离与跨仓硬约束
@@ -216,10 +216,10 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    D0["Day 0 (12-30~12-31)\n契约冻结 + 中台拨测\n[硬闸门 G1]"] --> D12["Day 1~2 (01-04~01-05)\n底座成型 + 全端垂直贯通"]
-    D12 --> D3["Day 3 (01-06 12:00)\n首次全端合拢 + 专家/节点/迁移CLI\n[硬闸门 G2]"]
-    D3 --> D45["Day 4~5 (01-07~01-08)\n双盲评测 + 对账彩排 + pre合入清零"]
-    D45 --> D6["Day 6 (01-09 周六)\n封版冒烟 + G3~G6 签收 -> 切流窗口"]
+    D0["Day 0 (12-30~12-31)<br/>契约冻结 + 中台拨测<br/>(硬闸门 G1)"] --> D12["Day 1~2 (01-04~01-05)<br/>底座成型 + 全端垂直贯通"]
+    D12 --> D3["Day 3 (01-06 12:00)<br/>首次全端合拢 + 专家/节点/迁移CLI<br/>(硬闸门 G2)"]
+    D3 --> D45["Day 4~5 (01-07~01-08)<br/>双盲评测 + 对账彩排 + pre合入清零"]
+    D45 --> D6["Day 6 (01-09 周六)<br/>封版冒烟 + G3~G6 签收 → 切流窗口"]
 ```
 
 | 闸门编号 | 触发节点 | 准出硬标准（不过线不切流） |

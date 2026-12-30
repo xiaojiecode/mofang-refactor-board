@@ -55,14 +55,14 @@
 
 ```mermaid
 flowchart TD
-    S0["T-24h: 禁发新自建专家/工作流\n通知用户维护窗口时间"] --> S1["T-0: 7个受影响PG物理库快照备份\n开启网关维护模式(停写) + 暂停 taskcenter 定时调度"]
-    S1 --> S2["排空在途存量:\n1. Redis asynq credit:report_usage 归零\n2. 核清未决 credit_reservation\n3. 排空/终止在途 mf_workflow_run 与 ecom_job/ecom_batch"]
-    S2 --> S3["执行一次性迁移 CLI:\n1. 建 toolhub 与 toolhub_pricing_rule 表，精确归档旧工具 pricing_rule\n2. mofang_file 分区表回填素材 v1 与主素材索引\n3. 自建专家追加新 expert_version 并推进 catalog revision\n4. 更新 ecom_capability.tool_name 与 tc_task_plan"]
+    S0["T-24h: 禁发新自建专家/工作流<br/>通知用户维护窗口时间"] --> S1["T-0: 7个受影响PG物理库快照备份<br/>开启网关维护模式(停写) + 暂停 taskcenter 定时调度"]
+    S1 --> S2["排空在途存量:<br/>1. Redis asynq credit:report_usage 归零<br/>2. 核清未决 credit_reservation<br/>3. 排空/终止在途 mf_workflow_run 与 ecom_job/ecom_batch"]
+    S2 --> S3["执行一次性迁移 CLI:<br/>1. 建 toolhub 与 toolhub_pricing_rule 表，精确归档旧工具 pricing_rule<br/>2. mofang_file 分区表回填素材 v1 与主素材索引<br/>3. 自建专家追加新 expert_version 并推进 catalog revision<br/>4. 更新 ecom_capability.tool_name 与 tc_task_plan"]
     S3 --> S4["S4 全量一致性硬断言校验"]
     S4 --> S5{"校验是否 100% 通过?"}
-    S5 -->|否| RB["立即执行回滚预案\n(恢复PG快照 + 切回老服务栈 + 恢复定时调度)"]
-    S5 -->|是| S6["按序发布新服务栈:\nservices/user -> services/toolhub -> services/config & services/cloud\n-> services/ecom & services/workflow -> gateway\n-> 发布 20 位官方专家包 + 24 节点 & 13 官方工作流 rollout -> 新版 mf-client"]
-    S6 --> S7["冒烟拨测:\n登录/余额/模型对话计费/tool_search/单次扣费+账单列表展示\nSettleReservation 预冻结退差/Code Mode/对话流 V2/老会话只读/工作流/处理中心"]
+    S5 -->|"否"| RB["立即执行回滚预案<br/>(恢复PG快照 + 切回老服务栈 + 恢复定时调度)"]
+    S5 -->|"是"| S6["按序发布新服务栈:<br/>services/user → services/toolhub → services/config & services/cloud<br/>→ services/ecom & services/workflow → gateway<br/>→ 发布 20 位官方专家包 + 24 节点 & 13 官方工作流 rollout → 新版 mf-client"]
+    S6 --> S7["冒烟拨测:<br/>登录/余额/模型对话计费/tool_search/单次扣费+账单列表展示<br/>SettleReservation 预冻结退差/Code Mode/对话流 V2/老会话只读/工作流/处理中心"]
     S7 --> S8["恢复 taskcenter 调度，解除维护模式，放开流量并盯盘 24h"]
 ```
 

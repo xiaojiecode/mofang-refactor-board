@@ -321,6 +321,8 @@
     .doc-item .dt { font-weight: 600; font-size: 12.5px; color: var(--text); }
     .doc-item .da { font-size: 11px; color: var(--muted); }
     .md-view { font-size: 14px; line-height: 1.65; overflow-x: auto; }
+    .md-view a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .md-view a:hover { text-decoration: underline; }
     .md-view h1 { font-size: 21px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
     .md-view h2 { font-size: 17px; margin: 22px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--border-soft); }
     .md-view h3 { font-size: 15px; margin: 16px 0 8px; }
@@ -349,6 +351,61 @@
     .md-view th { background: var(--surface-2); font-weight: 600; }
     .md-view img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); margin: 8px 0; }
     .md-view hr { border: 0; border-top: 1px solid var(--border-soft); margin: 18px 0; }
+    .md-fig { margin: 14px 0; text-align: center; }
+    .md-fig img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 6px;
+      margin: 0;
+      cursor: zoom-in;
+      box-shadow: var(--shadow);
+    }
+    .md-fig figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .mermaid-wrap {
+      margin: 14px 0;
+      padding: 12px 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      overflow-x: auto;
+    }
+    .mermaid-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .mermaid-stage {
+      text-align: center;
+      overflow-x: auto;
+      cursor: zoom-in;
+      min-height: 48px;
+    }
+    .mermaid-stage svg { max-width: 100%; height: auto; display: inline-block; }
+    .zoom-modal {
+      width: min(1380px, 96vw);
+      max-height: 92vh;
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+    }
+    .zoom-stage {
+      text-align: center;
+      overflow: auto;
+      padding: 12px;
+      background: var(--surface-2);
+      border-radius: 8px;
+    }
+    .zoom-stage img { max-width: 100%; height: auto; background: #ffffff; padding: 8px; border-radius: 8px; }
+    .zoom-stage svg { width: auto; max-width: none; min-width: min(920px, 85vw); height: auto; }
     /* Drawer & Modal */
     .overlay {
       position: fixed;
@@ -532,6 +589,16 @@ python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py tasks --owner 
     </div>
   </div>
 
+  <div class="modal-wrap" id="zoomModal">
+    <div class="zoom-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px;">
+        <strong id="zoomTitle" style="font-size:14px;">图表预览</strong>
+        <button id="closeZoom">关闭预览</button>
+      </div>
+      <div class="zoom-stage" id="zoomStage"></div>
+    </div>
+  </div>
+
   <script>
     const STATUS_LABEL = { todo: '待办', in_progress: '进行中', blocked: '阻塞', done: '已完成', cut: '已裁剪' };
     const FEAS_LABEL = { high: '高 · 稳健', medium: '中 · 可控', at_risk: '偏紧 · 有风险', blocked: '高风险 · 阻塞' };
@@ -546,6 +613,9 @@ python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py tasks --owner 
     function applyTheme(t) {
       document.documentElement.dataset.theme = t;
       try { localStorage.setItem('board_theme', t); } catch {}
+      if (activeTab === 'docs' && el('docContent')) {
+        void renderMermaidBlocks(el('docContent'));
+      }
     }
     applyTheme((() => {
       try { return localStorage.getItem('board_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
@@ -566,7 +636,11 @@ python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py tasks --owner 
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           BOARD = await r.json();
           renderAll();
-          if (location.hash === '#docs') switchTab('docs');
+          if (location.hash.startsWith('#docs')) {
+            const sub = location.hash.split(':')[1];
+            if (sub) activeDocId = sub;
+            switchTab('docs');
+          }
           return;
         } catch (e) { lastErr = e; }
       }
@@ -698,24 +772,126 @@ python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py tasks --owner 
         </div>`).join('');
     }
 
-    function inlineMd(text, docDir) {
-      let s = esc(text);
-      s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
-        const cleanSrc = src.startsWith('./') ? `${docDir}/${src.slice(2)}` : src;
-        return `<img src="${cleanSrc}" alt="${alt}" />`;
+    let mermaidPromise = null;
+    let mermaidSeq = 0;
+
+    function ensureMermaid() {
+      if (window.mermaid) return Promise.resolve(window.mermaid);
+      if (mermaidPromise) return mermaidPromise;
+      const srcs = [
+        './docs/assets/mermaid.min.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.1/mermaid.min.js',
+      ];
+      mermaidPromise = new Promise((resolve, reject) => {
+        let idx = 0;
+        const tryNext = () => {
+          if (idx >= srcs.length) {
+            mermaidPromise = null;
+            reject(new Error('Mermaid 脚本加载失败'));
+            return;
+          }
+          const s = document.createElement('script');
+          s.src = srcs[idx++];
+          s.onload = () => (window.mermaid ? resolve(window.mermaid) : tryNext());
+          s.onerror = tryNext;
+          document.head.appendChild(s);
+        };
+        tryNext();
       });
-      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
-        if (href.endsWith('.md') || href.includes('.md#')) {
-          const fname = href.split('#')[0].replace(/^\.\//, '');
-          const hit = (BOARD.docs || []).find(d => d.path.endsWith(fname));
-          if (hit) return `<a href="#docs" data-docjump="${esc(hit.id)}">${label}</a>`;
+      return mermaidPromise;
+    }
+
+    function openZoomModal(title, htmlContent) {
+      el('zoomTitle').textContent = title || '图表预览';
+      el('zoomStage').innerHTML = htmlContent;
+      el('zoomModal').classList.add('open');
+    }
+
+    async function renderMermaidBlocks(container) {
+      const wraps = Array.from(container.querySelectorAll('.mermaid-wrap'));
+      if (!wraps.length) return;
+      let mmd = null;
+      try {
+        mmd = await ensureMermaid();
+      } catch (err) {
+        wraps.forEach((w) => {
+          const pre = w.querySelector('.mermaid-src');
+          if (pre) pre.classList.remove('hidden');
+          const st = w.querySelector('.mermaid-stage');
+          if (st) st.innerHTML = `<div class="empty">流程图引擎加载失败，已展示原始定义（${esc(err.message)}）</div>`;
+        });
+        return;
+      }
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      mmd.initialize({
+        startOnLoad: false,
+        securityLevel: 'antiscript',
+        theme: isDark ? 'dark' : 'default',
+        flowchart: { htmlLabels: true, curve: 'basis', useMaxWidth: true },
+        sequence: { useMaxWidth: true },
+      });
+      for (const w of wraps) {
+        const raw = decodeURIComponent(w.dataset.mermaid || '');
+        const stage = w.querySelector('.mermaid-stage');
+        const srcPre = w.querySelector('.mermaid-src');
+        if (!raw || !stage) continue;
+        const normalized = raw.replace(/\\n/g, '<br/>');
+        try {
+          const id = `mmd_${Date.now()}_${++mermaidSeq}`;
+          const { svg } = await mmd.render(id, normalized);
+          stage.innerHTML = svg;
+          stage.onclick = () => openZoomModal('架构 / 流程大图预览（可横向滚动）', stage.innerHTML);
+        } catch (err) {
+          stage.innerHTML = `<div class="error-banner" style="text-align:left;margin:0;">流程图语法渲染失败：${esc(err?.message || err)}</div>`;
+          if (srcPre) srcPre.classList.remove('hidden');
         }
-        return `<a href="${href}" target="_blank" rel="noreferrer">${label}</a>`;
+      }
+    }
+
+    function inlineMd(text, docDir) {
+      const tokens = [];
+      const stash = (html) => {
+        const key = `\x00TOK_${tokens.length}\x00`;
+        tokens.push(html);
+        return key;
+      };
+
+      // 1. 先保护行内代码，防止代码内的 * / _ / [] 被后续正则破坏
+      let raw = String(text ?? '').replace(/`([^`]+)`/g, (_, code) => stash(`<code>${esc(code)}</code>`));
+
+      // 2. 提取 Markdown 图片 ![alt](src)，附带 raw.githubusercontent 容错回退与点击放大
+      raw = raw.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
+        const cleanPath = src.trim().startsWith('./')
+          ? `${docDir.replace(/^\.\//, '')}/${src.trim().slice(2)}`
+          : src.trim().replace(/^\.\//, '');
+        const localSrc = src.trim().startsWith('http') ? src.trim() : `./${cleanPath}`;
+        const rawFallback = src.trim().startsWith('http')
+          ? ''
+          : `https://raw.githubusercontent.com/${BOARD?.repo || 'xiaojiecode/mofang-refactor-board'}/main/${cleanPath}`;
+        const caption = alt.trim() ? `<figcaption>${esc(alt.trim())}</figcaption>` : '';
+        return stash(
+          `<figure class="md-fig"><img src="${esc(localSrc)}" data-fallback="${esc(rawFallback)}" alt="${esc(alt)}" loading="lazy" />${caption}</figure>`
+        );
       });
-      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+      // 3. 提取超链接 [label](href)，支持仓内 .md 文档无刷新互跳
+      raw = raw.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+        const cleanHref = href.trim();
+        if (cleanHref.endsWith('.md') || cleanHref.includes('.md#')) {
+          const fname = cleanHref.split('#')[0].replace(/^\.\//, '');
+          const hit = (BOARD?.docs || []).find(d => d.path.endsWith(fname));
+          if (hit) return stash(`<a href="#docs:${esc(hit.id)}" data-docjump="${esc(hit.id)}">${esc(label)}</a>`);
+        }
+        return stash(`<a href="${esc(cleanHref)}" target="_blank" rel="noreferrer">${esc(label)}</a>`);
+      });
+
+      // 4. 转义剩余普通文本并处理加粗/斜体
+      let s = esc(raw);
       s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-      return s;
+      s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+
+      // 5. 还原占位符
+      return s.replace(/\x00TOK_(\d+)\x00/g, (_, idx) => tokens[Number(idx)] ?? '');
     }
 
     function renderMarkdown(md, docPath) {
@@ -726,13 +902,30 @@ python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py tasks --owner 
       while (i < lines.length) {
         const ln = lines[i];
         if (!ln.trim()) { i++; continue; }
-        if (ln.startsWith('```')) {
-          const lang = ln.slice(3).trim();
+        if (ln.trimStart().startsWith('```')) {
+          const fence = ln.trimStart();
+          const lang = fence.slice(3).trim().toLowerCase();
           const buf = [];
           i++;
-          while (i < lines.length && !lines[i].startsWith('```')) { buf.push(lines[i]); i++; }
+          while (i < lines.length && !lines[i].trimStart().startsWith('```')) { buf.push(lines[i]); i++; }
           i++;
-          out += `<pre><code class="lang-${esc(lang)}">${esc(buf.join('\n'))}</code></pre>`;
+          const codeText = buf.join('\n');
+          if (lang === 'mermaid') {
+            const encoded = encodeURIComponent(codeText);
+            out += `<div class="mermaid-wrap" data-mermaid="${encoded}">
+              <div class="mermaid-bar">
+                <span>Mermaid 架构/流程图（点击图表可放大查看）</span>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn-mmd-zoom" style="padding:2px 8px;font-size:11px;">全屏放大</button>
+                  <button type="button" class="btn-mmd-src" style="padding:2px 8px;font-size:11px;">源码</button>
+                </div>
+              </div>
+              <div class="mermaid-stage"><div class="empty" style="padding:14px;">正在渲染流程图…</div></div>
+              <pre class="mermaid-src hidden"><code class="lang-mermaid">${esc(codeText)}</code></pre>
+            </div>`;
+          } else {
+            out += `<pre><code class="lang-${esc(lang)}">${esc(codeText)}</code></pre>`;
+          }
           continue;
         }
         if (/^---+$/.test(ln.trim())) { out += '<hr />'; i++; continue; }
@@ -809,9 +1002,26 @@ python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py tasks --owner 
         <span>路径：<code>${esc(doc.path)}</code> · 适用：${esc(doc.audience || '')}</span>
         <a class="btn-link" href="${ghUrl}" target="_blank" rel="noreferrer">在 GitHub 打开源文件</a>
       </div>` + renderMarkdown(docCache[doc.path], doc.path);
+      try { history.replaceState(null, '', `#docs:${doc.id}`); } catch {}
       box.querySelectorAll('[data-docjump]').forEach(a => {
         a.onclick = (e) => { e.preventDefault(); selectDoc(a.dataset.docjump); window.scrollTo({ top: 0, behavior: 'smooth' }); };
       });
+      box.querySelectorAll('figure.md-fig img').forEach(img => {
+        img.onerror = () => {
+          const fb = img.dataset.fallback;
+          if (fb && img.src !== fb) img.src = fb;
+        };
+        img.onclick = () => openZoomModal(img.alt || '路线图预览', `<img src="${esc(img.currentSrc || img.src)}" alt="${esc(img.alt)}" />`);
+      });
+      box.querySelectorAll('.mermaid-wrap').forEach(w => {
+        const btnSrc = w.querySelector('.btn-mmd-src');
+        const btnZoom = w.querySelector('.btn-mmd-zoom');
+        const pre = w.querySelector('.mermaid-src');
+        const stage = w.querySelector('.mermaid-stage');
+        if (btnSrc && pre) btnSrc.onclick = () => pre.classList.toggle('hidden');
+        if (btnZoom && stage) btnZoom.onclick = () => openZoomModal('架构 / 流程大图预览（可横向滚动）', stage.innerHTML);
+      });
+      await renderMermaidBlocks(box);
     }
 
     function renderDocsNav() {
@@ -978,7 +1188,11 @@ python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py tasks --owner 
       for (const id of ['canvas', 'docs', 'blockers', 'feed', 'lanes']) {
         el(`tab-${id}`).classList.toggle('hidden', id !== tab);
       }
-      if (tab === 'docs') selectDoc(activeDocId);
+      if (tab === 'docs') {
+        void selectDoc(activeDocId);
+      } else {
+        try { if (location.hash.startsWith('#docs')) history.replaceState(null, '', location.pathname + location.search); } catch {}
+      }
     }
 
     document.querySelectorAll('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
@@ -990,6 +1204,8 @@ python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py tasks --owner 
     el('btnReport').onclick = () => el('reportModal').classList.add('open');
     el('closeModal').onclick = () => el('reportModal').classList.remove('open');
     el('reportModal').onclick = (e) => { if (e.target === el('reportModal')) el('reportModal').classList.remove('open'); };
+    el('closeZoom').onclick = () => el('zoomModal').classList.remove('open');
+    el('zoomModal').onclick = (e) => { if (e.target === el('zoomModal')) el('zoomModal').classList.remove('open'); };
     el('drawerOverlay').onclick = (e) => { if (e.target === el('drawerOverlay')) el('drawerOverlay').classList.remove('open'); };
 
     loadBoard();
