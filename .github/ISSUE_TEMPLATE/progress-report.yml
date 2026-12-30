@@ -1,0 +1,41 @@
+name: 主动上报重构进度
+description: 非仓库协作者也可通过 Issue 提交进度、卡点与可完成性评估
+title: "[进度上报][lane-?] 一句话摘要"
+labels: ["progress-report"]
+body:
+  - type: dropdown
+    id: lane
+    attributes:
+      label: 所属泳道
+      options:
+        - lane-a（业务编排与对话流）
+        - lane-b（数据中台与工作流）
+        - lane-c（对话流组件与视觉）
+        - lane-d（后端底座待认领）
+    validations:
+      required: true
+  - type: textarea
+    id: completed
+    attributes:
+      label: 本次已完成进展
+      placeholder: 每行一项，尽量附 PR / 提交 / 验证门禁结果
+    validations:
+      required: true
+  - type: textarea
+    id: blockers
+    attributes:
+      label: 新增/未解除卡点
+      placeholder: 写明严重度（P0/P1/P2）、阻塞原因、影响泳道与预计解除时间
+  - type: input
+    id: feasibility
+    attributes:
+      label: 当前泳道可完成性评分（0-100）及一句话理由
+      placeholder: 例如：75 - 主要契约已冻住，等 B-02 中台覆盖表合入
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: 下一步计划
+    validations:
+      required: true

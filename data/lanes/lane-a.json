@@ -1,0 +1,125 @@
+{
+  "laneId": "lane-a",
+  "owner": "熊文杰",
+  "updatedAt": "2026-12-30T16:45:00+08:00",
+  "feasibility": {
+    "score": 70,
+    "level": "medium",
+    "summary": "整体方案与契约思路已对齐，只要 12-31 锁死中台可用清单并尽早切分后端底座人力，下周内接通可控。"
+  },
+  "tasks": [
+    {
+      "id": "A-01",
+      "milestone": "D0",
+      "title": "三仓从 origin/dev 拉新分支并摘取 20261223 纯净资产",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 90,
+      "dependsOn": [],
+      "acceptance": "mofang-server / mf-client / mofang_nodes 新分支就绪；不 rebase 老分支",
+      "note": "统筹方案、迁移方案、风险文档与排期表已定稿"
+    },
+    {
+      "id": "A-02",
+      "milestone": "D0",
+      "title": "冻结 4 份跨端契约（ToolSpec / Thrift / 计价键 / FlowPresentation）",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 85,
+      "dependsOn": ["A-01"],
+      "acceptance": "tooltaxonomy 去掉业务 MCP；4 份契约提交并广播全员",
+      "note": "12-31 18:00 硬卡点"
+    },
+    {
+      "id": "A-03",
+      "milestone": "D1",
+      "title": "intent_classify 同源域名改造与系统提示词清供应商名",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 85,
+      "dependsOn": ["A-02"],
+      "acceptance": "intent_classify 读取 tooltaxonomy.IntentAllowedDomains()，单测与禁词门禁全绿",
+      "note": ""
+    },
+    {
+      "id": "A-04",
+      "milestone": "D2",
+      "title": "前端 ToolHub 接线 + 商品库去重 + Code Mode 按 effectMode 放行",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 75,
+      "dependsOn": ["A-02", "D-02", "B-02"],
+      "acceptance": "保留本地 builtin 注册；local_library_ops 仅留交互；tool_search 合并 toolhub/search；typecheck 与单测全绿",
+      "note": ""
+    },
+    {
+      "id": "A-05",
+      "milestone": "D2",
+      "title": "对话流 V2 框架（FlowPresentation / 替换 TeamCardTabs / 弹性 Loop / EXEC99-2）",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 70,
+      "dependsOn": ["A-02", "C-01"],
+      "acceptance": "单专家无框直出；多专家行内协作区完成收起；并发单轮≤6/同时≤4；集合账本支持部分交付二轮",
+      "note": ""
+    },
+    {
+      "id": "A-06",
+      "milestone": "D3",
+      "title": "重写 18+2 官方专家包（SKILL.md / expert-v2.json）",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 75,
+      "dependsOn": ["A-03", "B-02"],
+      "acceptance": "清零供应商名；最小域授权；合入 V2 交付规范；ForbiddenVendorTokens 与引用存在性门禁全绿",
+      "note": ""
+    },
+    {
+      "id": "A-07",
+      "milestone": "D3",
+      "title": "编写零兼容一次性迁移 CLI（scripts/migrate-cutover/）",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 75,
+      "dependsOn": ["D-03"],
+      "acceptance": "覆盖新计价规则、自建专家/工作流映射审计、素材 v1 回填、老会话静态快照归一化；--dry-run 可跑",
+      "note": ""
+    },
+    {
+      "id": "A-08",
+      "milestone": "D4",
+      "title": "mofang-chat-regression 全量回归 + 自管计费对账 + 克隆库迁移彩排",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 65,
+      "dependsOn": ["A-04", "A-05", "A-06", "A-07", "C-02", "D-03"],
+      "acceptance": "双模型对比/Code Mode/并发/二轮全通；对账差额为 0；彩排耗时与回滚验证记录完备",
+      "note": ""
+    },
+    {
+      "id": "A-09",
+      "milestone": "D5",
+      "title": "P0/P1 清零 + 半天内部冒烟 + 切流闸门签收",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 65,
+      "dependsOn": ["A-08", "B-06", "C-04"],
+      "acceptance": "5 条硬闸门全部通过后切流或锁定次周初切换窗口",
+      "note": ""
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BLK-A1",
+      "severity": "P0",
+      "status": "open",
+      "title": "泳道 D（toolhub 底座 / Builtin / 新计费 / 素材与 seq）尚未明确专人认领",
+      "detail": "目前 3 人分工已明确业务编排、中台评测与组件调试；若全部由泳道 A 兼任 AI 驱动，Day 2-Day 3 联调负载偏高。",
+      "impactedLanes": ["lane-a", "lane-d", "lane-b"],
+      "owner": "熊文杰",
+      "mitigation": "12-30 当日确认是否增派第 4 位后端；否则严格裁剪边缘能力并多 worktree 并行 AI 推进。",
+      "eta": "2026-12-31",
+      "createdAt": "2026-12-30T16:45:00+08:00"
+    }
+  ]
+}

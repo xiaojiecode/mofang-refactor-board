@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>魔方全域重构进度画板</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-2: #f0f3f6;
+      --border: #d0d7de;
+      --border-soft: #e6eaef;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --done: #1a7f37;
+      --done-bg: #dafbe1;
+      --prog: #0969da;
+      --prog-bg: #ddf4ff;
+      --blk: #cf222e;
+      --blk-bg: #ffebe9;
+      --warn: #9a6700;
+      --warn-bg: #fff8c5;
+      --todo: #6e7781;
+      --todo-bg: #f0f2f5;
+      --cut: #8c959f;
+      --cut-bg: #f6f8fa;
+      --shadow: 0 1px 2px rgba(31,35,40,0.06), 0 4px 12px rgba(31,35,40,0.04);
+      --radius: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1c222b;
+      --border: #30363d;
+      --border-soft: #242a33;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-soft: rgba(56,139,253,0.16);
+      --done: #3fb950;
+      --done-bg: rgba(46,160,67,0.16);
+      --prog: #58a6ff;
+      --prog-bg: rgba(56,139,253,0.16);
+      --blk: #f85149;
+      --blk-bg: rgba(248,81,73,0.16);
+      --warn: #d29922;
+      --warn-bg: rgba(210,153,34,0.16);
+      --todo: #8b949e;
+      --todo-bg: rgba(139,148,158,0.14);
+      --cut: #6e7681;
+      --cut-bg: rgba(110,118,129,0.1);
+      --shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; min-width: 240px; }
+    .brand h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+    .brand .sub { font-size: 12px; color: var(--muted); }
+    .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button, .btn-link {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    button:hover, .btn-link:hover { background: var(--surface-2); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { opacity: 0.92; background: var(--accent); }
+    .wrap { max-width: 1520px; margin: 0 auto; padding: 18px 20px 48px; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .kpis { grid-template-columns: 1fr; } }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color .15s;
+    }
+    .kpi:hover { border-color: var(--accent); }
+    .kpi .label { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .kpi .val { font-size: 28px; font-weight: 700; margin: 4px 0 6px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .kpi .foot { font-size: 12px; color: var(--muted); }
+    .bar { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-bottom: 6px; }
+    .bar > i { display: block; height: 100%; border-radius: 99px; background: var(--accent); transition: width .25s; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge.done { color: var(--done); background: var(--done-bg); }
+    .badge.in_progress, .badge.medium { color: var(--prog); background: var(--prog-bg); }
+    .badge.blocked, .badge.P0 { color: var(--blk); background: var(--blk-bg); }
+    .badge.at_risk, .badge.P1 { color: var(--warn); background: var(--warn-bg); }
+    .badge.high { color: var(--done); background: var(--done-bg); }
+    .badge.todo, .badge.P2 { color: var(--todo); background: var(--todo-bg); }
+    .badge.cut { color: var(--cut); background: var(--cut-bg); }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .tab.active {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+    .filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    select {
+      font-family: inherit;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    /* Canvas matrix */
+    .canvas-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .matrix {
+      display: grid;
+      grid-template-columns: 205px repeat(6, minmax(205px, 1fr));
+      gap: 10px;
+      min-width: 1460px;
+    }
+    .m-head {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 9px 10px;
+    }
+    .m-head .ms-title { font-weight: 600; font-size: 13px; }
+    .m-head .ms-date { font-size: 11px; color: var(--accent); font-weight: 600; margin-top: 1px; }
+    .m-head .ms-focus { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .lane-cell {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--lane-color, var(--accent));
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .lane-cell .ln-name { font-weight: 600; font-size: 13px; }
+    .lane-cell .ln-owner { font-size: 12px; color: var(--muted); }
+    .lane-cell .ln-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); }
+    .drop-cell {
+      background: var(--bg);
+      border: 1px dashed var(--border-soft);
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 116px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--st-color, var(--todo));
+      border-radius: 8px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: transform .1s, border-color .15s;
+    }
+    .card:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .card.st-done { --st-color: var(--done); }
+    .card.st-in_progress { --st-color: var(--prog); }
+    .card.st-blocked { --st-color: var(--blk); }
+    .card.st-todo { --st-color: var(--todo); }
+    .card.st-cut { --st-color: var(--cut); opacity: 0.65; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .tid { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 600; }
+    .card-title { font-size: 12.5px; font-weight: 500; line-height: 1.4; margin-bottom: 7px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); gap: 6px; }
+    .mini-bar { height: 4px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-bottom: 6px; }
+    .mini-bar > i { display: block; height: 100%; background: var(--st-color, var(--todo)); }
+    .dep-tag { font-family: var(--mono); font-size: 10px; color: var(--muted); background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+    /* Gates strip */
+    .gates {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (max-width: 1100px) { .gates { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .gate {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .gate .gid { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent); }
+    .gate .gd { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    /* Blockers */
+    .blk-list { display: flex; flex-direction: column; gap: 10px; }
+    .blk-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blk);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--surface);
+    }
+    .blk-card.sev-P1 { border-left-color: var(--warn); }
+    .blk-card.sev-P2 { border-left-color: var(--todo); }
+    .blk-card.resolved { border-left-color: var(--done); opacity: 0.72; }
+    .blk-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .blk-title { font-weight: 600; font-size: 14px; }
+    .blk-detail { font-size: 13px; color: var(--muted); margin: 6px 0 8px; }
+    .blk-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    /* Trend & Feed */
+    .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; }
+    @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
+    .feed-item {
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .feed-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 4px; flex-wrap: wrap; }
+    .feed-sum { font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+    .feed-ul { margin: 4px 0; padding-left: 18px; font-size: 12.5px; }
+    /* Lanes grid */
+    .lanes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 900px) { .lanes-grid { grid-template-columns: 1fr; } }
+    .lane-card {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--lane-color, var(--accent));
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+    .lane-card h3 { margin: 0 0 2px; font-size: 15px; }
+    .lane-card .role { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .stats-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    /* Drawer & Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 50;
+      display: none;
+      justify-content: flex-end;
+    }
+    .overlay.open { display: flex; }
+    .drawer {
+      width: min(460px, 100vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-wrap.open { display: flex; }
+    .modal {
+      width: min(680px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      margin: 6px 0 12px;
+    }
+    .field-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 3px; }
+    .empty { color: var(--muted); text-align: center; padding: 28px 12px; font-size: 13px; }
+    .hidden { display: none !important; }
+    .error-banner {
+      background: var(--blk-bg);
+      color: var(--blk);
+      border: 1px solid var(--blk);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .svg-box { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="projectTitle">魔方全域重构进度画板</h1>
+      <div class="sub" id="projectSub">加载数据中…</div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="btnReport">上报命令 / Skill</button>
+      <a class="btn-link" id="repoLink" href="https://github.com/xiaojiecode/mofang-refactor-board" target="_blank" rel="noreferrer">GitHub 仓库</a>
+      <button id="btnRefresh">刷新数据</button>
+      <button id="btnTheme">深色 / 浅色</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="errorBanner" class="error-banner hidden"></div>
+
+    <section class="kpis" id="kpis"></section>
+
+    <div class="tabs">
+      <div class="tab-group">
+        <button class="tab active" data-tab="canvas">全景画板（里程碑 × 泳道）</button>
+        <button class="tab" data-tab="blockers">卡点与风险</button>
+        <button class="tab" data-tab="feed">可完成性趋势 & 上报动态</button>
+        <button class="tab" data-tab="lanes">泳道总览</button>
+      </div>
+      <div class="filters">
+        <select id="filterLane"><option value="">全部泳道</option></select>
+        <select id="filterStatus">
+          <option value="">全部状态</option>
+          <option value="todo">待办</option>
+          <option value="in_progress">进行中</option>
+          <option value="blocked">阻塞</option>
+          <option value="done">已完成</option>
+          <option value="cut">已裁剪</option>
+        </select>
+      </div>
+    </div>
+
+    <section id="tab-canvas" class="panel">
+      <div class="canvas-scroll"><div id="matrix" class="matrix"></div></div>
+      <div id="gates" class="gates"></div>
+    </section>
+
+    <section id="tab-blockers" class="panel hidden">
+      <div id="blockersList" class="blk-list"></div>
+    </section>
+
+    <section id="tab-feed" class="hidden">
+      <div class="split">
+        <div class="panel">
+          <h3 style="margin:0 0 8px;font-size:15px;">可完成性趋势</h3>
+          <div id="trendChart"></div>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 8px;font-size:15px;">主动上报动态</h3>
+          <div id="feedList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-lanes" class="hidden">
+      <div id="lanesGrid" class="lanes-grid"></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="drawerOverlay">
+    <aside class="drawer" id="drawerBody"></aside>
+  </div>
+
+  <div class="modal-wrap" id="reportModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;">主动上报进度 / 卡点 / 可完成性</h3>
+        <button id="closeModal">关闭</button>
+      </div>
+      <p style="margin:4px 0 10px;color:var(--muted);font-size:13px;">
+        将仓库内 <code>skill/mofang-sprint-board/</code> 复制或软链到你的 <code>.agents/skills/</code> 后，本人或 AI 可直接调用下面命令上报；推送至 <code>main</code> 后画板自动刷新。
+      </p>
+      <div class="field-label">1. 更新单项任务进度</div>
+      <pre>python3 skill/mofang-sprint-board/scripts/board_cli.py task-update \
+  --lane lane-b --task B-01 --status in_progress --progress 60 --feasibility 75 \
+  --note "美站与 TK 接口已拨测完成，正在测英德站点"</pre>
+      <div class="field-label">2. 主动上报进展与泳道可完成性</div>
+      <pre>python3 skill/mofang-sprint-board/scripts/board_cli.py report \
+  --lane lane-a --author "你的名字" \
+  --summary "冻住 ToolSpec 与 Thrift 契约并广播全员" \
+  --completed "A-01 新分支创建" --completed "A-02 契约评审通过" \
+  --next "启动 D-01 toolhub 骨架与 A-03 意图改造" \
+  --feasibility 78 --rationale "核心契约已对齐，剩余变量集中在 B-01 缺口表"</pre>
+      <div class="field-label">3. 新增或解除卡点</div>
+      <pre>python3 skill/mofang-sprint-board/scripts/board_cli.py blocker-add \
+  --lane lane-b --severity P0 --title "1688 同款能力中台暂未返回变体库存" \
+  --detail "调用后缺失 skuStock 字段" --mitigation "请中台排期补充或一期暂下线" --eta 2027-01-04</pre>
+      <div class="field-label">4. 无推送权限时 fallback（提 GitHub Issue）</div>
+      <pre>python3 skill/mofang-sprint-board/scripts/board_cli.py report ... --via-issue</pre>
+    </div>
+  </div>
+
+  <script>
+    const STATUS_LABEL = { todo: '待办', in_progress: '进行中', blocked: '阻塞', done: '已完成', cut: '已裁剪' };
+    const FEAS_LABEL = { high: '高 · 稳健', medium: '中 · 可控', at_risk: '偏紧 · 有风险', blocked: '高风险 · 阻塞' };
+    let BOARD = null;
+    let activeTab = 'canvas';
+
+    const el = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function applyTheme(t) {
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem('board_theme', t); } catch {}
+    }
+    applyTheme((() => {
+      try { return localStorage.getItem('board_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+      catch { return 'light'; }
+    })());
+
+    async function loadBoard() {
+      el('errorBanner').classList.add('hidden');
+      const bust = `?t=${Date.now()}`;
+      const urls = [
+        `./data/board.generated.json${bust}`,
+        `https://raw.githubusercontent.com/xiaojiecode/mofang-refactor-board/main/data/board.generated.json${bust}`,
+      ];
+      let lastErr = null;
+      for (const u of urls) {
+        try {
+          const r = await fetch(u, { cache: 'no-store' });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          BOARD = await r.json();
+          renderAll();
+          return;
+        } catch (e) { lastErr = e; }
+      }
+      el('errorBanner').textContent = `加载看板数据失败：${lastErr?.message || lastErr}。请确认 data/board.generated.json 已生成或已联网。`;
+      el('errorBanner').classList.remove('hidden');
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d)) return iso;
+      return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function daysLeft() {
+      const target = new Date('2027-01-08T18:00:00+08:00');
+      const diff = target - Date.now();
+      const d = Math.ceil(diff / 86400000);
+      if (d > 0) return `距 01-08 封版约 ${d} 天`;
+      if (d === 0) return '今日封版验收日';
+      return '已过原定 01-08 节点';
+    }
+
+    function renderAll() {
+      if (!BOARD) return;
+      const s = BOARD.summary;
+      el('projectTitle').textContent = BOARD.project;
+      el('projectSub').textContent = `周期 ${BOARD.targetWindow} · ${BOARD.holidayNote} · 数据刷新 ${fmtTime(BOARD.generatedAt)}`;
+      el('repoLink').href = `https://github.com/${BOARD.repo}`;
+
+      // Lane filter options
+      const laneSel = el('filterLane');
+      const prev = laneSel.value;
+      laneSel.innerHTML = `<option value="">全部泳道</option>` + BOARD.lanes.map(l => `<option value="${esc(l.id)}">${esc(l.name)}（${esc(l.owner)}）</option>`).join('');
+      laneSel.value = prev;
+
+      // KPIs
+      el('kpis').innerHTML = `
+        <div class="kpi" data-jump="canvas">
+          <div class="label"><span>总体完成率</span><span>${s.doneTasks}/${s.totalTasks} 已完成</span></div>
+          <div class="val">${s.progress}%</div>
+          <div class="bar"><i style="width:${s.progress}%"></i></div>
+          <div class="foot">进行中 ${s.inProgressTasks} · 阻塞 ${s.blockedTasks} · 待办 ${s.todoTasks}${s.cutTasks ? ` · 裁剪 ${s.cutTasks}` : ''}</div>
+        </div>
+        <div class="kpi" data-jump="feed">
+          <div class="label"><span>整体可完成性</span><span class="badge ${esc(s.feasibilityLevel)}">${esc(FEAS_LABEL[s.feasibilityLevel] || s.feasibilityLevel)}</span></div>
+          <div class="val">${s.feasibilityScore}%</div>
+          <div class="bar"><i style="width:${s.feasibilityScore}%;background:${s.feasibilityScore >= 80 ? 'var(--done)' : s.feasibilityScore >= 60 ? 'var(--prog)' : s.feasibilityScore >= 40 ? 'var(--warn)' : 'var(--blk)'}"></i></div>
+          <div class="foot">基于 ${BOARD.lanes.length} 条泳道最新上报自评均值</div>
+        </div>
+        <div class="kpi" data-jump="blockers">
+          <div class="label"><span>活跃卡点</span>${s.p0Blockers > 0 ? `<span class="badge P0">${s.p0Blockers} 个 P0</span>` : `<span class="badge done">无 P0</span>`}</div>
+          <div class="val">${s.openBlockers}</div>
+          <div class="foot">P0: ${s.p0Blockers} · P1: ${s.p1Blockers} · P2: ${s.p2Blockers}</div>
+        </div>
+        <div class="kpi" data-jump="lanes">
+          <div class="label"><span>目标窗口 & 上报次数</span><span>${s.totalUpdates} 条动态</span></div>
+          <div class="val" style="font-size:21px;padding-top:6px;">${esc(daysLeft())}</div>
+          <div class="foot">01-06 12:00 首次全端合拢 · 01-08 封版闸门</div>
+        </div>
+      `;
+      el('kpis').querySelectorAll('[data-jump]').forEach(node => {
+        node.onclick = () => switchTab(node.dataset.jump);
+      });
+
+      renderCanvas();
+      renderBlockers();
+      renderFeed();
+      renderLanes();
+    }
+
+    function filteredTasks() {
+      const fl = el('filterLane').value;
+      const fs = el('filterStatus').value;
+      return BOARD.tasks.filter(t => (!fl || t.laneId === fl) && (!fs || t.status === fs));
+    }
+
+    function renderCanvas() {
+      const ms = BOARD.milestones;
+      const fl = el('filterLane').value;
+      const lanes = BOARD.lanes.filter(l => !fl || l.id === fl);
+      const tasks = filteredTasks();
+      const openBlkByTaskLane = {};
+      BOARD.blockers.filter(b => b.status === 'open').forEach(b => {
+        (b.impactedLanes || [b.sourceLane]).forEach(lid => { openBlkByTaskLane[lid] = (openBlkByTaskLane[lid] || 0) + 1; });
+      });
+
+      let html = `<div class="m-head"><div class="ms-title">泳道 / 里程碑</div><div class="ms-focus" style="margin-top:6px;">点击卡片查看验收标准、依赖与备注</div></div>`;
+      for (const m of ms) {
+        html += `<div class="m-head"><div class="ms-title">${esc(m.label)}</div><div class="ms-date">${esc(m.date)}</div><div class="ms-focus">${esc(m.focus)}</div></div>`;
+      }
+      for (const lane of lanes) {
+        html += `
+          <div class="lane-cell" style="--lane-color:${esc(lane.color)}">
+            <div>
+              <div class="ln-name">${esc(lane.name)}</div>
+              <div class="ln-owner">${esc(lane.owner)}</div>
+            </div>
+            <div>
+              <div class="mini-bar" style="--st-color:${esc(lane.color)}"><i style="width:${lane.stats.progress}%"></i></div>
+              <div class="ln-meta">
+                <span>进度 ${lane.stats.progress}%</span>
+                <span class="badge ${esc(lane.feasibility.level)}">可完成 ${lane.feasibility.score}%</span>
+              </div>
+              ${lane.stats.openBlockers ? `<div style="margin-top:4px;"><span class="badge P0">${lane.stats.openBlockers} 项本泳道卡点</span></div>` : ''}
+            </div>
+          </div>`;
+        for (const m of ms) {
+          const cellTasks = tasks.filter(t => t.laneId === lane.id && t.milestone === m.id);
+          html += `<div class="drop-cell">` + cellTasks.map(t => `
+            <div class="card st-${esc(t.status)}" data-tid="${esc(t.id)}">
+              <div class="card-top">
+                <span class="tid">${esc(t.id)}</span>
+                <span class="badge ${esc(t.status)}">${esc(STATUS_LABEL[t.status] || t.status)}</span>
+              </div>
+              <div class="card-title">${esc(t.title)}</div>
+              <div class="mini-bar"><i style="width:${t.progress}%"></i></div>
+              <div class="card-foot">
+                <span>${t.progress}% · 可完 ${t.feasibility ?? '—'}%</span>
+                ${t.dependsOn?.length ? `<span class="dep-tag">← ${esc(t.dependsOn.slice(0, 2).join(','))}${t.dependsOn.length > 2 ? '…' : ''}</span>` : ''}
+              </div>
+            </div>`).join('') + `</div>`;
+        }
+      }
+      el('matrix').innerHTML = html;
+      el('matrix').querySelectorAll('[data-tid]').forEach(c => {
+        c.onclick = () => openTaskDrawer(c.dataset.tid);
+      });
+
+      el('gates').innerHTML = BOARD.hardGates.map(g => `
+        <div class="gate">
+          <div class="gid">${esc(g.id)} · ${esc(g.due)}</div>
+          <div>${esc(g.label)}</div>
+        </div>`).join('');
+    }
+
+    function openTaskDrawer(tid) {
+      const t = BOARD.tasks.find(x => x.id === tid);
+      if (!t) return;
+      const lane = BOARD.lanes.find(l => l.id === t.laneId);
+      const ms = BOARD.milestones.find(m => m.id === t.milestone);
+      const relatedBlk = BOARD.blockers.filter(b => b.status === 'open' && ((b.impactedLanes || []).includes(t.laneId) || b.sourceLane === t.laneId));
+      el('drawerBody').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="tid" style="font-size:13px;">${esc(t.id)}</span>
+          <button id="closeDrawer">关闭</button>
+        </div>
+        <h2 style="margin:0;font-size:18px;">${esc(t.title)}</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="badge ${esc(t.status)}">${esc(STATUS_LABEL[t.status])}</span>
+          <span class="badge todo">${esc(lane?.name || t.laneId)}</span>
+          <span class="badge todo">${esc(ms?.label || t.milestone)}</span>
+        </div>
+        <div><div class="field-label">进度 / 可完成性</div><div>${t.progress}% 完成 · 可完成性 ${t.feasibility ?? '—'}%</div><div class="bar" style="margin-top:6px;"><i style="width:${t.progress}%"></i></div></div>
+        <div><div class="field-label">验收标准</div><div>${esc(t.acceptance || '—')}</div></div>
+        <div><div class="field-label">依赖前置任务</div><div>${t.dependsOn?.length ? t.dependsOn.map(d => `<span class="dep-tag" style="margin-right:4px;">${esc(d)}</span>`).join('') : '无'}</div></div>
+        <div><div class="field-label">备注 / 最新说明</div><div>${esc(t.note || '暂无备注')}</div></div>
+        ${relatedBlk.length ? `<div><div class="field-label">关联活跃卡点</div>${relatedBlk.map(b => `<div style="margin-top:6px;padding:8px;border-radius:6px;background:var(--blk-bg);font-size:12px;"><strong>[${esc(b.severity)}] ${esc(b.title)}</strong><div style="margin-top:2px;">${esc(b.mitigation || b.detail || '')}</div></div>`).join('')}</div>` : ''}
+        <div>
+          <div class="field-label">更新此任务命令</div>
+          <pre>python3 skill/mofang-sprint-board/scripts/board_cli.py task-update --lane ${esc(t.laneId)} --task ${esc(t.id)} --status in_progress --progress ${Math.min(100, t.progress + 25)} --feasibility ${t.feasibility ?? 70} --note "补充进展"</pre>
+        </div>
+      `;
+      el('drawerOverlay').classList.add('open');
+      el('closeDrawer').onclick = () => el('drawerOverlay').classList.remove('open');
+    }
+
+    function renderBlockers() {
+      const fl = el('filterLane').value;
+      const items = BOARD.blockers.filter(b => !fl || b.sourceLane === fl || (b.impactedLanes || []).includes(fl));
+      if (!items.length) {
+        el('blockersList').innerHTML = `<div class="empty">当前筛选下无卡点记录</div>`;
+        return;
+      }
+      el('blockersList').innerHTML = items.map(b => `
+        <div class="blk-card sev-${esc(b.severity)} ${b.status === 'resolved' ? 'resolved' : ''}">
+          <div class="blk-head">
+            <div class="blk-title">[${esc(b.id)}] ${esc(b.title)}</div>
+            <div style="display:flex;gap:6px;">
+              <span class="badge ${esc(b.severity)}">${esc(b.severity)}</span>
+              <span class="badge ${b.status === 'resolved' ? 'done' : 'blocked'}">${b.status === 'resolved' ? '已解除' : '待解除'}</span>
+            </div>
+          </div>
+          <div class="blk-detail">${esc(b.detail)}</div>
+          <div class="blk-detail" style="color:var(--text);"><strong>缓解动作：</strong>${esc(b.mitigation || '待补充')}</div>
+          <div class="blk-meta">
+            <span>负责人：${esc(b.owner || '—')}</span>
+            <span>影响泳道：${esc((b.impactedLanes || [b.sourceLane]).join(', '))}</span>
+            <span>预计解除：${esc(b.eta || '—')}</span>
+            <span>登记：${fmtTime(b.createdAt)}</span>
+            ${b.resolvedAt ? `<span>解除：${fmtTime(b.resolvedAt)}</span>` : ''}
+          </div>
+        </div>`).join('');
+    }
+
+    function renderTrend() {
+      const pts = BOARD.trend || [];
+      if (pts.length < 1) {
+        el('trendChart').innerHTML = `<div class="empty">暂无趋势数据</div>`;
+        return;
+      }
+      const w = 560, h = 230, padL = 42, padR = 18, padT = 18, padB = 34;
+      const iw = w - padL - padR, ih = h - padT - padB;
+      const xAt = (i) => pts.length === 1 ? padL + iw / 2 : padL + (i / (pts.length - 1)) * iw;
+      const yAt = (v) => padT + ih - (Math.max(0, Math.min(100, v)) / 100) * ih;
+      const laneColor = Object.fromEntries(BOARD.lanes.map(l => [l.id, l.color]));
+      const overallLine = pts.map((p, i) => `${xAt(i)},${yAt(p.overall)}`).join(' ');
+      let grid = '';
+      for (const v of [0, 25, 50, 75, 100]) {
+        const y = yAt(v);
+        grid += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--border-soft)" stroke-dasharray="3 3" />`;
+        grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}%</text>`;
+      }
+      const dots = pts.map((p, i) => `
+        <g>
+          <circle cx="${xAt(i)}" cy="${yAt(p.score)}" r="5" fill="${esc(laneColor[p.laneId] || 'var(--accent)')}" stroke="var(--surface)" stroke-width="1.5">
+            <title>${esc(fmtTime(p.timestamp))} · ${esc(p.laneId)} · ${p.score}% · ${esc(p.summary)}</title>
+          </circle>
+          <text x="${xAt(i)}" y="${h - 10}" text-anchor="middle" font-size="10" fill="var(--muted)">${esc(fmtTime(p.timestamp).slice(0, 5))}</text>
+        </g>`).join('');
+      el('trendChart').innerHTML = `
+        <svg class="svg-box" viewBox="0 0 ${w} ${h}" role="img" aria-label="可完成性趋势图">
+          ${grid}
+          ${pts.length > 1 ? `<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${overallLine}" />` : ''}
+          ${dots}
+        </svg>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px;">
+          ${BOARD.lanes.map(l => `<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${esc(l.color)};margin-right:4px;"></i>${esc(l.id)} (${l.feasibility.score}%)</span>`).join('')}
+        </div>`;
+    }
+
+    function renderFeed() {
+      renderTrend();
+      const fl = el('filterLane').value;
+      const list = BOARD.updates.filter(u => !fl || u.laneId === fl);
+      if (!list.length) {
+        el('feedList').innerHTML = `<div class="empty">暂无上报动态</div>`;
+        return;
+      }
+      el('feedList').innerHTML = list.map(u => `
+        <div class="feed-item">
+          <div class="feed-head">
+            <span><strong>${esc(u.author || u.laneId)}</strong> · ${esc(u.laneId)} · ${fmtTime(u.timestamp)}</span>
+            ${u.feasibility ? `<span class="badge ${esc(u.feasibility.level || 'medium')}">可完成 ${u.feasibility.score}%</span>` : ''}
+          </div>
+          <div class="feed-sum">${esc(u.summary)}</div>
+          ${u.completed?.length ? `<div class="field-label">已完成</div><ul class="feed-ul">${u.completed.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+          ${u.feasibility?.rationale ? `<div style="font-size:12px;color:var(--muted);margin:4px 0;"><strong>评估理由：</strong>${esc(u.feasibility.rationale)}</div>` : ''}
+          ${u.next?.length ? `<div class="field-label">下一步</div><ul class="feed-ul">${u.next.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        </div>`).join('');
+    }
+
+    function renderLanes() {
+      const fl = el('filterLane').value;
+      const lanes = BOARD.lanes.filter(l => !fl || l.id === fl);
+      el('lanesGrid').innerHTML = lanes.map(l => `
+        <div class="lane-card" style="--lane-color:${esc(l.color)}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <div>
+              <h3>${esc(l.name)}</h3>
+              <div class="role">${esc(l.owner)} · ${esc(l.role)}</div>
+            </div>
+            <span class="badge ${esc(l.feasibility.level)}">可完成 ${l.feasibility.score}%</span>
+          </div>
+          <div class="bar"><i style="width:${l.stats.progress}%;background:${esc(l.color)}"></i></div>
+          <div class="stats-row">
+            <span class="badge todo">总计 ${l.stats.total}</span>
+            <span class="badge done">完成 ${l.stats.done}</span>
+            <span class="badge in_progress">进行 ${l.stats.inProgress}</span>
+            <span class="badge blocked">阻塞 ${l.stats.blocked}</span>
+            <span class="badge P0">活跃卡点 ${l.stats.openBlockers}</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text);"><strong>可完成性判断：</strong>${esc(l.feasibility.summary)}</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">最近更新：${fmtTime(l.updatedAt)}</div>
+        </div>`).join('');
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      for (const id of ['canvas', 'blockers', 'feed', 'lanes']) {
+        el(`tab-${id}`).classList.toggle('hidden', id !== tab);
+      }
+    }
+
+    document.querySelectorAll('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    el('filterLane').onchange = renderAll;
+    el('filterStatus').onchange = renderCanvas;
+    el('btnRefresh').onclick = loadBoard;
+    el('btnTheme').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    el('btnReport').onclick = () => el('reportModal').classList.add('open');
+    el('closeModal').onclick = () => el('reportModal').classList.remove('open');
+    el('reportModal').onclick = (e) => { if (e.target === el('reportModal')) el('reportModal').classList.remove('open'); };
+    el('drawerOverlay').onclick = (e) => { if (e.target === el('drawerOverlay')) el('drawerOverlay').classList.remove('open'); };
+
+    loadBoard();
+  </script>
+</body>
+</html>

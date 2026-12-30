@@ -1,0 +1,57 @@
+{
+  "laneId": "lane-d",
+  "owner": "待认领（暂由泳道 A AI 托管）",
+  "updatedAt": "2026-12-30T16:45:00+08:00",
+  "feasibility": {
+    "score": 60,
+    "level": "medium",
+    "summary": "技术方案清晰且不依赖外部计费报数（改为我方自管实时计费），主要风险在于人力是否独立认领以及周二前合拢速度。"
+  },
+  "tasks": [
+    {
+      "id": "D-01",
+      "milestone": "D0",
+      "title": "搭建物理隔离 services/toolhub/ 骨架与零引用 CI 门禁",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 90,
+      "dependsOn": ["A-01"],
+      "acceptance": "services/toolhub 可独立编译；CI 禁止 import mofang/services/tool/...；不动老目录",
+      "note": ""
+    },
+    {
+      "id": "D-02",
+      "milestone": "D1",
+      "title": "toolhub 定时拉取中台合并索引 + search/call/raw_probe + Builtin 重写（含 erp.library.*）",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 65,
+      "dependsOn": ["D-01", "A-02"],
+      "acceptance": "剥空串 / 逐能力 siteFormat / 脱敏 / 复合只读并发合账；商品库收口为唯一数据源",
+      "note": ""
+    },
+    {
+      "id": "D-03",
+      "milestone": "D1",
+      "title": "自管新计费规则表 + toolhub 统一计费中间件（复用 services/user 账户底座）",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 65,
+      "dependsOn": ["D-01", "A-02"],
+      "acceptance": "拔除 _billing hint；缺规则强阻断禁止静默 0 扣费；预冻结退差/cache=true 照扣/复合合 1 笔账；make check-sql & test-sql 零 SKIP",
+      "note": "已定由我方自主实时计量，中台 calls/budget 仅作周期成本对账"
+    },
+    {
+      "id": "D-04",
+      "milestone": "D2",
+      "title": "资源中心素材多版本（is_primary）与服务端事件 seq/断线快照接口",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 75,
+      "dependsOn": ["A-02"],
+      "acceptance": "支持保留旧版与主素材切换；seq 递增丢旧事件、缺序可拉最新快照",
+      "note": ""
+    }
+  ],
+  "blockers": []
+}

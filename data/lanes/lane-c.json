@@ -1,0 +1,57 @@
+{
+  "laneId": "lane-c",
+  "owner": "时忻序",
+  "updatedAt": "2026-12-30T16:45:00+08:00",
+  "feasibility": {
+    "score": 82,
+    "level": "high",
+    "summary": "V2 组件规范与 card-kit 基础已在仓内，依赖泳道 A 在 Day 0 冻结 FlowPresentation props 即可并行推进。"
+  },
+  "tasks": [
+    {
+      "id": "C-01",
+      "milestone": "D0",
+      "title": "对齐 FlowPresentation props 与 card-kit 积木拆解 + mock 数据集",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 90,
+      "dependsOn": [],
+      "acceptance": "确认待替换 TeamCardTabs 范围与待清理 v099 旧件清单",
+      "note": ""
+    },
+    {
+      "id": "C-02",
+      "milestone": "D1",
+      "title": "card-kit 主体收口（行内协作区、任务状态栏联动、单专家无框容器）",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 85,
+      "dependsOn": ["C-01"],
+      "acceptance": "本地 mock 态全部可交互预览",
+      "note": ""
+    },
+    {
+      "id": "C-03",
+      "milestone": "D2",
+      "title": "补齐 V2 新积木并清理重复 card-host/v099/* 旧件",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 80,
+      "dependsOn": ["C-02"],
+      "acceptance": "同源可点指标 + 右侧筛选联动、部分交付二轮入口、方案确认撤销卡全部完成自测",
+      "note": ""
+    },
+    {
+      "id": "C-04",
+      "milestone": "D3",
+      "title": "真流式联调 + 暗色/窄屏/大列表/键盘焦点验收与修复",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 75,
+      "dependsOn": ["C-03", "A-05", "D-04"],
+      "acceptance": "真后端驱动无白屏/闪烁/错位；老会话静态快照可读；UI P0/P1 清零（D4 完成验收）",
+      "note": ""
+    }
+  ],
+  "blockers": []
+}
