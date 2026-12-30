@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:44:22+08:00",
+  "generatedAt": "2026-12-30T17:45:21+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -167,7 +167,7 @@
     "p0Blockers": 2,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 2
+    "totalUpdates": 3
   },
   "lanes": [
     {
@@ -176,11 +176,11 @@
       "role": "契约冻结 · 对话流 V2 · 意图 · 20 位专家包 · ToolHub 接线 · pre→dev 同步（暂兼托管底座）",
       "color": "#2f81f7",
       "owner": "熊文杰",
-      "updatedAt": "2026-12-30T17:35:00+08:00",
+      "updatedAt": "2026-12-30T17:45:21+08:00",
       "feasibility": {
         "score": 76,
         "level": "medium",
-        "summary": "已完成三仓源码级深度扫描，补齐前端 7 处直调点、local_library_ops 保护、计费账单汇总与分区表迁移防坑清单，并明确王炜负责泳道 B。"
+        "summary": "后端/计费/前端/节点隐藏雷点已在开工前排清，全员可通过 install.sh 一键同步方案与技能"
       },
       "stats": {
         "total": 10,
@@ -683,6 +683,29 @@
   ],
   "updates": [
     {
+      "id": "20261230-174521-lane-a-report",
+      "timestamp": "2026-12-30T17:45:21+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "report",
+      "summary": "完成三仓源码级深扫补漏、更新泳道 B 负责人为王炜，同步 7 份重构方案入库并发布 Skill v2.1 自更新",
+      "completed": [
+        "更新泳道 B 负责人为王炜并校准 26 项任务与 G1~G6 闸门",
+        "合入三仓深扫补丁（ecom/config/SettleReservation/resolveBillIdentity/local_library_ops保护/v099白名单/24节点分档/分区表与不可变触发器）",
+        "同步 7 份方案与双线路线图至 docs/，升级 mofang-sprint-board v2.1 支持 self-update 与 install.sh 一键同步"
+      ],
+      "next": [
+        "启动 A-01 切出 refactor/20261230-toolhub-v2 分支与 B-01 数据中台全量拨测"
+      ],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 76,
+        "level": "medium",
+        "rationale": "后端/计费/前端/节点隐藏雷点已在开工前排清，全员可通过 install.sh 一键同步方案与技能"
+      }
+    },
+    {
       "id": "20261230-164838-lane-a-report",
       "timestamp": "2026-12-30T16:48:38+08:00",
       "laneId": "lane-a",
@@ -747,6 +770,14 @@
       "overall": 74,
       "author": "熊文杰",
       "summary": "调整排期至 01-09（周六）并补齐 pre→dev 双线专项合入机制（任务 A-10 与闸门 G6）"
+    },
+    {
+      "timestamp": "2026-12-30T17:45:21+08:00",
+      "laneId": "lane-a",
+      "score": 76,
+      "overall": 76,
+      "author": "熊文杰",
+      "summary": "完成三仓源码级深扫补漏、更新泳道 B 负责人为王炜，同步 7 份重构方案入库并发布 Skill v2.1 自更新"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "laneId": "lane-a",
   "owner": "熊文杰",
-  "updatedAt": "2026-12-30T17:35:00+08:00",
+  "updatedAt": "2026-12-30T17:45:21+08:00",
   "feasibility": {
     "score": 76,
     "level": "medium",
-    "summary": "已完成三仓源码级深度扫描，补齐前端 7 处直调点、local_library_ops 保护、计费账单汇总与分区表迁移防坑清单，并明确王炜负责泳道 B。"
+    "summary": "后端/计费/前端/节点隐藏雷点已在开工前排清，全员可通过 install.sh 一键同步方案与技能"
   },
   "tasks": [
     {
@@ -26,7 +26,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 85,
-      "dependsOn": ["A-01"],
+      "dependsOn": [
+        "A-01"
+      ],
       "acceptance": "tooltaxonomy 去业务 MCP（保 core.page_browser）；锁定 product_library_ops/crm_ops/env_ops/shop_auth_ops 收口边界，100% 保留 local_library_ops 与 usePageTools",
       "note": "12-31 18:00 硬闸门 G1"
     },
@@ -37,7 +39,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 85,
-      "dependsOn": ["A-02"],
+      "dependsOn": [
+        "A-02"
+      ],
       "acceptance": "gateway intent_classify.go + 前端 l0-rules.ts 同源；codex-config.ts 8 个旧 MCP 移入 RETIRED_MCP_SERVERS；8 份 .templateprompt（含 shared-canvas-widgets/team-dispatch-guard）与单测全绿",
       "note": ""
     },
@@ -48,7 +52,11 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 75,
-      "dependsOn": ["A-02", "D-02", "B-02"],
+      "dependsOn": [
+        "A-02",
+        "D-02",
+        "B-02"
+      ],
       "acceptance": "保留 /v1/client/tools/catalog ETag 快照缓存；修复 hub-code-mode-data.ts 子专家快照漏查；改齐画布/codex-middleware/AsyncJobWatcher 等 7 处硬编码点；typecheck 与单测全绿",
       "note": ""
     },
@@ -59,7 +67,10 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 72,
-      "dependsOn": ["A-02", "C-01"],
+      "dependsOn": [
+        "A-02",
+        "C-01"
+      ],
       "acceptance": "handoff-data-store 扩展集合投影；coordinator.ts (6/6/4) + core-catalog.ts team_plan_dispatch maxItems=6；支持部分交付二轮补选",
       "note": ""
     },
@@ -70,7 +81,11 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 78,
-      "dependsOn": ["A-03", "B-02", "D-02"],
+      "dependsOn": [
+        "A-03",
+        "B-02",
+        "D-02"
+      ],
       "acceptance": "清零供应商名与 /toomcp 10 个 demo 工具引用；最小域授权；合入 V2 交付规范；ForbiddenVendorTokens 与引用存在性门禁全绿",
       "note": ""
     },
@@ -81,7 +96,10 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 75,
-      "dependsOn": ["D-03", "D-04"],
+      "dependsOn": [
+        "D-03",
+        "D-04"
+      ],
       "acceptance": "pricing_rule 精确过滤（严禁误关 model_price/proxy/env/voice_asr）；自建专家 INSERT 新 expert_version（避不可变触发器）；覆盖 mofang_file 分区表、mf_workflow_node_instance、tc_task_plan、ecom_capability",
       "note": ""
     },
@@ -92,7 +110,15 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 68,
-      "dependsOn": ["A-04", "A-05", "A-06", "A-07", "C-03", "D-03", "D-04"],
+      "dependsOn": [
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "C-03",
+        "D-03",
+        "D-04"
+      ],
       "acceptance": "20 专家双模型对比/Code Mode/并发/二轮全通；账单页展示与余额对账差额为 0；克隆库迁移耗时与回滚 RTO 验证完备",
       "note": ""
     },
@@ -103,7 +129,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 78,
-      "dependsOn": ["A-01"],
+      "dependsOn": [
+        "A-01"
+      ],
       "acceptance": "每日记录已同步 pre SHA；老 services/tool 改动按“一方业务/计费 Bug 在 toolhub 复刻 / 老三方专属免同步”判别清零（硬闸门 G6）",
       "note": "贯穿 D1–D6，01-08 全量审计，01-09 上午终检"
     },
@@ -114,7 +142,12 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 74,
-      "dependsOn": ["A-08", "A-10", "B-07", "C-05"],
+      "dependsOn": [
+        "A-08",
+        "A-10",
+        "B-07",
+        "C-05"
+      ],
       "acceptance": "G1~G6 全部绿灯后按序发布新栈并完成 S7 四项必测冒烟后放流",
       "note": "01-09 周六封版日"
     }
@@ -126,7 +159,11 @@
       "status": "open",
       "title": "泳道 D（toolhub 底座 / Builtin+ecom+config / 新计费 / mofang_file）尚未指派专职后端",
       "detail": "当前已明确三人分工（熊文杰、王炜、时忻序）；若泳道 D 全部由泳道 A 并行 AI Worktree 托管，Day 1~Day 2 后端改造与联调密度较高。",
-      "impactedLanes": ["lane-a", "lane-d", "lane-b"],
+      "impactedLanes": [
+        "lane-a",
+        "lane-d",
+        "lane-b"
+      ],
       "owner": "熊文杰",
       "mitigation": "12-30~12-31 确认是否增派第 4 位后端接手 lane-d；否则严格执行多 Worktree AI 隔离并在 01-05 启用边缘能力裁剪阀。",
       "eta": "2026-12-31",
