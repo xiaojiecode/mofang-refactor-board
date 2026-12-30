@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T16:45:37+08:00",
+  "generatedAt": "2026-12-30T16:48:34+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
-  "targetWindow": "2026-12-30 ~ 2027-01-08",
-  "holidayNote": "2027-01-01（周五）~ 2027-01-03（周日）元旦假期，不排硬交付",
-  "definitionOfDone": "截至 01-08（周五），services/toolhub、自管新计费、数据中台适配、前端 ToolHub/Code Mode、对话流 V2、18+2 专家包与 24+ 工作流节点全端联调跑通、回归与克隆库迁移彩排达标、具备切流条件。",
+  "targetWindow": "2026-12-30 ~ 2027-01-09（下周六）",
+  "holidayNote": "2027-01-01 ~ 01-03 元旦假期；01-09（周六）正常上班，双线并行（pre 日常线需持续合入 dev 重构线）",
+  "definitionOfDone": "截至 01-09（周六），services/toolhub、自管新计费、数据中台适配、前端 ToolHub/Code Mode、对话流 V2、18+2 专家包与 24+ 工作流节点全端联调跑通、回归与克隆库迁移彩排达标、pre→dev 同步清零、具备切流条件。",
   "hardGates": [
     {
       "id": "G1",
@@ -19,17 +19,22 @@
     {
       "id": "G3",
       "label": "同题盲测核心效果不低于基线（美/非美/合规/多模态）",
-      "due": "2027-01-08"
+      "due": "2027-01-09"
     },
     {
       "id": "G4",
       "label": "自管计费全覆盖零漏扣、对账差额为 0",
-      "due": "2027-01-08"
+      "due": "2027-01-09"
     },
     {
       "id": "G5",
-      "label": "全部自动化门禁绿灯（TC-06 / 供应商禁词 / SQL 测试）",
-      "due": "2027-01-08"
+      "label": "全部自动化门禁绿灯（TC-06 / 禁词 / SQL 测试）",
+      "due": "2027-01-09"
+    },
+    {
+      "id": "G6",
+      "label": "pre → dev 同步清零（老 tool 修复已判别复刻）",
+      "due": "2027-01-09"
     }
   ],
   "milestones": [
@@ -65,9 +70,15 @@
     },
     {
       "id": "D5",
-      "label": "Day 5 封版切流",
+      "label": "Day 5 清零与合入",
       "date": "01-08 周五",
-      "focus": "P0/P1 清零 + 半天内部冒烟 + 闸门签收与切流决策"
+      "focus": "P0/P1 清零 + 二轮复测 + pre → dev 全量同步"
+    },
+    {
+      "id": "D6",
+      "label": "Day 6 封版切流",
+      "date": "01-09 周六",
+      "focus": "半天内部冒烟 + 6 条硬闸门签收 + 切流窗口"
     }
   ],
   "feasibilityLevels": [
@@ -97,14 +108,14 @@
     }
   ],
   "summary": {
-    "totalTasks": 23,
+    "totalTasks": 24,
     "cutTasks": 0,
     "doneTasks": 0,
     "inProgressTasks": 0,
     "blockedTasks": 0,
-    "todoTasks": 23,
+    "todoTasks": 24,
     "progress": 0,
-    "feasibilityScore": 68,
+    "feasibilityScore": 69,
     "feasibilityLevel": "medium",
     "openBlockers": 2,
     "p0Blockers": 2,
@@ -119,19 +130,19 @@
       "role": "契约冻结 · 对话流 V2 · 意图 · 专家包 · ToolHub 接线（暂兼托管底座与计费）",
       "color": "#2f81f7",
       "owner": "熊文杰",
-      "updatedAt": "2026-12-30T16:45:00+08:00",
+      "updatedAt": "2026-12-30T16:50:00+08:00",
       "feasibility": {
-        "score": 70,
+        "score": 74,
         "level": "medium",
-        "summary": "整体方案与契约思路已对齐，只要 12-31 锁死中台可用清单并尽早切分后端底座人力，下周内接通可控。"
+        "summary": "下周延至 01-09 周六（6 个工作日），增加一天缓冲与 pre→dev 专项合入清零；主要风险仍是 12-31 中台清单锁定与泳道 D 认领。"
       },
       "stats": {
-        "total": 9,
+        "total": 10,
         "cut": 0,
         "done": 0,
         "inProgress": 0,
         "blocked": 0,
-        "todo": 9,
+        "todo": 10,
         "progress": 0,
         "openBlockers": 1
       }
@@ -328,18 +339,33 @@
     },
     {
       "id": "A-09",
-      "milestone": "D5",
+      "milestone": "D6",
       "title": "P0/P1 清零 + 半天内部冒烟 + 切流闸门签收",
       "status": "todo",
       "progress": 0,
-      "feasibility": 65,
+      "feasibility": 72,
       "dependsOn": [
         "A-08",
+        "A-10",
         "B-06",
         "C-04"
       ],
-      "acceptance": "5 条硬闸门全部通过后切流或锁定次周初切换窗口",
-      "note": "",
+      "acceptance": "6 条硬闸门全部通过后切流或锁定次周初切换窗口",
+      "note": "01-09 周六封版日",
+      "laneId": "lane-a"
+    },
+    {
+      "id": "A-10",
+      "milestone": "D5",
+      "title": "双线同步：pre 环境其他同事需求/改动/Bug 专项合入 dev",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 75,
+      "dependsOn": [
+        "A-01"
+      ],
+      "acceptance": "每日 17:30 同步一次 pre→dev 并记录 SHA；老 services/tool 改动按“一方业务 Bug 在 toolhub 复刻 / 老三方免同步”判别清零",
+      "note": "持续贯穿 D1–D6，01-08 做封版前全量核对、01-09 上午终检",
       "laneId": "lane-a"
     },
     {

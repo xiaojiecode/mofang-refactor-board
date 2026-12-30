@@ -1,11 +1,11 @@
 {
   "laneId": "lane-a",
   "owner": "熊文杰",
-  "updatedAt": "2026-12-30T16:45:00+08:00",
+  "updatedAt": "2026-12-30T16:50:00+08:00",
   "feasibility": {
-    "score": 70,
+    "score": 74,
     "level": "medium",
-    "summary": "整体方案与契约思路已对齐，只要 12-31 锁死中台可用清单并尽早切分后端底座人力，下周内接通可控。"
+    "summary": "下周延至 01-09 周六（6 个工作日），增加一天缓冲与 pre→dev 专项合入清零；主要风险仍是 12-31 中台清单锁定与泳道 D 认领。"
   },
   "tasks": [
     {
@@ -98,14 +98,25 @@
     },
     {
       "id": "A-09",
-      "milestone": "D5",
+      "milestone": "D6",
       "title": "P0/P1 清零 + 半天内部冒烟 + 切流闸门签收",
       "status": "todo",
       "progress": 0,
-      "feasibility": 65,
-      "dependsOn": ["A-08", "B-06", "C-04"],
-      "acceptance": "5 条硬闸门全部通过后切流或锁定次周初切换窗口",
-      "note": ""
+      "feasibility": 72,
+      "dependsOn": ["A-08", "A-10", "B-06", "C-04"],
+      "acceptance": "6 条硬闸门全部通过后切流或锁定次周初切换窗口",
+      "note": "01-09 周六封版日"
+    },
+    {
+      "id": "A-10",
+      "milestone": "D5",
+      "title": "双线同步：pre 环境其他同事需求/改动/Bug 专项合入 dev",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 75,
+      "dependsOn": ["A-01"],
+      "acceptance": "每日 17:30 同步一次 pre→dev 并记录 SHA；老 services/tool 改动按“一方业务 Bug 在 toolhub 复刻 / 老三方免同步”判别清零",
+      "note": "持续贯穿 D1–D6，01-08 做封版前全量核对、01-09 上午终检"
     }
   ],
   "blockers": [

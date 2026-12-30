@@ -1,6 +1,6 @@
 # 魔方全域重构进度画板（`mofang-refactor-board`）
 
-用于协同追踪 **2026-12-30 ~ 2027-01-08** 全域重构（数据中台一刀切 · `services/toolhub` · 自管新计费 · 对话流 V2 · 工作流 V2）的每日进度、活跃卡点与各泳道可完成性。
+用于协同追踪 **2026-12-30 ~ 2027-01-09（下周六）** 全域重构（数据中台一刀切 · `services/toolhub` · 自管新计费 · 对话流 V2 · 工作流 V2 · `pre → dev` 双线同步）的每日进度、活跃卡点与各泳道可完成性。
 
 - **在线画板（GitHub Pages）**：https://xiaojiecode.github.io/mofang-refactor-board/
 - **仓库设计（零冲突）**：各泳道状态拆分为 `data/lanes/lane-*.json`，每次主动上报单独落盘 `data/updates/<timestamp>-*.json`，`push main` 后由 GitHub Actions 自动校验、聚合 `data/board.generated.json` 并刷新 Pages。

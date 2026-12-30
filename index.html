@@ -186,9 +186,9 @@
     .canvas-scroll { overflow-x: auto; padding-bottom: 6px; }
     .matrix {
       display: grid;
-      grid-template-columns: 205px repeat(6, minmax(205px, 1fr));
+      grid-template-columns: 205px repeat(7, minmax(195px, 1fr));
       gap: 10px;
-      min-width: 1460px;
+      min-width: 1640px;
     }
     .m-head {
       background: var(--surface-2);
@@ -248,7 +248,7 @@
     /* Gates strip */
     .gates {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 8px;
       margin-top: 14px;
     }
@@ -517,12 +517,12 @@
     }
 
     function daysLeft() {
-      const target = new Date('2027-01-08T18:00:00+08:00');
+      const target = new Date('2027-01-09T18:00:00+08:00');
       const diff = target - Date.now();
       const d = Math.ceil(diff / 86400000);
-      if (d > 0) return `距 01-08 封版约 ${d} 天`;
+      if (d > 0) return `距 01-09（周六）约 ${d} 天`;
       if (d === 0) return '今日封版验收日';
-      return '已过原定 01-08 节点';
+      return '已过原定 01-09 节点';
     }
 
     function renderAll() {
@@ -560,7 +560,7 @@
         <div class="kpi" data-jump="lanes">
           <div class="label"><span>目标窗口 & 上报次数</span><span>${s.totalUpdates} 条动态</span></div>
           <div class="val" style="font-size:21px;padding-top:6px;">${esc(daysLeft())}</div>
-          <div class="foot">01-06 12:00 首次全端合拢 · 01-08 封版闸门</div>
+          <div class="foot">01-06 12:00 首次全端合拢 · 01-09 周六封版（含 pre→dev）</div>
         </div>
       `;
       el('kpis').querySelectorAll('[data-jump]').forEach(node => {
