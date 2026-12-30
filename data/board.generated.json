@@ -1,39 +1,41 @@
 {
-  "generatedAt": "2026-12-30T16:48:38+08:00",
-  "project": "魔方全域重构（数据中台一刀切 · toolhub · 新计费 · 对话流 V2 · 工作流 V2）",
+  "generatedAt": "2026-12-30T17:44:22+08:00",
+  "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
+  "branch": "refactor/20261230-toolhub-v2",
+  "skillVersion": "2.1.0",
   "targetWindow": "2026-12-30 ~ 2027-01-09（下周六）",
-  "holidayNote": "2027-01-01 ~ 01-03 元旦假期；01-09（周六）正常上班，双线并行（pre 日常线需持续合入 dev 重构线）",
-  "definitionOfDone": "截至 01-09（周六），services/toolhub、自管新计费、数据中台适配、前端 ToolHub/Code Mode、对话流 V2、18+2 专家包与 24+ 工作流节点全端联调跑通、回归与克隆库迁移彩排达标、pre→dev 同步清零、具备切流条件。",
+  "holidayNote": "2027-01-01 ~ 01-03 元旦假期；01-09（周六）正常上班，双线并行（pre 日常线每日 17:30 合入 dev 重构线）",
+  "definitionOfDone": "截至 01-09（周六），services/toolhub、自管新计费、数据中台适配、services/ecom 与 services/config 切流、前端 ToolHub/Code Mode、对话流 V2、18+2（20 位）官方专家包与 24 个工作流生产节点（13 条官方工作流）全端联调跑通、双盲评测与克隆库迁移彩排达标、pre→dev 同步清零、具备切流条件。",
   "hardGates": [
     {
       "id": "G1",
-      "label": "12-31 契约冻结与中台可用清单签收",
+      "label": "12-31 18:00 契约冻结与中台可用清单签收（含旧节点归档确认）",
       "due": "2026-12-31"
     },
     {
       "id": "G2",
-      "label": "01-06 12:00 首次全端合拢联调",
+      "label": "01-06 12:00 首次全端合拢联调（含 toolhub/计费/对话/工作流/处理中心）",
       "due": "2027-01-06"
     },
     {
       "id": "G3",
-      "label": "同题盲测核心效果不低于基线（美/非美/合规/多模态）",
+      "label": "同题双盲评测核心效果不低于基线（美/非美/合规/1688/多模态）",
       "due": "2027-01-09"
     },
     {
       "id": "G4",
-      "label": "自管计费全覆盖零漏扣、对账差额为 0",
+      "label": "自管计费 100% 覆盖零漏扣、账单页展示与余额对账差额为 0",
       "due": "2027-01-09"
     },
     {
       "id": "G5",
-      "label": "全部自动化门禁绿灯（TC-06 / 禁词 / SQL 测试）",
+      "label": "全部门禁绿灯（zero-import/禁词/TC-06/SQL）+ 克隆库迁移回滚彩排通过",
       "due": "2027-01-09"
     },
     {
       "id": "G6",
-      "label": "pre → dev 同步清零（老 tool 修复已判别复刻）",
+      "label": "pre → dev 双线同步清零（老 tool 一方业务/计费修复已复刻）",
       "due": "2027-01-09"
     }
   ],
@@ -42,43 +44,87 @@
       "id": "D0",
       "label": "Day 0 契约冻结",
       "date": "12-30 ~ 12-31",
-      "focus": "拉新分支、冻 4 份契约、中台全量拨测与缺口定表"
+      "focus": "拉统一分支、冻 4 份契约、中台全量拨测与缺口定表"
     },
     {
       "id": "D1",
       "label": "Day 1 底座成型",
       "date": "01-04 周一",
-      "focus": "toolhub + 新计费中间件 + 覆盖配置 + card-kit 主体"
+      "focus": "toolhub/ecom/config + 新计费闭环 + 覆盖配置 + card-kit 主体"
     },
     {
       "id": "D2",
       "label": "Day 2 垂直贯通",
       "date": "01-05 周二",
-      "focus": "ToolHub/Code Mode + 对话流 V2 框架 + 工作流首批节点"
+      "focus": "ToolHub/7直调点/Code Mode + 对话流 V2 + 前 15 生产节点"
     },
     {
       "id": "D3",
       "label": "Day 3 全端合拢",
       "date": "01-06 周三",
-      "focus": "12:00 联调卡点 + 专家包 + 剩余节点 + 迁移 CLI"
+      "focus": "12:00 联调卡点 + 20 专家包 + 剩余重度节点 + 迁移 CLI"
     },
     {
       "id": "D4",
       "label": "Day 4 评测回归",
       "date": "01-07 周四",
-      "focus": "双盲评测 + 全量回归 + 计费对账 + 迁移彩排"
+      "focus": "双盲评测 + 全量回归 + 计费对账 + 克隆库迁移彩排"
     },
     {
       "id": "D5",
       "label": "Day 5 清零与合入",
       "date": "01-08 周五",
-      "focus": "P0/P1 清零 + 二轮复测 + pre → dev 全量同步"
+      "focus": "P0/P1 清零 + 二轮复测签收 + pre → dev 全量同步"
     },
     {
       "id": "D6",
       "label": "Day 6 封版切流",
       "date": "01-09 周六",
-      "focus": "半天内部冒烟 + 6 条硬闸门签收 + 切流窗口"
+      "focus": "半天内部冒烟 + G1~G6 闸门签收 + 切流窗口"
+    }
+  ],
+  "docs": [
+    {
+      "id": "readme",
+      "title": "00 · 方案总索引与 10 条高危防坑红线",
+      "path": "docs/README.md",
+      "audience": "全员必读"
+    },
+    {
+      "id": "master",
+      "title": "01 · 魔方全域重构统筹方案（v2 深扫版）",
+      "path": "docs/master-refactor-plan.md",
+      "audience": "全员必读"
+    },
+    {
+      "id": "migration",
+      "title": "02 · 零兼容统一迁移方案（9 类物理库表）",
+      "path": "docs/unified-migration-plan.md",
+      "audience": "后端 / 切流"
+    },
+    {
+      "id": "risks",
+      "title": "03 · 重构后产品实际风险与效果问题清单",
+      "path": "docs/product-risks-and-impact.md",
+      "audience": "产品 / 评测 / 研发"
+    },
+    {
+      "id": "assessment",
+      "title": "04 · 数据中台接入架构对比与效果预期评估",
+      "path": "docs/architecture-risk-assessment.md",
+      "audience": "产品 / 架构评估"
+    },
+    {
+      "id": "schedule",
+      "title": "05 · 全域重构档期与每日硬产出计划（至 01-09）",
+      "path": "docs/sprint-schedule.md",
+      "audience": "全员每日对表"
+    },
+    {
+      "id": "chat-v2",
+      "title": "06 · 流式对话 V2 实现规范（附 mf-client 源码映射）",
+      "path": "docs/chat-v2-spec.md",
+      "audience": "熊文杰 / 时忻序"
     }
   ],
   "feasibilityLevels": [
@@ -108,14 +154,14 @@
     }
   ],
   "summary": {
-    "totalTasks": 24,
+    "totalTasks": 26,
     "cutTasks": 0,
     "doneTasks": 0,
     "inProgressTasks": 0,
     "blockedTasks": 0,
-    "todoTasks": 24,
+    "todoTasks": 26,
     "progress": 0,
-    "feasibilityScore": 69,
+    "feasibilityScore": 72,
     "feasibilityLevel": "medium",
     "openBlockers": 2,
     "p0Blockers": 2,
@@ -127,14 +173,14 @@
     {
       "id": "lane-a",
       "name": "泳道 A · 业务编排与对话流",
-      "role": "契约冻结 · 对话流 V2 · 意图 · 专家包 · ToolHub 接线（暂兼托管底座与计费）",
+      "role": "契约冻结 · 对话流 V2 · 意图 · 20 位专家包 · ToolHub 接线 · pre→dev 同步（暂兼托管底座）",
       "color": "#2f81f7",
       "owner": "熊文杰",
-      "updatedAt": "2026-12-30T16:48:38+08:00",
+      "updatedAt": "2026-12-30T17:35:00+08:00",
       "feasibility": {
-        "score": 74,
+        "score": 76,
         "level": "medium",
-        "summary": "多出周六一天缓冲且把 pre→dev 合入显式纳入每日动作，降低切流回退风险"
+        "summary": "已完成三仓源码级深度扫描，补齐前端 7 处直调点、local_library_ops 保护、计费账单汇总与分区表迁移防坑清单，并明确王炜负责泳道 B。"
       },
       "stats": {
         "total": 10,
@@ -150,22 +196,22 @@
     {
       "id": "lane-b",
       "name": "泳道 B · 数据中台与工作流",
-      "role": "中台能力适配 · 质量评测 · 精修覆盖配置 · 工作流 24+ 节点",
+      "role": "中台能力适配 · 质量双盲评测 · 精修覆盖配置 · 工作流 24 个生产节点（13 条官方流）",
       "color": "#1a7f37",
-      "owner": "成员 B",
-      "updatedAt": "2026-12-30T16:45:00+08:00",
+      "owner": "王炜",
+      "updatedAt": "2026-12-30T17:35:00+08:00",
       "feasibility": {
-        "score": 60,
+        "score": 64,
         "level": "medium",
-        "summary": "中台能力覆盖度、非美站国家码、多模态效果与 1688 缺口是最大不确定项，需在 12-31 前完成拨测摸底。"
+        "summary": "源码深扫已查明 24 个生产节点中有 9 个已走 dp_*、6 个纯一方，重度改造收敛为 9 个三方耦合节点（其中 2 个旧 aoxia 研究节点可确认归档）；核心变量仍在中台非美站/1688/多模态拨测摸底。"
       },
       "stats": {
-        "total": 6,
+        "total": 7,
         "cut": 0,
         "done": 0,
         "inProgress": 0,
         "blocked": 0,
-        "todo": 6,
+        "todo": 7,
         "progress": 0,
         "openBlockers": 1
       }
@@ -173,37 +219,37 @@
     {
       "id": "lane-c",
       "name": "泳道 C · 对话流组件与视觉",
-      "role": "card-kit 统一收口 · V2 新积木 · 暗色/窄屏/焦点验收",
+      "role": "card-kit 统一收口 · V2 新积木 · v099 白名单清理 · 暗色/窄屏/焦点/老会话验收",
       "color": "#8250df",
       "owner": "时忻序",
-      "updatedAt": "2026-12-30T16:45:00+08:00",
+      "updatedAt": "2026-12-30T17:35:00+08:00",
       "feasibility": {
         "score": 82,
         "level": "high",
-        "summary": "V2 组件规范与 card-kit 基础已在仓内，依赖泳道 A 在 Day 0 冻结 FlowPresentation props 即可并行推进。"
+        "summary": "V2 实现规范与 mf-client 目录映射已入库 docs/chat-v2-spec.md，并已划清 card-host/v099/ 90 个文件的保护红线与 13 个可清理旧卡白名单。"
       },
       "stats": {
-        "total": 4,
+        "total": 5,
         "cut": 0,
         "done": 0,
         "inProgress": 0,
         "blocked": 0,
-        "todo": 4,
+        "todo": 5,
         "progress": 0,
         "openBlockers": 0
       }
     },
     {
       "id": "lane-d",
-      "name": "泳道 D · 后端底座待认领",
-      "role": "services/toolhub 独立服务 · Builtin 重写 · 自管新计费 · 素材多版本/seq",
+      "name": "泳道 D · 后端底座与新计费",
+      "role": "services/toolhub · Builtin/ecom/config 切流 · 自管新计费 · mofang_file 多版本/seq",
       "color": "#d97706",
-      "owner": "待认领（暂由泳道 A AI 托管）",
-      "updatedAt": "2026-12-30T16:45:00+08:00",
+      "owner": "待认领（暂由熊文杰并行 AI 托管）",
+      "updatedAt": "2026-12-30T17:35:00+08:00",
       "feasibility": {
-        "score": 60,
+        "score": 65,
         "level": "medium",
-        "summary": "技术方案清晰且不依赖外部计费报数（改为我方自管实时计费），主要风险在于人力是否独立认领以及周二前合拢速度。"
+        "summary": "后端深扫已排清 services/ecom、services/config 专家校验、ModelCatalogService、SettleReservation/resolveBillIdentity 及 mofang_file 分区唯一索引全部隐藏坑位，技术路径确定。"
       },
       "stats": {
         "total": 4,
@@ -221,47 +267,47 @@
     {
       "id": "A-01",
       "milestone": "D0",
-      "title": "三仓从 origin/dev 拉新分支并摘取 20261223 纯净资产",
+      "title": "三仓从 origin/dev 切出 refactor/20261230-toolhub-v2 并摘取 20261223 纯净资产",
       "status": "todo",
       "progress": 0,
       "feasibility": 90,
       "dependsOn": [],
-      "acceptance": "mofang-server / mf-client / mofang_nodes 新分支就绪；不 rebase 老分支",
-      "note": "统筹方案、迁移方案、风险文档与排期表已定稿",
+      "acceptance": "保留本地未提交改动；mofang-server / mf-client / mofang_nodes 统一新分支就绪；dbx 核实 2 个库内官方专家 ID",
+      "note": "全套 v2 深扫方案已同步入 docs/",
       "laneId": "lane-a"
     },
     {
       "id": "A-02",
       "milestone": "D0",
-      "title": "冻结 4 份跨端契约（ToolSpec / Thrift / 计价键 / FlowPresentation）",
+      "title": "冻结 4 份跨端契约（ToolSpec / toolhub.thrift / 计价键 / FlowPresentation）",
       "status": "todo",
       "progress": 0,
       "feasibility": 85,
       "dependsOn": [
         "A-01"
       ],
-      "acceptance": "tooltaxonomy 去掉业务 MCP；4 份契约提交并广播全员",
-      "note": "12-31 18:00 硬卡点",
+      "acceptance": "tooltaxonomy 去业务 MCP（保 core.page_browser）；锁定 product_library_ops/crm_ops/env_ops/shop_auth_ops 收口边界，100% 保留 local_library_ops 与 usePageTools",
+      "note": "12-31 18:00 硬闸门 G1",
       "laneId": "lane-a"
     },
     {
       "id": "A-03",
       "milestone": "D1",
-      "title": "intent_classify 同源域名改造与系统提示词清供应商名",
+      "title": "前后端 L0/L1 意图同源改造、清退 8 个残留 HTTP MCP 与 8 份提示词模板同步",
       "status": "todo",
       "progress": 0,
       "feasibility": 85,
       "dependsOn": [
         "A-02"
       ],
-      "acceptance": "intent_classify 读取 tooltaxonomy.IntentAllowedDomains()，单测与禁词门禁全绿",
+      "acceptance": "gateway intent_classify.go + 前端 l0-rules.ts 同源；codex-config.ts 8 个旧 MCP 移入 RETIRED_MCP_SERVERS；8 份 .templateprompt（含 shared-canvas-widgets/team-dispatch-guard）与单测全绿",
       "note": "",
       "laneId": "lane-a"
     },
     {
       "id": "A-04",
       "milestone": "D2",
-      "title": "前端 ToolHub 接线 + 商品库去重 + Code Mode 按 effectMode 放行",
+      "title": "前端 ToolHub 接线 + 7 处 gw.* 直调点收口 + Code Mode 按 effectMode 放行",
       "status": "todo",
       "progress": 0,
       "feasibility": 75,
@@ -270,264 +316,295 @@
         "D-02",
         "B-02"
       ],
-      "acceptance": "保留本地 builtin 注册；local_library_ops 仅留交互；tool_search 合并 toolhub/search；typecheck 与单测全绿",
+      "acceptance": "保留 /v1/client/tools/catalog ETag 快照缓存；修复 hub-code-mode-data.ts 子专家快照漏查；改齐画布/codex-middleware/AsyncJobWatcher 等 7 处硬编码点；typecheck 与单测全绿",
       "note": "",
       "laneId": "lane-a"
     },
     {
       "id": "A-05",
       "milestone": "D2",
-      "title": "对话流 V2 框架（FlowPresentation / 替换 TeamCardTabs / 弹性 Loop / EXEC99-2）",
+      "title": "对话流 V2 框架（FlowPresentation / 集合账本 / 分级弹性 Loop / EXEC99-2）",
       "status": "todo",
       "progress": 0,
-      "feasibility": 70,
+      "feasibility": 72,
       "dependsOn": [
         "A-02",
         "C-01"
       ],
-      "acceptance": "单专家无框直出；多专家行内协作区完成收起；并发单轮≤6/同时≤4；集合账本支持部分交付二轮",
+      "acceptance": "handoff-data-store 扩展集合投影；coordinator.ts (6/6/4) + core-catalog.ts team_plan_dispatch maxItems=6；支持部分交付二轮补选",
       "note": "",
       "laneId": "lane-a"
     },
     {
       "id": "A-06",
       "milestone": "D3",
-      "title": "重写 18+2 官方专家包（SKILL.md / expert-v2.json）",
+      "title": "更新 upgrade-experts-v2.mjs 并重写发布 18+2（共 20 位）官方专家包",
       "status": "todo",
       "progress": 0,
-      "feasibility": 75,
+      "feasibility": 78,
       "dependsOn": [
         "A-03",
-        "B-02"
+        "B-02",
+        "D-02"
       ],
-      "acceptance": "清零供应商名；最小域授权；合入 V2 交付规范；ForbiddenVendorTokens 与引用存在性门禁全绿",
+      "acceptance": "清零供应商名与 /toomcp 10 个 demo 工具引用；最小域授权；合入 V2 交付规范；ForbiddenVendorTokens 与引用存在性门禁全绿",
       "note": "",
       "laneId": "lane-a"
     },
     {
       "id": "A-07",
       "milestone": "D3",
-      "title": "编写零兼容一次性迁移 CLI（scripts/migrate-cutover/）",
+      "title": "编写零兼容一次性迁移 CLI（scripts/migrate-cutover/ 覆盖 9 类物理库表）",
       "status": "todo",
       "progress": 0,
       "feasibility": 75,
       "dependsOn": [
-        "D-03"
+        "D-03",
+        "D-04"
       ],
-      "acceptance": "覆盖新计价规则、自建专家/工作流映射审计、素材 v1 回填、老会话静态快照归一化；--dry-run 可跑",
+      "acceptance": "pricing_rule 精确过滤（严禁误关 model_price/proxy/env/voice_asr）；自建专家 INSERT 新 expert_version（避不可变触发器）；覆盖 mofang_file 分区表、mf_workflow_node_instance、tc_task_plan、ecom_capability",
       "note": "",
       "laneId": "lane-a"
     },
     {
       "id": "A-08",
       "milestone": "D4",
-      "title": "mofang-chat-regression 全量回归 + 自管计费对账 + 克隆库迁移彩排",
+      "title": "mofang-chat-regression + 处理中心回归 + 自管计费对账 + 克隆库迁移与回滚彩排",
       "status": "todo",
       "progress": 0,
-      "feasibility": 65,
+      "feasibility": 68,
       "dependsOn": [
         "A-04",
         "A-05",
         "A-06",
         "A-07",
-        "C-02",
-        "D-03"
+        "C-03",
+        "D-03",
+        "D-04"
       ],
-      "acceptance": "双模型对比/Code Mode/并发/二轮全通；对账差额为 0；彩排耗时与回滚验证记录完备",
+      "acceptance": "20 专家双模型对比/Code Mode/并发/二轮全通；账单页展示与余额对账差额为 0；克隆库迁移耗时与回滚 RTO 验证完备",
       "note": "",
-      "laneId": "lane-a"
-    },
-    {
-      "id": "A-09",
-      "milestone": "D6",
-      "title": "P0/P1 清零 + 半天内部冒烟 + 切流闸门签收",
-      "status": "todo",
-      "progress": 0,
-      "feasibility": 72,
-      "dependsOn": [
-        "A-08",
-        "A-10",
-        "B-06",
-        "C-04"
-      ],
-      "acceptance": "6 条硬闸门全部通过后切流或锁定次周初切换窗口",
-      "note": "01-09 周六封版日",
       "laneId": "lane-a"
     },
     {
       "id": "A-10",
       "milestone": "D5",
-      "title": "双线同步：pre 环境其他同事需求/改动/Bug 专项合入 dev",
+      "title": "双线同步：pre 环境其他同事需求/改动/Bug 每日 17:30 专项合入 dev",
       "status": "todo",
       "progress": 0,
-      "feasibility": 75,
+      "feasibility": 78,
       "dependsOn": [
         "A-01"
       ],
-      "acceptance": "每日 17:30 同步一次 pre→dev 并记录 SHA；老 services/tool 改动按“一方业务 Bug 在 toolhub 复刻 / 老三方免同步”判别清零",
-      "note": "持续贯穿 D1–D6，01-08 做封版前全量核对、01-09 上午终检",
+      "acceptance": "每日记录已同步 pre SHA；老 services/tool 改动按“一方业务/计费 Bug 在 toolhub 复刻 / 老三方专属免同步”判别清零（硬闸门 G6）",
+      "note": "贯穿 D1–D6，01-08 全量审计，01-09 上午终检",
+      "laneId": "lane-a"
+    },
+    {
+      "id": "A-09",
+      "milestone": "D6",
+      "title": "P0/P1 清零 + 半天内部全量冒烟 + G1~G6 硬闸门签收切流",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 74,
+      "dependsOn": [
+        "A-08",
+        "A-10",
+        "B-07",
+        "C-05"
+      ],
+      "acceptance": "G1~G6 全部绿灯后按序发布新栈并完成 S7 四项必测冒烟后放流",
+      "note": "01-09 周六封版日",
       "laneId": "lane-a"
     },
     {
       "id": "B-01",
       "milestone": "D0",
-      "title": "数据中台全量能力拨测 + 缺口清单定表",
+      "title": "数据中台全量能力拨测 + 缺口清单定表 + 旧研究节点归档确认",
       "status": "todo",
       "progress": 0,
-      "feasibility": 65,
+      "feasibility": 68,
       "dependsOn": [],
-      "acceptance": "输出《上线可用 / 降级建议 / 暂下线》表 + siteFormat/缓存/上游消耗参考表（12-31 18:00 锁定）",
-      "note": "重点核查：非美 Amazon、1688、Temu、Shopee/Walmart、多模态模型、原业务 MCP 替代",
+      "acceptance": "12-31 18:00 前输出《上线可用 / 降级建议 / 暂下线》表 + siteFormat/缓存/上游单次消耗参考表；确认将未进官方流且绑死 aoxia_* 的 product-research / product-research-dedup-v2 归档入 NON_PRODUCTION_NODE_CODES",
+      "note": "硬闸门 G1：重点核查非美 Amazon、1688 搜品/变体/同款、Temu、Shopee/Walmart、多模态与原业务 MCP",
       "laneId": "lane-b"
     },
     {
       "id": "B-02",
       "milestone": "D1",
-      "title": "补齐中台精修覆盖配置并通过沙盒调用测试",
+      "title": "补齐中台精修覆盖配置（overrides/*.yaml）并通过沙盒实测",
       "status": "todo",
       "progress": 0,
-      "feasibility": 70,
+      "feasibility": 72,
       "dependsOn": [
         "B-01",
         "A-02"
       ],
-      "acceptance": "全量可用能力具备中文摘要/useWhen/avoidWhen/platforms/siteFormat/effectMode/pricingKey",
+      "acceptance": "全量可用中台能力配齐中文摘要/useWhen/avoidWhen/platforms/siteFormat/effectMode/pricingKey，沙盒调用零空串报错",
       "note": "",
       "laneId": "lane-b"
     },
     {
       "id": "B-03",
       "milestone": "D1",
-      "title": "搭建重构前后同题双盲评测题库",
+      "title": "搭建重构前后同题双盲评测题库与基线样本",
       "status": "todo",
       "progress": 0,
-      "feasibility": 80,
+      "feasibility": 82,
       "dependsOn": [
         "B-01"
       ],
-      "acceptance": "覆盖美站、英/德非美站、合规正负样本、1688 货源及 20-30 组生图/视频原图",
+      "acceptance": "覆盖美站、英/德非美站、合规正负样本、1688 货源及 20-30 组同原图生图/视频样本",
       "note": "",
       "laneId": "lane-b"
     },
     {
       "id": "B-04",
       "milestone": "D2",
-      "title": "services/workflow 切 toolhub + 前 10-12 个核心节点迁移",
+      "title": "services/workflow 切 toolhub + sync:tool-catalog 升级 + A/B 档 15 个生产节点迁移",
       "status": "todo",
       "progress": 0,
-      "feasibility": 65,
+      "feasibility": 72,
       "dependsOn": [
         "A-02",
         "D-02"
       ],
-      "acceptance": "接入 ResolveAtomicV2WorkflowCapability 与 TC-06 门禁；dp-amazon-*/dp-tk-*/选品核心过 gates",
+      "acceptance": "升级 tooling/sync-contracts/tools.mjs 拉取 @semver 快照并启用 TC-06；完成 9 个 dp_* 节点 + 6 个纯一方业务节点过 gates",
       "note": "",
       "laneId": "lane-b"
     },
     {
       "id": "B-05",
       "milestone": "D3",
-      "title": "剩余 12-14 个官方工作流节点迁移（覆盖全部 13 条官方工作流）",
+      "title": "攻坚剩余 C 档重度三方耦合生产节点（覆盖全部 13 条官方工作流 + 主流外节点）",
       "status": "todo",
       "progress": 0,
-      "feasibility": 65,
+      "feasibility": 64,
       "dependsOn": [
         "B-04",
         "B-02"
       ],
-      "acceptance": "清理旧三方引用、空串与 siteFormat 错误；node tooling/cli.mjs gates 与 npm run verify 全绿",
-      "note": "",
+      "acceptance": "完成 market-analysis / product-evaluation(21工具) / supplier-sourcing / product-optimization(23工具) / product-publishing / compliance / product-sourcing-collection 迁移；全仓 24 生产节点 node tooling/cli.mjs gates 与 npm run verify 全绿",
+      "note": "注意清理 LEGACY_RETIRED_TOOLS 里的 image_translation 等旧豁免项",
       "laneId": "lane-b"
     },
     {
       "id": "B-06",
       "milestone": "D4",
-      "title": "mofang-workflow-regression + 同题双盲对比评测报告",
+      "title": "mofang-workflow-regression 全量回归 + 首轮同题双盲对比评测报告",
       "status": "todo",
       "progress": 0,
-      "feasibility": 60,
+      "feasibility": 65,
       "dependsOn": [
         "B-03",
         "B-05"
       ],
-      "acceptance": "13 条官方工作流实测通过；输出双盲评测明细（过线 / 调参 / 建议暂下线）",
+      "acceptance": "13 条官方工作流（含异步预冻结与余额不足拦截）实测通过；输出双盲评测明细（过线 / 需调参 / 建议暂下线）",
+      "note": "",
+      "laneId": "lane-b"
+    },
+    {
+      "id": "B-07",
+      "milestone": "D5",
+      "title": "调参能力与节点二轮复测（含 rollout 实例刷新）+ 最终双盲评测签收单",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 72,
+      "dependsOn": [
+        "B-06"
+      ],
+      "acceptance": "验证 mf_node_rollout_job 刷新工作流实例引用；出具最终版双盲评测签收报告支撑硬闸门 G3",
       "note": "",
       "laneId": "lane-b"
     },
     {
       "id": "C-01",
       "milestone": "D0",
-      "title": "对齐 FlowPresentation props 与 card-kit 积木拆解 + mock 数据集",
+      "title": "对齐 FlowPresentation props、card-kit 3+1 目录收口清单与 v099 白名单",
       "status": "todo",
       "progress": 0,
       "feasibility": 90,
       "dependsOn": [],
-      "acceptance": "确认待替换 TeamCardTabs 范围与待清理 v099 旧件清单",
-      "note": "",
+      "acceptance": "确认 TeamCard*（16 文件）替换范围与 card-host/v099/ 13 个可删旧卡白名单（明确保护 business-data 共享图表与 report-* 图文报告引擎）",
+      "note": "详见 docs/chat-v2-spec.md 第 00 节源码映射表",
       "laneId": "lane-c"
     },
     {
       "id": "C-02",
       "milestone": "D1",
-      "title": "card-kit 主体收口（行内协作区、任务状态栏联动、单专家无框容器）",
+      "title": "card-kit 主体收口（行内协作区/状态栏联动/单专家无框 + message.tsx 与右栏回看修复）",
       "status": "todo",
       "progress": 0,
       "feasibility": 85,
       "dependsOn": [
         "C-01"
       ],
-      "acceptance": "本地 mock 态全部可交互预览",
+      "acceptance": "解除 message.tsx teamAbsorbsReply 吞主回复；修复 output-subagent-workspace.tsx 终态自动关页签；本地 mock 态全部可交互预览",
       "note": "",
       "laneId": "lane-c"
     },
     {
       "id": "C-03",
       "milestone": "D2",
-      "title": "补齐 V2 新积木并清理重复 card-host/v099/* 旧件",
+      "title": "补齐 V2 新积木并按白名单安全清理 card-host/v099/ 13 个旧结果卡",
       "status": "todo",
       "progress": 0,
-      "feasibility": 80,
+      "feasibility": 82,
       "dependsOn": [
         "C-02"
       ],
-      "acceptance": "同源可点指标 + 右侧筛选联动、部分交付二轮入口、方案确认撤销卡全部完成自测",
+      "acceptance": "同源可点指标 + 右侧筛选联动、部分交付二轮确认卡、方案确认撤销卡自测通过；business-data 与 generate_report 编译及单测全绿",
       "note": "",
       "laneId": "lane-c"
     },
     {
       "id": "C-04",
       "milestone": "D3",
-      "title": "真流式联调 + 暗色/窄屏/大列表/键盘焦点验收与修复",
+      "title": "真流式事件联调 + 历史 TeamPlanSnapshot 老会话静态只读回放 + 多态视觉首轮走查",
       "status": "todo",
       "progress": 0,
-      "feasibility": 75,
+      "feasibility": 78,
       "dependsOn": [
         "C-03",
         "A-05",
         "D-04"
       ],
-      "acceptance": "真后端驱动无白屏/闪烁/错位；老会话静态快照可读；UI P0/P1 清零（D4 完成验收）",
+      "acceptance": "真后端驱动无白屏/闪烁/错位；老会话抽检静态只读打开零白屏；在 D4 完成暗色/窄屏/大列表/键盘焦点走查与修复",
+      "note": "",
+      "laneId": "lane-c"
+    },
+    {
+      "id": "C-05",
+      "milestone": "D5",
+      "title": "暗色/窄屏/大列表勾选/键盘焦点/老会话只读二次回归清零签收",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 85,
+      "dependsOn": [
+        "C-04"
+      ],
+      "acceptance": "UI 与交互 P0/P1 缺陷零遗留，支撑硬闸门 G5 签收",
       "note": "",
       "laneId": "lane-c"
     },
     {
       "id": "D-01",
       "milestone": "D0",
-      "title": "搭建物理隔离 services/toolhub/ 骨架与零引用 CI 门禁",
+      "title": "搭建物理隔离 services/toolhub/ 骨架（:8845）+ 日志脱敏 + zero-import 门禁",
       "status": "todo",
       "progress": 0,
       "feasibility": 90,
       "dependsOn": [
         "A-01"
       ],
-      "acceptance": "services/toolhub 可独立编译；CI 禁止 import mofang/services/tool/...；不动老目录",
+      "acceptance": "承接 ModelCatalogService 入口；注册 pkg/middleware/common.go 脱敏；登记 audit_sql_migrations.py；CI 禁止 import mofang/services/tool/...",
       "note": "",
       "laneId": "lane-d"
     },
     {
       "id": "D-02",
       "milestone": "D1",
-      "title": "toolhub 定时拉取中台合并索引 + search/call/raw_probe + Builtin 重写（含 erp.library.*）",
+      "title": "toolhub 中台同步索引 + Builtin 全套重写 + services/config 与 services/ecom 切流",
       "status": "todo",
       "progress": 0,
       "feasibility": 65,
@@ -535,36 +612,36 @@
         "D-01",
         "A-02"
       ],
-      "acceptance": "剥空串 / 逐能力 siteFormat / 脱敏 / 复合只读并发合账；商品库收口为唯一数据源",
+      "acceptance": "剥空串/siteFormat/复合合账；Builtin 覆盖 ERP(商品库/经营看板/TikTok价卡/三级类目字典)、CRM 15工具+退订拦截、ecom桥接、套图多步编排、合规导出投影；解除 config expert/tool_catalog.go 旧表死锁并切换 services/ecom",
       "note": "",
       "laneId": "lane-d"
     },
     {
       "id": "D-03",
       "milestone": "D1",
-      "title": "自管新计费规则表 + toolhub 统一计费中间件（复用 services/user 账户底座）",
+      "title": "自管新计费规则表 + SettleReservation/resolveBillIdentity + toolhub 计费中间件",
       "status": "todo",
       "progress": 0,
-      "feasibility": 65,
+      "feasibility": 68,
       "dependsOn": [
         "D-01",
         "A-02"
       ],
-      "acceptance": "拔除 _billing hint；缺规则强阻断禁止静默 0 扣费；预冻结退差/cache=true 照扣/复合合 1 笔账；make check-sql & test-sql 零 SKIP",
-      "note": "已定由我方自主实时计量，中台 calls/budget 仅作周期成本对账",
+      "acceptance": "新建 toolhub_pricing_rule + ListToolPricingRules；credit_reservation.biz_id 扩 varchar(256) + 单事务 SettleReservation；resolveBillIdentity 注册 toolhub_v2 并透传 bill_title；缺规则强阻断；make check-sql & test-sql 零 SKIP",
+      "note": "",
       "laneId": "lane-d"
     },
     {
       "id": "D-04",
       "milestone": "D2",
-      "title": "资源中心素材多版本（is_primary）与服务端事件 seq/断线快照接口",
+      "title": "mofang_file 分区表素材多版本（is_primary）与 mf_clond 快照 seq 接口",
       "status": "todo",
       "progress": 0,
       "feasibility": 75,
       "dependsOn": [
         "A-02"
       ],
-      "acceptance": "支持保留旧版与主素材切换；seq 递增丢旧事件、缺序可拉最新快照",
+      "acceptance": "mofang_file.file 部分唯一索引含分区键 (workspace_id, asset_group_id) 且补齐 schema_pg_test.go 分区基表测试；services/cloud 快照支持 seq 单调校验与缺序拉取",
       "note": "",
       "laneId": "lane-d"
     }
@@ -574,15 +651,15 @@
       "id": "BLK-A1",
       "severity": "P0",
       "status": "open",
-      "title": "泳道 D（toolhub 底座 / Builtin / 新计费 / 素材与 seq）尚未明确专人认领",
-      "detail": "目前 3 人分工已明确业务编排、中台评测与组件调试；若全部由泳道 A 兼任 AI 驱动，Day 2-Day 3 联调负载偏高。",
+      "title": "泳道 D（toolhub 底座 / Builtin+ecom+config / 新计费 / mofang_file）尚未指派专职后端",
+      "detail": "当前已明确三人分工（熊文杰、王炜、时忻序）；若泳道 D 全部由泳道 A 并行 AI Worktree 托管，Day 1~Day 2 后端改造与联调密度较高。",
       "impactedLanes": [
         "lane-a",
         "lane-d",
         "lane-b"
       ],
       "owner": "熊文杰",
-      "mitigation": "12-30 当日确认是否增派第 4 位后端；否则严格裁剪边缘能力并多 worktree 并行 AI 推进。",
+      "mitigation": "12-30~12-31 确认是否增派第 4 位后端接手 lane-d；否则严格执行多 Worktree AI 隔离并在 01-05 启用边缘能力裁剪阀。",
       "eta": "2026-12-31",
       "createdAt": "2026-12-30T16:45:00+08:00",
       "sourceLane": "lane-a"
@@ -591,14 +668,14 @@
       "id": "BLK-B1",
       "severity": "P0",
       "status": "open",
-      "title": "中台部分平台/业务缺口（非美站/1688/多模态/原业务 MCP）交付时间未锁死",
-      "detail": "原 20261223 梳理仍有 Amazon 非美站、1688 搜品与变体、Temu 类目、Shopee/Walmart 以及外发/海外仓/广告等缺口；零兼容一刀切下赶不上的能力需书面确认暂下线或降级。",
+      "title": "中台部分平台/业务缺口（非美站/1688/多模态/原外部业务 MCP）交付范围待拨测锁死",
+      "detail": "原 20261223 梳理仍有 Amazon 非美站、1688 搜品与变体、Temu 类目、Shopee/Walmart 以及外部发信/海外仓/广告等缺口；零兼容一刀切下赶不上的能力需在 12-31 前书面确认暂下线或降级。",
       "impactedLanes": [
         "lane-b",
         "lane-a"
       ],
-      "owner": "成员 B",
-      "mitigation": "12-31 前拨测锁死实际可用清单，与产品确认降级/下线范围，不阻塞主线联调。",
+      "owner": "王炜",
+      "mitigation": "12-31 18:00 前完成全量拨测锁死实际可用清单，与产品签收降级/下线范围，不阻塞下周主线联调。",
       "eta": "2026-12-31",
       "createdAt": "2026-12-30T16:45:00+08:00",
       "sourceLane": "lane-b"

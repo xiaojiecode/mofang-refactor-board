@@ -1,0 +1,11 @@
+{
+  "name": "mofang-sprint-board",
+  "version": "2.1.0",
+  "repo": "xiaojiecode/mofang-refactor-board",
+  "updatedAt": "2026-12-30T17:40:00+08:00",
+  "files": [
+    "manifest.json",
+    "SKILL.md",
+    "scripts/board_cli.py"
+  ]
+}

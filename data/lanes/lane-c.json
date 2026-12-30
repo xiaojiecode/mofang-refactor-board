@@ -1,55 +1,66 @@
 {
   "laneId": "lane-c",
   "owner": "时忻序",
-  "updatedAt": "2026-12-30T16:45:00+08:00",
+  "updatedAt": "2026-12-30T17:35:00+08:00",
   "feasibility": {
     "score": 82,
     "level": "high",
-    "summary": "V2 组件规范与 card-kit 基础已在仓内，依赖泳道 A 在 Day 0 冻结 FlowPresentation props 即可并行推进。"
+    "summary": "V2 实现规范与 mf-client 目录映射已入库 docs/chat-v2-spec.md，并已划清 card-host/v099/ 90 个文件的保护红线与 13 个可清理旧卡白名单。"
   },
   "tasks": [
     {
       "id": "C-01",
       "milestone": "D0",
-      "title": "对齐 FlowPresentation props 与 card-kit 积木拆解 + mock 数据集",
+      "title": "对齐 FlowPresentation props、card-kit 3+1 目录收口清单与 v099 白名单",
       "status": "todo",
       "progress": 0,
       "feasibility": 90,
       "dependsOn": [],
-      "acceptance": "确认待替换 TeamCardTabs 范围与待清理 v099 旧件清单",
-      "note": ""
+      "acceptance": "确认 TeamCard*（16 文件）替换范围与 card-host/v099/ 13 个可删旧卡白名单（明确保护 business-data 共享图表与 report-* 图文报告引擎）",
+      "note": "详见 docs/chat-v2-spec.md 第 00 节源码映射表"
     },
     {
       "id": "C-02",
       "milestone": "D1",
-      "title": "card-kit 主体收口（行内协作区、任务状态栏联动、单专家无框容器）",
+      "title": "card-kit 主体收口（行内协作区/状态栏联动/单专家无框 + message.tsx 与右栏回看修复）",
       "status": "todo",
       "progress": 0,
       "feasibility": 85,
       "dependsOn": ["C-01"],
-      "acceptance": "本地 mock 态全部可交互预览",
+      "acceptance": "解除 message.tsx teamAbsorbsReply 吞主回复；修复 output-subagent-workspace.tsx 终态自动关页签；本地 mock 态全部可交互预览",
       "note": ""
     },
     {
       "id": "C-03",
       "milestone": "D2",
-      "title": "补齐 V2 新积木并清理重复 card-host/v099/* 旧件",
+      "title": "补齐 V2 新积木并按白名单安全清理 card-host/v099/ 13 个旧结果卡",
       "status": "todo",
       "progress": 0,
-      "feasibility": 80,
+      "feasibility": 82,
       "dependsOn": ["C-02"],
-      "acceptance": "同源可点指标 + 右侧筛选联动、部分交付二轮入口、方案确认撤销卡全部完成自测",
+      "acceptance": "同源可点指标 + 右侧筛选联动、部分交付二轮确认卡、方案确认撤销卡自测通过；business-data 与 generate_report 编译及单测全绿",
       "note": ""
     },
     {
       "id": "C-04",
       "milestone": "D3",
-      "title": "真流式联调 + 暗色/窄屏/大列表/键盘焦点验收与修复",
+      "title": "真流式事件联调 + 历史 TeamPlanSnapshot 老会话静态只读回放 + 多态视觉首轮走查",
       "status": "todo",
       "progress": 0,
-      "feasibility": 75,
+      "feasibility": 78,
       "dependsOn": ["C-03", "A-05", "D-04"],
-      "acceptance": "真后端驱动无白屏/闪烁/错位；老会话静态快照可读；UI P0/P1 清零（D4 完成验收）",
+      "acceptance": "真后端驱动无白屏/闪烁/错位；老会话抽检静态只读打开零白屏；在 D4 完成暗色/窄屏/大列表/键盘焦点走查与修复",
+      "note": ""
+    },
+    {
+      "id": "C-05",
+      "milestone": "D5",
+      "title": "暗色/窄屏/大列表勾选/键盘焦点/老会话只读二次回归清零签收",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 85,
+      "dependsOn": ["C-04"],
+      "acceptance": "UI 与交互 P0/P1 缺陷零遗留，支撑硬闸门 G5 签收",
       "note": ""
     }
   ],

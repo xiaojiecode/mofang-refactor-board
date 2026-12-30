@@ -1,77 +1,88 @@
 {
   "laneId": "lane-b",
-  "owner": "成员 B",
-  "updatedAt": "2026-12-30T16:45:00+08:00",
+  "owner": "王炜",
+  "updatedAt": "2026-12-30T17:35:00+08:00",
   "feasibility": {
-    "score": 60,
+    "score": 64,
     "level": "medium",
-    "summary": "中台能力覆盖度、非美站国家码、多模态效果与 1688 缺口是最大不确定项，需在 12-31 前完成拨测摸底。"
+    "summary": "源码深扫已查明 24 个生产节点中有 9 个已走 dp_*、6 个纯一方，重度改造收敛为 9 个三方耦合节点（其中 2 个旧 aoxia 研究节点可确认归档）；核心变量仍在中台非美站/1688/多模态拨测摸底。"
   },
   "tasks": [
     {
       "id": "B-01",
       "milestone": "D0",
-      "title": "数据中台全量能力拨测 + 缺口清单定表",
+      "title": "数据中台全量能力拨测 + 缺口清单定表 + 旧研究节点归档确认",
       "status": "todo",
       "progress": 0,
-      "feasibility": 65,
+      "feasibility": 68,
       "dependsOn": [],
-      "acceptance": "输出《上线可用 / 降级建议 / 暂下线》表 + siteFormat/缓存/上游消耗参考表（12-31 18:00 锁定）",
-      "note": "重点核查：非美 Amazon、1688、Temu、Shopee/Walmart、多模态模型、原业务 MCP 替代"
+      "acceptance": "12-31 18:00 前输出《上线可用 / 降级建议 / 暂下线》表 + siteFormat/缓存/上游单次消耗参考表；确认将未进官方流且绑死 aoxia_* 的 product-research / product-research-dedup-v2 归档入 NON_PRODUCTION_NODE_CODES",
+      "note": "硬闸门 G1：重点核查非美 Amazon、1688 搜品/变体/同款、Temu、Shopee/Walmart、多模态与原业务 MCP"
     },
     {
       "id": "B-02",
       "milestone": "D1",
-      "title": "补齐中台精修覆盖配置并通过沙盒调用测试",
+      "title": "补齐中台精修覆盖配置（overrides/*.yaml）并通过沙盒实测",
       "status": "todo",
       "progress": 0,
-      "feasibility": 70,
+      "feasibility": 72,
       "dependsOn": ["B-01", "A-02"],
-      "acceptance": "全量可用能力具备中文摘要/useWhen/avoidWhen/platforms/siteFormat/effectMode/pricingKey",
+      "acceptance": "全量可用中台能力配齐中文摘要/useWhen/avoidWhen/platforms/siteFormat/effectMode/pricingKey，沙盒调用零空串报错",
       "note": ""
     },
     {
       "id": "B-03",
       "milestone": "D1",
-      "title": "搭建重构前后同题双盲评测题库",
+      "title": "搭建重构前后同题双盲评测题库与基线样本",
       "status": "todo",
       "progress": 0,
-      "feasibility": 80,
+      "feasibility": 82,
       "dependsOn": ["B-01"],
-      "acceptance": "覆盖美站、英/德非美站、合规正负样本、1688 货源及 20-30 组生图/视频原图",
+      "acceptance": "覆盖美站、英/德非美站、合规正负样本、1688 货源及 20-30 组同原图生图/视频样本",
       "note": ""
     },
     {
       "id": "B-04",
       "milestone": "D2",
-      "title": "services/workflow 切 toolhub + 前 10-12 个核心节点迁移",
+      "title": "services/workflow 切 toolhub + sync:tool-catalog 升级 + A/B 档 15 个生产节点迁移",
       "status": "todo",
       "progress": 0,
-      "feasibility": 65,
+      "feasibility": 72,
       "dependsOn": ["A-02", "D-02"],
-      "acceptance": "接入 ResolveAtomicV2WorkflowCapability 与 TC-06 门禁；dp-amazon-*/dp-tk-*/选品核心过 gates",
+      "acceptance": "升级 tooling/sync-contracts/tools.mjs 拉取 @semver 快照并启用 TC-06；完成 9 个 dp_* 节点 + 6 个纯一方业务节点过 gates",
       "note": ""
     },
     {
       "id": "B-05",
       "milestone": "D3",
-      "title": "剩余 12-14 个官方工作流节点迁移（覆盖全部 13 条官方工作流）",
+      "title": "攻坚剩余 C 档重度三方耦合生产节点（覆盖全部 13 条官方工作流 + 主流外节点）",
       "status": "todo",
       "progress": 0,
-      "feasibility": 65,
+      "feasibility": 64,
       "dependsOn": ["B-04", "B-02"],
-      "acceptance": "清理旧三方引用、空串与 siteFormat 错误；node tooling/cli.mjs gates 与 npm run verify 全绿",
-      "note": ""
+      "acceptance": "完成 market-analysis / product-evaluation(21工具) / supplier-sourcing / product-optimization(23工具) / product-publishing / compliance / product-sourcing-collection 迁移；全仓 24 生产节点 node tooling/cli.mjs gates 与 npm run verify 全绿",
+      "note": "注意清理 LEGACY_RETIRED_TOOLS 里的 image_translation 等旧豁免项"
     },
     {
       "id": "B-06",
       "milestone": "D4",
-      "title": "mofang-workflow-regression + 同题双盲对比评测报告",
+      "title": "mofang-workflow-regression 全量回归 + 首轮同题双盲对比评测报告",
       "status": "todo",
       "progress": 0,
-      "feasibility": 60,
+      "feasibility": 65,
       "dependsOn": ["B-03", "B-05"],
-      "acceptance": "13 条官方工作流实测通过；输出双盲评测明细（过线 / 调参 / 建议暂下线）",
+      "acceptance": "13 条官方工作流（含异步预冻结与余额不足拦截）实测通过；输出双盲评测明细（过线 / 需调参 / 建议暂下线）",
+      "note": ""
+    },
+    {
+      "id": "B-07",
+      "milestone": "D5",
+      "title": "调参能力与节点二轮复测（含 rollout 实例刷新）+ 最终双盲评测签收单",
+      "status": "todo",
+      "progress": 0,
+      "feasibility": 72,
+      "dependsOn": ["B-06"],
+      "acceptance": "验证 mf_node_rollout_job 刷新工作流实例引用；出具最终版双盲评测签收报告支撑硬闸门 G3",
       "note": ""
     }
   ],
@@ -80,11 +91,11 @@
       "id": "BLK-B1",
       "severity": "P0",
       "status": "open",
-      "title": "中台部分平台/业务缺口（非美站/1688/多模态/原业务 MCP）交付时间未锁死",
-      "detail": "原 20261223 梳理仍有 Amazon 非美站、1688 搜品与变体、Temu 类目、Shopee/Walmart 以及外发/海外仓/广告等缺口；零兼容一刀切下赶不上的能力需书面确认暂下线或降级。",
+      "title": "中台部分平台/业务缺口（非美站/1688/多模态/原外部业务 MCP）交付范围待拨测锁死",
+      "detail": "原 20261223 梳理仍有 Amazon 非美站、1688 搜品与变体、Temu 类目、Shopee/Walmart 以及外部发信/海外仓/广告等缺口；零兼容一刀切下赶不上的能力需在 12-31 前书面确认暂下线或降级。",
       "impactedLanes": ["lane-b", "lane-a"],
-      "owner": "成员 B",
-      "mitigation": "12-31 前拨测锁死实际可用清单，与产品确认降级/下线范围，不阻塞主线联调。",
+      "owner": "王炜",
+      "mitigation": "12-31 18:00 前完成全量拨测锁死实际可用清单，与产品签收降级/下线范围，不阻塞下周主线联调。",
       "eta": "2026-12-31",
       "createdAt": "2026-12-30T16:45:00+08:00"
     }

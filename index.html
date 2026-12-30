@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>魔方全域重构进度画板</title>
+  <title>魔方全域重构进度画板与方案中心</title>
   <style>
     :root {
       --bg: #f6f8fa;
@@ -62,7 +62,7 @@
       font-family: var(--font);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       font-size: 14px;
     }
     .topbar {
@@ -182,13 +182,12 @@
       box-shadow: var(--shadow);
       padding: 16px;
     }
-    /* Canvas matrix */
     .canvas-scroll { overflow-x: auto; padding-bottom: 6px; }
     .matrix {
       display: grid;
-      grid-template-columns: 205px repeat(7, minmax(195px, 1fr));
+      grid-template-columns: 215px repeat(7, minmax(195px, 1fr));
       gap: 10px;
-      min-width: 1640px;
+      min-width: 1660px;
     }
     .m-head {
       background: var(--surface-2);
@@ -245,7 +244,6 @@
     .mini-bar { height: 4px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-bottom: 6px; }
     .mini-bar > i { display: block; height: 100%; background: var(--st-color, var(--todo)); }
     .dep-tag { font-family: var(--mono); font-size: 10px; color: var(--muted); background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
-    /* Gates strip */
     .gates {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -261,8 +259,6 @@
       font-size: 12px;
     }
     .gate .gid { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent); }
-    .gate .gd { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    /* Blockers */
     .blk-list { display: flex; flex-direction: column; gap: 10px; }
     .blk-card {
       border: 1px solid var(--border);
@@ -278,7 +274,6 @@
     .blk-title { font-weight: 600; font-size: 14px; }
     .blk-detail { font-size: 13px; color: var(--muted); margin: 6px 0 8px; }
     .blk-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-    /* Trend & Feed */
     .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; }
     @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
     .feed-item {
@@ -291,7 +286,6 @@
     .feed-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 4px; flex-wrap: wrap; }
     .feed-sum { font-weight: 600; font-size: 13px; margin-bottom: 6px; }
     .feed-ul { margin: 4px 0; padding-left: 18px; font-size: 12.5px; }
-    /* Lanes grid */
     .lanes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 900px) { .lanes-grid { grid-template-columns: 1fr; } }
     .lane-card {
@@ -304,6 +298,57 @@
     .lane-card h3 { margin: 0 0 2px; font-size: 15px; }
     .lane-card .role { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .stats-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    /* Docs center */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .docs-layout { grid-template-columns: 1fr; } }
+    .docs-nav { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 72px; }
+    .doc-item {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .doc-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .doc-item .dt { font-weight: 600; font-size: 12.5px; color: var(--text); }
+    .doc-item .da { font-size: 11px; color: var(--muted); }
+    .md-view { font-size: 14px; line-height: 1.65; overflow-x: auto; }
+    .md-view h1 { font-size: 21px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .md-view h2 { font-size: 17px; margin: 22px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--border-soft); }
+    .md-view h3 { font-size: 15px; margin: 16px 0 8px; }
+    .md-view h4 { font-size: 14px; margin: 12px 0 6px; }
+    .md-view p { margin: 8px 0; }
+    .md-view ul, .md-view ol { margin: 6px 0 10px; padding-left: 22px; }
+    .md-view li { margin: 3px 0; }
+    .md-view blockquote {
+      margin: 10px 0;
+      padding: 8px 14px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+    }
+    .md-view code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .md-view pre code { background: transparent; padding: 0; }
+    .md-view table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+    .md-view th, .md-view td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
+    .md-view th { background: var(--surface-2); font-weight: 600; }
+    .md-view img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); margin: 8px 0; }
+    .md-view hr { border: 0; border-top: 1px solid var(--border-soft); margin: 18px 0; }
     /* Drawer & Modal */
     .overlay {
       position: fixed;
@@ -337,7 +382,7 @@
     }
     .modal-wrap.open { display: flex; }
     .modal {
-      width: min(680px, 100%);
+      width: min(740px, 100%);
       max-height: 88vh;
       overflow-y: auto;
       background: var(--surface);
@@ -374,11 +419,12 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <h1 id="projectTitle">魔方全域重构进度画板</h1>
+      <h1 id="projectTitle">魔方全域重构进度画板与方案中心</h1>
       <div class="sub" id="projectSub">加载数据中…</div>
     </div>
     <div class="actions">
-      <button class="primary" id="btnReport">上报命令 / Skill</button>
+      <button id="btnDocsJump">查看重构方案 & 路线图</button>
+      <button class="primary" id="btnReport">同步 Skill / 主动上报</button>
       <a class="btn-link" id="repoLink" href="https://github.com/xiaojiecode/mofang-refactor-board" target="_blank" rel="noreferrer">GitHub 仓库</a>
       <button id="btnRefresh">刷新数据</button>
       <button id="btnTheme">深色 / 浅色</button>
@@ -393,6 +439,7 @@
     <div class="tabs">
       <div class="tab-group">
         <button class="tab active" data-tab="canvas">全景画板（里程碑 × 泳道）</button>
+        <button class="tab" data-tab="docs">重构方案 & 路线图（7 份）</button>
         <button class="tab" data-tab="blockers">卡点与风险</button>
         <button class="tab" data-tab="feed">可完成性趋势 & 上报动态</button>
         <button class="tab" data-tab="lanes">泳道总览</button>
@@ -413,6 +460,13 @@
     <section id="tab-canvas" class="panel">
       <div class="canvas-scroll"><div id="matrix" class="matrix"></div></div>
       <div id="gates" class="gates"></div>
+    </section>
+
+    <section id="tab-docs" class="hidden">
+      <div class="docs-layout">
+        <nav class="panel docs-nav" id="docsNav"></nav>
+        <article class="panel md-view" id="docContent"><div class="empty">点击左侧条目阅读同步入库的定稿方案与源码防坑红线</div></article>
+      </div>
     </section>
 
     <section id="tab-blockers" class="panel hidden">
@@ -444,29 +498,37 @@
   <div class="modal-wrap" id="reportModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h3 style="margin:0;">主动上报进度 / 卡点 / 可完成性</h3>
+        <h3 style="margin:0;">团队同步 Skill（带自动自更新）与主动上报</h3>
         <button id="closeModal">关闭</button>
       </div>
       <p style="margin:4px 0 10px;color:var(--muted);font-size:13px;">
-        将仓库内 <code>skill/mofang-sprint-board/</code> 复制或软链到你的 <code>.agents/skills/</code> 后，本人或 AI 可直接调用下面命令上报；推送至 <code>main</code> 后画板自动刷新。
+        一键同步 <code>mofang-sprint-board</code> 技能（含全套 <code>docs/</code> 定稿方案）至工作区与全局 AI 技能目录；后续运行 <code>status / plan / report</code> 时技能会自动检测远端升级并热更新自身。
       </p>
-      <div class="field-label">1. 更新单项任务进度</div>
-      <pre>python3 skill/mofang-sprint-board/scripts/board_cli.py task-update \
-  --lane lane-b --task B-01 --status in_progress --progress 60 --feasibility 75 \
-  --note "美站与 TK 接口已拨测完成，正在测英德站点"</pre>
-      <div class="field-label">2. 主动上报进展与泳道可完成性</div>
-      <pre>python3 skill/mofang-sprint-board/scripts/board_cli.py report \
-  --lane lane-a --author "你的名字" \
-  --summary "冻住 ToolSpec 与 Thrift 契约并广播全员" \
+      <div class="field-label">0. 首次安装或同步最新版 Skill（macOS / Linux / Windows）</div>
+      <pre># macOS / Linux 一行安装同步
+curl -fsSL https://raw.githubusercontent.com/xiaojiecode/mofang-refactor-board/main/install.sh | bash
+
+# Windows PowerShell 一行安装同步
+irm https://raw.githubusercontent.com/xiaojiecode/mofang-refactor-board/main/install.ps1 | iex
+
+# 手动触发自更新检查
+python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py self-update</pre>
+      <div class="field-label">1. AI 开工前读取 10 条高危防坑红线与个人任务单</div>
+      <pre>python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py plan --redlines
+python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py tasks --owner "王炜"</pre>
+      <div class="field-label">2. 更新单项任务进度</div>
+      <pre>python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py task-update \
+  --lane lane-b --task B-01 --status in_progress --progress 60 --feasibility 72 \
+  --author "王炜" --note "美站与 TK 接口已拨测完成，正在测英德站点与 1688 字段"</pre>
+      <div class="field-label">3. 主动上报进展与泳道可完成性</div>
+      <pre>python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py report \
+  --lane lane-a --author "熊文杰" \
+  --summary "三仓切出 refactor/20261230-toolhub-v2 并冻住 4 份契约" \
   --completed "A-01 新分支创建" --completed "A-02 契约评审通过" \
-  --next "启动 D-01 toolhub 骨架与 A-03 意图改造" \
-  --feasibility 78 --rationale "核心契约已对齐，剩余变量集中在 B-01 缺口表"</pre>
-      <div class="field-label">3. 新增或解除卡点</div>
-      <pre>python3 skill/mofang-sprint-board/scripts/board_cli.py blocker-add \
-  --lane lane-b --severity P0 --title "1688 同款能力中台暂未返回变体库存" \
-  --detail "调用后缺失 skuStock 字段" --mitigation "请中台排期补充或一期暂下线" --eta 2027-01-04</pre>
-      <div class="field-label">4. 无推送权限时 fallback（提 GitHub Issue）</div>
-      <pre>python3 skill/mofang-sprint-board/scripts/board_cli.py report ... --via-issue</pre>
+  --next "启动 D-01 toolhub 骨架与 A-03 L0/L1 意图改造" \
+  --feasibility 78 --rationale "核心契约与深扫清单已对齐，等 B-01 缺口表"</pre>
+      <div class="field-label">4. 无推送权限时 fallback（提 Issue 后 GitHub Actions 自动合入）</div>
+      <pre>python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py report ... --via-issue</pre>
     </div>
   </div>
 
@@ -475,6 +537,8 @@
     const FEAS_LABEL = { high: '高 · 稳健', medium: '中 · 可控', at_risk: '偏紧 · 有风险', blocked: '高风险 · 阻塞' };
     let BOARD = null;
     let activeTab = 'canvas';
+    let activeDocId = 'readme';
+    const docCache = {};
 
     const el = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -502,10 +566,11 @@
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           BOARD = await r.json();
           renderAll();
+          if (location.hash === '#docs') switchTab('docs');
           return;
         } catch (e) { lastErr = e; }
       }
-      el('errorBanner').textContent = `加载看板数据失败：${lastErr?.message || lastErr}。请确认 data/board.generated.json 已生成或已联网。`;
+      el('errorBanner').textContent = `加载看板数据失败：${lastErr?.message || lastErr}`;
       el('errorBanner').classList.remove('hidden');
     }
 
@@ -529,16 +594,14 @@
       if (!BOARD) return;
       const s = BOARD.summary;
       el('projectTitle').textContent = BOARD.project;
-      el('projectSub').textContent = `周期 ${BOARD.targetWindow} · ${BOARD.holidayNote} · 数据刷新 ${fmtTime(BOARD.generatedAt)}`;
+      el('projectSub').textContent = `分支 ${BOARD.branch || 'refactor/20261230-toolhub-v2'} · Skill v${BOARD.skillVersion || '2.1.0'} · 周期 ${BOARD.targetWindow} · 刷新 ${fmtTime(BOARD.generatedAt)}`;
       el('repoLink').href = `https://github.com/${BOARD.repo}`;
 
-      // Lane filter options
       const laneSel = el('filterLane');
       const prev = laneSel.value;
       laneSel.innerHTML = `<option value="">全部泳道</option>` + BOARD.lanes.map(l => `<option value="${esc(l.id)}">${esc(l.name)}（${esc(l.owner)}）</option>`).join('');
       laneSel.value = prev;
 
-      // KPIs
       el('kpis').innerHTML = `
         <div class="kpi" data-jump="canvas">
           <div class="label"><span>总体完成率</span><span>${s.doneTasks}/${s.totalTasks} 已完成</span></div>
@@ -550,17 +613,17 @@
           <div class="label"><span>整体可完成性</span><span class="badge ${esc(s.feasibilityLevel)}">${esc(FEAS_LABEL[s.feasibilityLevel] || s.feasibilityLevel)}</span></div>
           <div class="val">${s.feasibilityScore}%</div>
           <div class="bar"><i style="width:${s.feasibilityScore}%;background:${s.feasibilityScore >= 80 ? 'var(--done)' : s.feasibilityScore >= 60 ? 'var(--prog)' : s.feasibilityScore >= 40 ? 'var(--warn)' : 'var(--blk)'}"></i></div>
-          <div class="foot">基于 ${BOARD.lanes.length} 条泳道最新上报自评均值</div>
+          <div class="foot">熊文杰 / 王炜 / 时忻序 四泳道自评均值</div>
         </div>
         <div class="kpi" data-jump="blockers">
           <div class="label"><span>活跃卡点</span>${s.p0Blockers > 0 ? `<span class="badge P0">${s.p0Blockers} 个 P0</span>` : `<span class="badge done">无 P0</span>`}</div>
           <div class="val">${s.openBlockers}</div>
           <div class="foot">P0: ${s.p0Blockers} · P1: ${s.p1Blockers} · P2: ${s.p2Blockers}</div>
         </div>
-        <div class="kpi" data-jump="lanes">
-          <div class="label"><span>目标窗口 & 上报次数</span><span>${s.totalUpdates} 条动态</span></div>
+        <div class="kpi" data-jump="docs">
+          <div class="label"><span>定稿方案 & 目标窗口</span><span>${(BOARD.docs || []).length} 份文档入库</span></div>
           <div class="val" style="font-size:21px;padding-top:6px;">${esc(daysLeft())}</div>
-          <div class="foot">01-06 12:00 首次全端合拢 · 01-09 周六封版（含 pre→dev）</div>
+          <div class="foot">点击查阅全套 v2 深扫方案与双线路线图</div>
         </div>
       `;
       el('kpis').querySelectorAll('[data-jump]').forEach(node => {
@@ -568,6 +631,7 @@
       });
 
       renderCanvas();
+      renderDocsNav();
       renderBlockers();
       renderFeed();
       renderLanes();
@@ -584,12 +648,8 @@
       const fl = el('filterLane').value;
       const lanes = BOARD.lanes.filter(l => !fl || l.id === fl);
       const tasks = filteredTasks();
-      const openBlkByTaskLane = {};
-      BOARD.blockers.filter(b => b.status === 'open').forEach(b => {
-        (b.impactedLanes || [b.sourceLane]).forEach(lid => { openBlkByTaskLane[lid] = (openBlkByTaskLane[lid] || 0) + 1; });
-      });
 
-      let html = `<div class="m-head"><div class="ms-title">泳道 / 里程碑</div><div class="ms-focus" style="margin-top:6px;">点击卡片查看验收标准、依赖与备注</div></div>`;
+      let html = `<div class="m-head"><div class="ms-title">泳道 / 里程碑</div><div class="ms-focus" style="margin-top:6px;">点击卡片查看验收标准、依赖与更新命令</div></div>`;
       for (const m of ms) {
         html += `<div class="m-head"><div class="ms-title">${esc(m.label)}</div><div class="ms-date">${esc(m.date)}</div><div class="ms-focus">${esc(m.focus)}</div></div>`;
       }
@@ -638,6 +698,139 @@
         </div>`).join('');
     }
 
+    function inlineMd(text, docDir) {
+      let s = esc(text);
+      s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
+        const cleanSrc = src.startsWith('./') ? `${docDir}/${src.slice(2)}` : src;
+        return `<img src="${cleanSrc}" alt="${alt}" />`;
+      });
+      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+        if (href.endsWith('.md') || href.includes('.md#')) {
+          const fname = href.split('#')[0].replace(/^\.\//, '');
+          const hit = (BOARD.docs || []).find(d => d.path.endsWith(fname));
+          if (hit) return `<a href="#docs" data-docjump="${esc(hit.id)}">${label}</a>`;
+        }
+        return `<a href="${href}" target="_blank" rel="noreferrer">${label}</a>`;
+      });
+      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      return s;
+    }
+
+    function renderMarkdown(md, docPath) {
+      const docDir = docPath.includes('/') ? './' + docPath.split('/').slice(0, -1).join('/') : '.';
+      const lines = md.replace(/\r\n/g, '\n').split('\n');
+      let out = '';
+      let i = 0;
+      while (i < lines.length) {
+        const ln = lines[i];
+        if (!ln.trim()) { i++; continue; }
+        if (ln.startsWith('```')) {
+          const lang = ln.slice(3).trim();
+          const buf = [];
+          i++;
+          while (i < lines.length && !lines[i].startsWith('```')) { buf.push(lines[i]); i++; }
+          i++;
+          out += `<pre><code class="lang-${esc(lang)}">${esc(buf.join('\n'))}</code></pre>`;
+          continue;
+        }
+        if (/^---+$/.test(ln.trim())) { out += '<hr />'; i++; continue; }
+        const hm = ln.match(/^(#{1,4})\s+(.+)$/);
+        if (hm) {
+          const lvl = hm[1].length;
+          out += `<h${lvl}>${inlineMd(hm[2], docDir)}</h${lvl}>`;
+          i++; continue;
+        }
+        if (ln.startsWith('>')) {
+          const q = [];
+          while (i < lines.length && lines[i].startsWith('>')) { q.push(lines[i].replace(/^>\s?/, '')); i++; }
+          out += `<blockquote>${q.map(x => `<div>${inlineMd(x, docDir)}</div>`).join('')}</blockquote>`;
+          continue;
+        }
+        if (ln.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
+          const splitRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map(c => c.replace(/\\\|/g, '|').trim());
+          const headers = splitRow(ln);
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].includes('|') && lines[i].trim()) { rows.push(splitRow(lines[i])); i++; }
+          out += '<table><thead><tr>' + headers.map(h => `<th>${inlineMd(h, docDir)}</th>`).join('') + '</tr></thead><tbody>' +
+            rows.map(r => '<tr>' + headers.map((_, idx) => `<td>${inlineMd(r[idx] || '', docDir).replace(/&lt;br\s*\/?&gt;/gi, '<br/>')}</td>`).join('') + '</tr>').join('') +
+            '</tbody></table>';
+          continue;
+        }
+        if (/^\s*[-*•]\s+/.test(ln)) {
+          const ul = [];
+          while (i < lines.length && /^\s*[-*•]\s+/.test(lines[i])) { ul.push(lines[i].replace(/^\s*[-*•]\s+/, '')); i++; }
+          out += '<ul>' + ul.map(x => `<li>${inlineMd(x, docDir)}</li>`).join('') + '</ul>';
+          continue;
+        }
+        if (/^\s*\d+\.\s+/.test(ln)) {
+          const ol = [];
+          while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) { ol.push(lines[i].replace(/^\s*\d+\.\s+/, '')); i++; }
+          out += '<ol>' + ol.map(x => `<li>${inlineMd(x, docDir)}</li>`).join('') + '</ol>';
+          continue;
+        }
+        out += `<p>${inlineMd(ln, docDir)}</p>`;
+        i++;
+      }
+      return out;
+    }
+
+    async function selectDoc(docId) {
+      const docs = BOARD?.docs || [];
+      const doc = docs.find(d => d.id === docId) || docs[0];
+      if (!doc) return;
+      activeDocId = doc.id;
+      renderDocsNav();
+      const box = el('docContent');
+      if (!docCache[doc.path]) {
+        box.innerHTML = `<div class="empty">正在加载 ${esc(doc.title)}…</div>`;
+        const bust = `?t=${Date.now()}`;
+        const urls = [
+          `./${doc.path}${bust}`,
+          `https://raw.githubusercontent.com/${BOARD.repo}/main/${doc.path}${bust}`,
+        ];
+        let text = null;
+        for (const u of urls) {
+          try {
+            const r = await fetch(u);
+            if (r.ok) { text = await r.text(); break; }
+          } catch {}
+        }
+        if (text === null) {
+          box.innerHTML = `<div class="empty">加载失败，请前往 <a href="https://github.com/${esc(BOARD.repo)}/blob/main/${esc(doc.path)}" target="_blank">GitHub 查看原文件</a></div>`;
+          return;
+        }
+        docCache[doc.path] = text;
+      }
+      const ghUrl = `https://github.com/${esc(BOARD.repo)}/blob/main/${esc(doc.path)}`;
+      box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:var(--muted);">
+        <span>路径：<code>${esc(doc.path)}</code> · 适用：${esc(doc.audience || '')}</span>
+        <a class="btn-link" href="${ghUrl}" target="_blank" rel="noreferrer">在 GitHub 打开源文件</a>
+      </div>` + renderMarkdown(docCache[doc.path], doc.path);
+      box.querySelectorAll('[data-docjump]').forEach(a => {
+        a.onclick = (e) => { e.preventDefault(); selectDoc(a.dataset.docjump); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      });
+    }
+
+    function renderDocsNav() {
+      const docs = BOARD?.docs || [];
+      const nav = el('docsNav');
+      if (!docs.length) {
+        nav.innerHTML = `<div class="empty">暂无同步方案</div>`;
+        return;
+      }
+      nav.innerHTML = `<div class="field-label" style="padding:2px 4px;">已同步方案文档（docs/）</div>` + docs.map(d => `
+        <button class="doc-item ${d.id === activeDocId ? 'active' : ''}" data-docid="${esc(d.id)}">
+          <span class="dt">${esc(d.title)}</span>
+          <span class="da">${esc(d.audience || '')} · ${esc(d.path)}</span>
+        </button>`).join('');
+      nav.querySelectorAll('[data-docid]').forEach(b => {
+        b.onclick = () => selectDoc(b.dataset.docid);
+      });
+    }
+
     function openTaskDrawer(tid) {
       const t = BOARD.tasks.find(x => x.id === tid);
       if (!t) return;
@@ -652,7 +845,7 @@
         <h2 style="margin:0;font-size:18px;">${esc(t.title)}</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <span class="badge ${esc(t.status)}">${esc(STATUS_LABEL[t.status])}</span>
-          <span class="badge todo">${esc(lane?.name || t.laneId)}</span>
+          <span class="badge todo">${esc(lane?.name || t.laneId)}（${esc(lane?.owner || '')}）</span>
           <span class="badge todo">${esc(ms?.label || t.milestone)}</span>
         </div>
         <div><div class="field-label">进度 / 可完成性</div><div>${t.progress}% 完成 · 可完成性 ${t.feasibility ?? '—'}%</div><div class="bar" style="margin-top:6px;"><i style="width:${t.progress}%"></i></div></div>
@@ -662,7 +855,7 @@
         ${relatedBlk.length ? `<div><div class="field-label">关联活跃卡点</div>${relatedBlk.map(b => `<div style="margin-top:6px;padding:8px;border-radius:6px;background:var(--blk-bg);font-size:12px;"><strong>[${esc(b.severity)}] ${esc(b.title)}</strong><div style="margin-top:2px;">${esc(b.mitigation || b.detail || '')}</div></div>`).join('')}</div>` : ''}
         <div>
           <div class="field-label">更新此任务命令</div>
-          <pre>python3 skill/mofang-sprint-board/scripts/board_cli.py task-update --lane ${esc(t.laneId)} --task ${esc(t.id)} --status in_progress --progress ${Math.min(100, t.progress + 25)} --feasibility ${t.feasibility ?? 70} --note "补充进展"</pre>
+          <pre>python3 ~/.agents/skills/mofang-sprint-board/scripts/board_cli.py task-update --lane ${esc(t.laneId)} --task ${esc(t.id)} --status in_progress --progress ${Math.min(100, t.progress + 25)} --feasibility ${t.feasibility ?? 70} --author "${esc((lane?.owner || '').split('（')[0])}" --note "补充进展"</pre>
         </div>
       `;
       el('drawerOverlay').classList.add('open');
@@ -729,7 +922,7 @@
           ${dots}
         </svg>
         <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px;">
-          ${BOARD.lanes.map(l => `<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${esc(l.color)};margin-right:4px;"></i>${esc(l.id)} (${l.feasibility.score}%)</span>`).join('')}
+          ${BOARD.lanes.map(l => `<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${esc(l.color)};margin-right:4px;"></i>${esc(l.id)} (${esc(l.owner)}: ${l.feasibility.score}%)</span>`).join('')}
         </div>`;
     }
 
@@ -782,12 +975,14 @@
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      for (const id of ['canvas', 'blockers', 'feed', 'lanes']) {
+      for (const id of ['canvas', 'docs', 'blockers', 'feed', 'lanes']) {
         el(`tab-${id}`).classList.toggle('hidden', id !== tab);
       }
+      if (tab === 'docs') selectDoc(activeDocId);
     }
 
     document.querySelectorAll('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    el('btnDocsJump').onclick = () => switchTab('docs');
     el('filterLane').onchange = renderAll;
     el('filterStatus').onchange = renderCanvas;
     el('btnRefresh').onclick = loadBoard;

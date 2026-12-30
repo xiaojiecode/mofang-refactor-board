@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Aggregate per-lane JSON files and append-only updates into data/board.generated.json.
+"""Aggregate per-lane JSON files, synced docs metadata, and append-only updates into data/board.generated.json.
 
+Also runs full-repo public security hygiene checks across JSON and Markdown files.
 Zero external dependencies. Usage:
   python3 scripts/build_board.py           # validate + write data/board.generated.json
   python3 scripts/build_board.py --check   # validate only (exit non-zero on error)
@@ -19,6 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "board.config.json"
 LANES_DIR = ROOT / "data" / "lanes"
 UPDATES_DIR = ROOT / "data" / "updates"
+DOCS_DIR = ROOT / "docs"
+SKILL_DIR = ROOT / "skill" / "mofang-sprint-board"
 OUT_PATH = ROOT / "data" / "board.generated.json"
 
 VALID_TASK_STATUS = {"todo", "in_progress", "blocked", "done", "cut"}
@@ -26,13 +29,21 @@ VALID_BLOCKER_STATUS = {"open", "resolved"}
 VALID_BLOCKER_SEV = {"P0", "P1", "P2"}
 VALID_FEASIBILITY_LEVEL = {"high", "medium", "at_risk", "blocked"}
 
-SECRET_PATTERNS = [
-    re.compile(r"gh[pousr]_[A-Za-z0-9_]{20,}"),
-    re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
-    re.compile(r"sk-[A-Za-z0-9_-]{20,}"),
-    re.compile(r"AKIA[0-9A-Z]{16}"),
-    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
-    re.compile(r"(?i)bearer\s+[A-Za-z0-9._-]{24,}"),
+SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("GitHub Token", re.compile(r"gh[pousr]_[A-Za-z0-9_]{20,}")),
+    ("GitHub PAT", re.compile(r"github_pat_[A-Za-z0-9_]{20,}")),
+    ("API Secret Key", re.compile(r"sk-[A-Za-z0-9_-]{20,}")),
+    ("AWS Access Key", re.compile(r"AKIA[0-9A-Z]{16}")),
+    ("Private Key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+    ("Bearer Token", re.compile(r"(?i)bearer\s+[A-Za-z0-9._-]{24,}")),
+    ("完整手机号", re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")),
+    ("macOS 个人绝对路径", re.compile(r"/Users/(?!<)[A-Za-z0-9._-]+/")),
+    ("Windows 个人绝对路径", re.compile(r"(?i)[A-Z]:\\Users\\(?!<)[A-Za-z0-9._-]+\\")),
+    ("本地 file:// 个人路径", re.compile(r"file:///Users/")),
+    ("私有凭据目录", re.compile(r"\.codex/private")),
+    ("生产数据库实例标识", re.compile(r"pro-ali-hz-[A-Za-z0-9_-]+")),
+    ("内网敏感域名", re.compile(r"(?i)(?:bagusgo\.com|lingjianghz\.cn|beststarai\.com)")),
+    ("内网私有服务器 IP", re.compile(r"(?<!\d)10\.(?:0|60)\.\d{1,3}\.\d{1,3}(?!\d)")),
 ]
 
 
@@ -47,9 +58,10 @@ def level_from_score(score: int) -> str:
 
 
 def scan_secrets(text: str, rel: str, errors: list[str]) -> None:
-    for pat in SECRET_PATTERNS:
-        if pat.search(text):
-            errors.append(f"安全阻断：{rel} 疑似包含密钥/Token（命中 {pat.pattern}）")
+    for label, pat in SECRET_PATTERNS:
+        m = pat.search(text)
+        if m:
+            errors.append(f"安全阻断：{rel} 疑似包含【{label}】（命中 '{m.group(0)[:28]}'）")
 
 
 def load_json(path: Path, errors: list[str]) -> dict | None:
@@ -70,13 +82,48 @@ def load_json(path: Path, errors: list[str]) -> dict | None:
     return data
 
 
+def scan_markdown_files(errors: list[str]) -> None:
+    md_paths: list[Path] = []
+    if (ROOT / "README.md").is_file():
+        md_paths.append(ROOT / "README.md")
+    if DOCS_DIR.is_dir():
+        md_paths.extend(sorted(DOCS_DIR.rglob("*.md")))
+    if SKILL_DIR.is_dir():
+        md_paths.extend(sorted(SKILL_DIR.rglob("*.md")))
+    for mp in md_paths:
+        try:
+            raw = mp.read_text(encoding="utf-8")
+        except OSError as exc:
+            errors.append(f"无法读取文档 {mp.relative_to(ROOT)}: {exc}")
+            continue
+        scan_secrets(raw, str(mp.relative_to(ROOT)), errors)
+
+
 def build_board(check_only: bool) -> int:
     errors: list[str] = []
+    scan_markdown_files(errors)
+
     config = load_json(CONFIG_PATH, errors)
     if config is None:
         for e in errors:
             print(e, file=sys.stderr)
         return 1
+
+    docs_out = []
+    for doc in config.get("docs", []):
+        rel_p = doc.get("path", "")
+        full_p = ROOT / rel_p
+        if not rel_p or not full_p.is_file():
+            errors.append(f"board.config.json docs 引用了不存在的文件: '{rel_p}'")
+            continue
+        docs_out.append(doc)
+
+    skill_version = "1.0.0"
+    manifest_p = SKILL_DIR / "manifest.json"
+    if manifest_p.is_file():
+        mdata = load_json(manifest_p, errors)
+        if mdata:
+            skill_version = str(mdata.get("version") or "1.0.0")
 
     lane_meta_map = {item["id"]: item for item in config.get("lanes", [])}
     milestone_ids = {item["id"] for item in config.get("milestones", [])}
@@ -178,17 +225,14 @@ def build_board(check_only: bool) -> int:
             },
         })
 
-    # Verify dependency references
     for t in all_tasks:
         for dep in t.get("dependsOn", []):
             if dep not in task_ids:
                 errors.append(f"{t['id']}: 依赖的任务 '{dep}' 不存在")
 
-    # Sort lanes according to config order
     lane_order = {item["id"]: i for i, item in enumerate(config.get("lanes", []))}
     lanes_out.sort(key=lambda x: lane_order.get(x["id"], 999))
 
-    # Load append-only updates
     updates = []
     if UPDATES_DIR.exists():
         for uf in sorted(UPDATES_DIR.glob("*.json")):
@@ -201,7 +245,6 @@ def build_board(check_only: bool) -> int:
             updates.append(udata)
     updates.sort(key=lambda u: u.get("timestamp", ""), reverse=True)
 
-    # Sort blockers: open first, P0 -> P1 -> P2, newest first
     sev_order = {"P0": 0, "P1": 1, "P2": 2}
     all_blockers.sort(
         key=lambda b: (
@@ -227,12 +270,10 @@ def build_board(check_only: bool) -> int:
         else 0
     )
     if p0_open >= 2 and overall_feas_score > 70:
-        # 提示性收敛：存在 2 个及以上未解 P0 卡点时，整体评分提醒偏谨慎
         overall_feas_level = "at_risk" if overall_feas_score < 60 else "medium"
     else:
         overall_feas_level = level_from_score(overall_feas_score)
 
-    # Feasibility trend series built from updates chronologically
     trend_points = []
     latest_by_lane = {l["id"]: l["feasibility"]["score"] for l in lanes_out}
     seen_lanes: dict[str, int] = {}
@@ -255,11 +296,14 @@ def build_board(check_only: bool) -> int:
         "generatedAt": dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec="seconds"),
         "project": config["project"],
         "repo": config["repo"],
+        "branch": config.get("branch", "refactor/20261230-toolhub-v2"),
+        "skillVersion": skill_version,
         "targetWindow": config["targetWindow"],
         "holidayNote": config.get("holidayNote", ""),
         "definitionOfDone": config.get("definitionOfDone", ""),
         "hardGates": config.get("hardGates", []),
         "milestones": config.get("milestones", []),
+        "docs": docs_out,
         "feasibilityLevels": config.get("feasibilityLevels", []),
         "summary": {
             "totalTasks": len(active_all),
@@ -287,9 +331,15 @@ def build_board(check_only: bool) -> int:
     if not check_only:
         OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
         OUT_PATH.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"已生成 {OUT_PATH.relative_to(ROOT)}（{len(active_all)} 任务 / {len(open_blockers)} 活跃卡点 / {len(updates)} 条上报）")
+        print(
+            f"已生成 {OUT_PATH.relative_to(ROOT)}（{len(active_all)} 任务 / {len(open_blockers)} 活跃卡点 / "
+            f"{len(updates)} 条上报 / {len(docs_out)} 份方案 / skill v{skill_version}）"
+        )
     else:
-        print(f"校验通过（{len(active_all)} 任务 / {len(open_blockers)} 活跃卡点 / {len(updates)} 条上报）")
+        print(
+            f"校验通过（{len(active_all)} 任务 / {len(open_blockers)} 活跃卡点 / "
+            f"{len(updates)} 条上报 / {len(docs_out)} 份方案 / skill v{skill_version}）"
+        )
     return 0
 
 

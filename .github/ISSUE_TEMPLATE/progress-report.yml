@@ -8,10 +8,10 @@ body:
     attributes:
       label: 所属泳道
       options:
-        - lane-a（业务编排与对话流）
-        - lane-b（数据中台与工作流）
-        - lane-c（对话流组件与视觉）
-        - lane-d（后端底座待认领）
+        - lane-a（熊文杰 · 业务编排与对话流）
+        - lane-b（王炜 · 数据中台与工作流）
+        - lane-c（时忻序 · 对话流组件与视觉）
+        - lane-d（后端底座与新计费）
     validations:
       required: true
   - type: textarea

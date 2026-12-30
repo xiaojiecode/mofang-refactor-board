@@ -1,31 +1,41 @@
 {
-  "project": "魔方全域重构（数据中台一刀切 · toolhub · 新计费 · 对话流 V2 · 工作流 V2）",
+  "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
+  "branch": "refactor/20261230-toolhub-v2",
   "targetWindow": "2026-12-30 ~ 2027-01-09（下周六）",
-  "holidayNote": "2027-01-01 ~ 01-03 元旦假期；01-09（周六）正常上班，双线并行（pre 日常线需持续合入 dev 重构线）",
-  "definitionOfDone": "截至 01-09（周六），services/toolhub、自管新计费、数据中台适配、前端 ToolHub/Code Mode、对话流 V2、18+2 专家包与 24+ 工作流节点全端联调跑通、回归与克隆库迁移彩排达标、pre→dev 同步清零、具备切流条件。",
+  "holidayNote": "2027-01-01 ~ 01-03 元旦假期；01-09（周六）正常上班，双线并行（pre 日常线每日 17:30 合入 dev 重构线）",
+  "definitionOfDone": "截至 01-09（周六），services/toolhub、自管新计费、数据中台适配、services/ecom 与 services/config 切流、前端 ToolHub/Code Mode、对话流 V2、18+2（20 位）官方专家包与 24 个工作流生产节点（13 条官方工作流）全端联调跑通、双盲评测与克隆库迁移彩排达标、pre→dev 同步清零、具备切流条件。",
   "hardGates": [
-    { "id": "G1", "label": "12-31 契约冻结与中台可用清单签收", "due": "2026-12-31" },
-    { "id": "G2", "label": "01-06 12:00 首次全端合拢联调", "due": "2027-01-06" },
-    { "id": "G3", "label": "同题盲测核心效果不低于基线（美/非美/合规/多模态）", "due": "2027-01-09" },
-    { "id": "G4", "label": "自管计费全覆盖零漏扣、对账差额为 0", "due": "2027-01-09" },
-    { "id": "G5", "label": "全部自动化门禁绿灯（TC-06 / 禁词 / SQL 测试）", "due": "2027-01-09" },
-    { "id": "G6", "label": "pre → dev 同步清零（老 tool 修复已判别复刻）", "due": "2027-01-09" }
+    { "id": "G1", "label": "12-31 18:00 契约冻结与中台可用清单签收（含旧节点归档确认）", "due": "2026-12-31" },
+    { "id": "G2", "label": "01-06 12:00 首次全端合拢联调（含 toolhub/计费/对话/工作流/处理中心）", "due": "2027-01-06" },
+    { "id": "G3", "label": "同题双盲评测核心效果不低于基线（美/非美/合规/1688/多模态）", "due": "2027-01-09" },
+    { "id": "G4", "label": "自管计费 100% 覆盖零漏扣、账单页展示与余额对账差额为 0", "due": "2027-01-09" },
+    { "id": "G5", "label": "全部门禁绿灯（zero-import/禁词/TC-06/SQL）+ 克隆库迁移回滚彩排通过", "due": "2027-01-09" },
+    { "id": "G6", "label": "pre → dev 双线同步清零（老 tool 一方业务/计费修复已复刻）", "due": "2027-01-09" }
   ],
   "milestones": [
-    { "id": "D0", "label": "Day 0 契约冻结", "date": "12-30 ~ 12-31", "focus": "拉新分支、冻 4 份契约、中台全量拨测与缺口定表" },
-    { "id": "D1", "label": "Day 1 底座成型", "date": "01-04 周一", "focus": "toolhub + 新计费中间件 + 覆盖配置 + card-kit 主体" },
-    { "id": "D2", "label": "Day 2 垂直贯通", "date": "01-05 周二", "focus": "ToolHub/Code Mode + 对话流 V2 框架 + 工作流首批节点" },
-    { "id": "D3", "label": "Day 3 全端合拢", "date": "01-06 周三", "focus": "12:00 联调卡点 + 专家包 + 剩余节点 + 迁移 CLI" },
-    { "id": "D4", "label": "Day 4 评测回归", "date": "01-07 周四", "focus": "双盲评测 + 全量回归 + 计费对账 + 迁移彩排" },
-    { "id": "D5", "label": "Day 5 清零与合入", "date": "01-08 周五", "focus": "P0/P1 清零 + 二轮复测 + pre → dev 全量同步" },
-    { "id": "D6", "label": "Day 6 封版切流", "date": "01-09 周六", "focus": "半天内部冒烟 + 6 条硬闸门签收 + 切流窗口" }
+    { "id": "D0", "label": "Day 0 契约冻结", "date": "12-30 ~ 12-31", "focus": "拉统一分支、冻 4 份契约、中台全量拨测与缺口定表" },
+    { "id": "D1", "label": "Day 1 底座成型", "date": "01-04 周一", "focus": "toolhub/ecom/config + 新计费闭环 + 覆盖配置 + card-kit 主体" },
+    { "id": "D2", "label": "Day 2 垂直贯通", "date": "01-05 周二", "focus": "ToolHub/7直调点/Code Mode + 对话流 V2 + 前 15 生产节点" },
+    { "id": "D3", "label": "Day 3 全端合拢", "date": "01-06 周三", "focus": "12:00 联调卡点 + 20 专家包 + 剩余重度节点 + 迁移 CLI" },
+    { "id": "D4", "label": "Day 4 评测回归", "date": "01-07 周四", "focus": "双盲评测 + 全量回归 + 计费对账 + 克隆库迁移彩排" },
+    { "id": "D5", "label": "Day 5 清零与合入", "date": "01-08 周五", "focus": "P0/P1 清零 + 二轮复测签收 + pre → dev 全量同步" },
+    { "id": "D6", "label": "Day 6 封版切流", "date": "01-09 周六", "focus": "半天内部冒烟 + G1~G6 闸门签收 + 切流窗口" }
   ],
   "lanes": [
-    { "id": "lane-a", "name": "泳道 A · 业务编排与对话流", "owner": "熊文杰", "role": "契约冻结 · 对话流 V2 · 意图 · 专家包 · ToolHub 接线（暂兼托管底座与计费）", "color": "#2f81f7" },
-    { "id": "lane-b", "name": "泳道 B · 数据中台与工作流", "owner": "成员 B", "role": "中台能力适配 · 质量评测 · 精修覆盖配置 · 工作流 24+ 节点", "color": "#1a7f37" },
-    { "id": "lane-c", "name": "泳道 C · 对话流组件与视觉", "owner": "时忻序", "role": "card-kit 统一收口 · V2 新积木 · 暗色/窄屏/焦点验收", "color": "#8250df" },
-    { "id": "lane-d", "name": "泳道 D · 后端底座待认领", "owner": "待认领（暂由泳道 A AI 托管）", "role": "services/toolhub 独立服务 · Builtin 重写 · 自管新计费 · 素材多版本/seq", "color": "#d97706" }
+    { "id": "lane-a", "name": "泳道 A · 业务编排与对话流", "owner": "熊文杰", "role": "契约冻结 · 对话流 V2 · 意图 · 20 位专家包 · ToolHub 接线 · pre→dev 同步（暂兼托管底座）", "color": "#2f81f7" },
+    { "id": "lane-b", "name": "泳道 B · 数据中台与工作流", "owner": "王炜", "role": "中台能力适配 · 质量双盲评测 · 精修覆盖配置 · 工作流 24 个生产节点（13 条官方流）", "color": "#1a7f37" },
+    { "id": "lane-c", "name": "泳道 C · 对话流组件与视觉", "owner": "时忻序", "role": "card-kit 统一收口 · V2 新积木 · v099 白名单清理 · 暗色/窄屏/焦点/老会话验收", "color": "#8250df" },
+    { "id": "lane-d", "name": "泳道 D · 后端底座与新计费", "owner": "待认领（暂由熊文杰并行 AI 托管）", "role": "services/toolhub · Builtin/ecom/config 切流 · 自管新计费 · mofang_file 多版本/seq", "color": "#d97706" }
+  ],
+  "docs": [
+    { "id": "readme", "title": "00 · 方案总索引与 10 条高危防坑红线", "path": "docs/README.md", "audience": "全员必读" },
+    { "id": "master", "title": "01 · 魔方全域重构统筹方案（v2 深扫版）", "path": "docs/master-refactor-plan.md", "audience": "全员必读" },
+    { "id": "migration", "title": "02 · 零兼容统一迁移方案（9 类物理库表）", "path": "docs/unified-migration-plan.md", "audience": "后端 / 切流" },
+    { "id": "risks", "title": "03 · 重构后产品实际风险与效果问题清单", "path": "docs/product-risks-and-impact.md", "audience": "产品 / 评测 / 研发" },
+    { "id": "assessment", "title": "04 · 数据中台接入架构对比与效果预期评估", "path": "docs/architecture-risk-assessment.md", "audience": "产品 / 架构评估" },
+    { "id": "schedule", "title": "05 · 全域重构档期与每日硬产出计划（至 01-09）", "path": "docs/sprint-schedule.md", "audience": "全员每日对表" },
+    { "id": "chat-v2", "title": "06 · 流式对话 V2 实现规范（附 mf-client 源码映射）", "path": "docs/chat-v2-spec.md", "audience": "熊文杰 / 时忻序" }
   ],
   "feasibilityLevels": [
     { "id": "high", "label": "高（稳健）", "min": 80, "color": "#16a34a" },

@@ -1,0 +1,51 @@
+name: Apply Issue Progress Report
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  apply:
+    if: contains(github.event.issue.labels.*.name, 'progress-report') || startsWith(github.event.issue.title, '[进度上报]') || startsWith(github.event.issue.title, '[任务更新]') || startsWith(github.event.issue.title, '[卡点]') || startsWith(github.event.issue.title, '[解除卡点]') || startsWith(github.event.issue.title, '[可完成性评估]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Parse and apply structured issue report
+        id: apply
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 scripts/apply_issue_report.py
+      - name: Commit and push board update
+        if: steps.apply.outputs.applied == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(board): 自动合入 Issue #${{ github.event.issue.number }} 上报动态"
+            git pull --rebase origin main
+            python3 scripts/build_board.py
+            git add data/board.generated.json
+            git commit --amend --no-edit || true
+            git push origin main
+          fi
+      - name: Comment and close issue
+        if: steps.apply.outputs.applied == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" --repo "${{ github.repository }}" \
+            --body "已自动校验并合入进度画板，Pages 将在约 30 秒内刷新：https://xiaojiecode.github.io/mofang-refactor-board/"
+          gh issue close "${{ github.event.issue.number }}" --repo "${{ github.repository }}"

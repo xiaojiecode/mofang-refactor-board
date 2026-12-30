@@ -26,10 +26,12 @@ jobs:
         run: python3 scripts/build_board.py
       - name: Assemble static site
         run: |
-          mkdir -p _site/data
+          mkdir -p _site/data _site/docs
           cp index.html _site/index.html
           cp data/board.generated.json _site/data/board.generated.json
           cp board.config.json _site/board.config.json
+          cp -R docs/* _site/docs/
+          cp install.sh install.ps1 _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
