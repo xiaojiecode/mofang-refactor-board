@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T18:39:43+08:00",
+  "generatedAt": "2026-12-30T18:49:52+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -156,18 +156,18 @@
   "summary": {
     "totalTasks": 26,
     "cutTasks": 0,
-    "doneTasks": 3,
+    "doneTasks": 4,
     "inProgressTasks": 1,
     "blockedTasks": 0,
-    "todoTasks": 22,
-    "progress": 12,
+    "todoTasks": 21,
+    "progress": 16,
     "feasibilityScore": 72,
     "feasibilityLevel": "medium",
     "openBlockers": 2,
     "p0Blockers": 2,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 7
+    "totalUpdates": 9
   },
   "lanes": [
     {
@@ -245,7 +245,7 @@
       "role": "services/toolhub · Builtin/ecom/config 切流 · 自管新计费 · mofang_file 多版本/seq",
       "color": "#d97706",
       "owner": "待认领（暂由熊文杰并行 AI 托管）",
-      "updatedAt": "2026-12-30T18:39:43+08:00",
+      "updatedAt": "2026-12-30T18:49:52+08:00",
       "feasibility": {
         "score": 65,
         "level": "medium",
@@ -254,11 +254,11 @@
       "stats": {
         "total": 4,
         "cut": 0,
-        "done": 1,
+        "done": 2,
         "inProgress": 1,
         "blocked": 0,
-        "todo": 2,
-        "progress": 30,
+        "todo": 1,
+        "progress": 55,
         "openBlockers": 0
       }
     }
@@ -605,30 +605,30 @@
       "id": "D-02",
       "milestone": "D1",
       "title": "toolhub 中台同步索引 + Builtin 全套重写 + services/config 与 services/ecom 切流",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 20,
       "feasibility": 65,
       "dependsOn": [
         "D-01",
         "A-02"
       ],
       "acceptance": "剥空串/siteFormat/复合合账；Builtin 覆盖 ERP(商品库/经营看板/TikTok价卡/三级类目字典)、CRM 15工具+退订拦截、ecom桥接、套图多步编排、合规导出投影；解除 config expert/tool_catalog.go 旧表死锁并切换 services/ecom",
-      "note": "",
+      "note": "开始实施 services/toolhub 数据中台执行客户端、Builtin 适配层及 config/ecom/gateway 切流",
       "laneId": "lane-d"
     },
     {
       "id": "D-03",
       "milestone": "D1",
       "title": "自管新计费规则表 + SettleReservation/resolveBillIdentity + toolhub 计费中间件",
-      "status": "in_progress",
-      "progress": 20,
+      "status": "done",
+      "progress": 100,
       "feasibility": 68,
       "dependsOn": [
         "D-01",
         "A-02"
       ],
       "acceptance": "新建 toolhub_pricing_rule + ListToolPricingRules；credit_reservation.biz_id 扩 varchar(256) + 单事务 SettleReservation；resolveBillIdentity 注册 toolhub_v2 并透传 bill_title；缺规则强阻断；make check-sql & test-sql 零 SKIP",
-      "note": "开始实施 mofang_credit 新计费规则表、SettleReservation 原子结算与 toolhub_v2 账单标题映射",
+      "note": "完成 20261230_toolhub_v2_pricing_and_reservation.sql、SettleReservation 原子结算、toolhub_v2 账单标题映射与 billing.Engine，make check-sql 与 make test-sql (pass=64, skip=0) 全绿",
       "laneId": "lane-d"
     },
     {
@@ -682,6 +682,32 @@
     }
   ],
   "updates": [
+    {
+      "id": "20261230-184952-lane-d-task",
+      "timestamp": "2026-12-30T18:49:52+08:00",
+      "laneId": "lane-d",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 D-02：in_progress（20%） - 开始实施 services/toolhub 数据中台执行客户端、Builtin 适配层及 config/ecom/gateway 切流",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
+    {
+      "id": "20261230-184950-lane-d-task",
+      "timestamp": "2026-12-30T18:49:50+08:00",
+      "laneId": "lane-d",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 D-03：done（100%） - 完成 20261230_toolhub_v2_pricing_and_reservation.sql、SettleReservation 原子结算、toolhub_v2 账单标题映射与 billing.Engine，make check-sql 与 make test-sql (pass=64, skip=0) 全绿",
+      "completed": [
+        "D-03 自管新计费规则表 + SettleReservation/resolveBillIdentity + toolhub 计费中间件 -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
     {
       "id": "20261230-183943-lane-d-task",
       "timestamp": "2026-12-30T18:39:43+08:00",

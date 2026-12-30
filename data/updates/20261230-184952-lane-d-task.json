@@ -1,0 +1,12 @@
+{
+  "id": "20261230-184952-lane-d-task",
+  "timestamp": "2026-12-30T18:49:52+08:00",
+  "laneId": "lane-d",
+  "author": "熊文杰",
+  "kind": "task",
+  "summary": "更新任务 D-02：in_progress（20%） - 开始实施 services/toolhub 数据中台执行客户端、Builtin 适配层及 config/ecom/gateway 切流",
+  "completed": [],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": []
+}
