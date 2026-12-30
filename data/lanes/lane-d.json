@@ -1,7 +1,7 @@
 {
   "laneId": "lane-d",
   "owner": "待认领（暂由熊文杰并行 AI 托管）",
-  "updatedAt": "2026-12-30T19:07:30+08:00",
+  "updatedAt": "2026-12-30T19:37:59+08:00",
   "feasibility": {
     "score": 65,
     "level": "medium",
@@ -53,14 +53,14 @@
       "id": "D-04",
       "milestone": "D2",
       "title": "mofang_file 分区表素材多版本（is_primary）与 mf_clond 快照 seq 接口",
-      "status": "in_progress",
-      "progress": 20,
+      "status": "done",
+      "progress": 100,
       "feasibility": 75,
       "dependsOn": [
         "A-02"
       ],
       "acceptance": "mofang_file.file 部分唯一索引含分区键 (workspace_id, asset_group_id) 且补齐 schema_pg_test.go 分区基表测试；services/cloud 快照支持 seq 单调校验与缺序拉取",
-      "note": "子代理并行推进 mofang_file 分区表素材多版本与 mf_clond 快照 seq 接口"
+      "note": "已在纯净 origin/dev 分支 feature/xwj/20261230-chat-foundation (569a57bcd) 完成 mofang_file 分区表素材多版本切主与 mf_clond 会话轻快照单调 seq/缺序补拉闭环，make check-sql 与 make test-sql (pass=64, skip=0) 全绿"
     }
   ],
   "blockers": []

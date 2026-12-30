@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T19:22:08+08:00",
+  "generatedAt": "2026-12-30T19:37:59+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -156,18 +156,18 @@
   "summary": {
     "totalTasks": 26,
     "cutTasks": 0,
-    "doneTasks": 5,
-    "inProgressTasks": 5,
+    "doneTasks": 6,
+    "inProgressTasks": 4,
     "blockedTasks": 0,
     "todoTasks": 16,
-    "progress": 24,
+    "progress": 27,
     "feasibilityScore": 74,
     "feasibilityLevel": "medium",
     "openBlockers": 2,
     "p0Blockers": 2,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 15
+    "totalUpdates": 16
   },
   "lanes": [
     {
@@ -245,7 +245,7 @@
       "role": "services/toolhub · Builtin/ecom/config 切流 · 自管新计费 · mofang_file 多版本/seq",
       "color": "#d97706",
       "owner": "待认领（暂由熊文杰并行 AI 托管）",
-      "updatedAt": "2026-12-30T19:07:30+08:00",
+      "updatedAt": "2026-12-30T19:37:59+08:00",
       "feasibility": {
         "score": 65,
         "level": "medium",
@@ -254,11 +254,11 @@
       "stats": {
         "total": 4,
         "cut": 0,
-        "done": 3,
-        "inProgress": 1,
+        "done": 4,
+        "inProgress": 0,
         "blocked": 0,
         "todo": 0,
-        "progress": 80,
+        "progress": 100,
         "openBlockers": 0
       }
     }
@@ -635,14 +635,14 @@
       "id": "D-04",
       "milestone": "D2",
       "title": "mofang_file 分区表素材多版本（is_primary）与 mf_clond 快照 seq 接口",
-      "status": "in_progress",
-      "progress": 20,
+      "status": "done",
+      "progress": 100,
       "feasibility": 75,
       "dependsOn": [
         "A-02"
       ],
       "acceptance": "mofang_file.file 部分唯一索引含分区键 (workspace_id, asset_group_id) 且补齐 schema_pg_test.go 分区基表测试；services/cloud 快照支持 seq 单调校验与缺序拉取",
-      "note": "子代理并行推进 mofang_file 分区表素材多版本与 mf_clond 快照 seq 接口",
+      "note": "已在纯净 origin/dev 分支 feature/xwj/20261230-chat-foundation (569a57bcd) 完成 mofang_file 分区表素材多版本切主与 mf_clond 会话轻快照单调 seq/缺序补拉闭环，make check-sql 与 make test-sql (pass=64, skip=0) 全绿",
       "laneId": "lane-d"
     }
   ],
@@ -682,6 +682,20 @@
     }
   ],
   "updates": [
+    {
+      "id": "20261230-193759-lane-d-task",
+      "timestamp": "2026-12-30T19:37:59+08:00",
+      "laneId": "lane-d",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 D-04：done（100%） - 已在纯净 origin/dev 分支 feature/xwj/20261230-chat-foundation (569a57bcd) 完成 mofang_file 分区表素材多版本切主与 mf_clond 会话轻快照单调 seq/缺序补拉闭环，make check-sql 与 make test-sql (pass=64, skip=0) 全绿",
+      "completed": [
+        "D-04 mofang_file 分区表素材多版本（is_primary）与 mf_clond 快照 seq 接口 -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
     {
       "id": "20261230-192208-lane-a-report",
       "timestamp": "2026-12-30T19:22:08+08:00",

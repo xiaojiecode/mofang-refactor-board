@@ -1,0 +1,14 @@
+{
+  "id": "20261230-193759-lane-d-task",
+  "timestamp": "2026-12-30T19:37:59+08:00",
+  "laneId": "lane-d",
+  "author": "熊文杰",
+  "kind": "task",
+  "summary": "更新任务 D-04：done（100%） - 已在纯净 origin/dev 分支 feature/xwj/20261230-chat-foundation (569a57bcd) 完成 mofang_file 分区表素材多版本切主与 mf_clond 会话轻快照单调 seq/缺序补拉闭环，make check-sql 与 make test-sql (pass=64, skip=0) 全绿",
+  "completed": [
+    "D-04 mofang_file 分区表素材多版本（is_primary）与 mf_clond 快照 seq 接口 -> 100%"
+  ],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": []
+}
