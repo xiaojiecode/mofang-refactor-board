@@ -1,11 +1,11 @@
 {
   "laneId": "lane-a",
   "owner": "熊文杰",
-  "updatedAt": "2026-12-30T16:50:00+08:00",
+  "updatedAt": "2026-12-30T16:48:38+08:00",
   "feasibility": {
     "score": 74,
     "level": "medium",
-    "summary": "下周延至 01-09 周六（6 个工作日），增加一天缓冲与 pre→dev 专项合入清零；主要风险仍是 12-31 中台清单锁定与泳道 D 认领。"
+    "summary": "多出周六一天缓冲且把 pre→dev 合入显式纳入每日动作，降低切流回退风险"
   },
   "tasks": [
     {
@@ -26,7 +26,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 85,
-      "dependsOn": ["A-01"],
+      "dependsOn": [
+        "A-01"
+      ],
       "acceptance": "tooltaxonomy 去掉业务 MCP；4 份契约提交并广播全员",
       "note": "12-31 18:00 硬卡点"
     },
@@ -37,7 +39,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 85,
-      "dependsOn": ["A-02"],
+      "dependsOn": [
+        "A-02"
+      ],
       "acceptance": "intent_classify 读取 tooltaxonomy.IntentAllowedDomains()，单测与禁词门禁全绿",
       "note": ""
     },
@@ -48,7 +52,11 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 75,
-      "dependsOn": ["A-02", "D-02", "B-02"],
+      "dependsOn": [
+        "A-02",
+        "D-02",
+        "B-02"
+      ],
       "acceptance": "保留本地 builtin 注册；local_library_ops 仅留交互；tool_search 合并 toolhub/search；typecheck 与单测全绿",
       "note": ""
     },
@@ -59,7 +67,10 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 70,
-      "dependsOn": ["A-02", "C-01"],
+      "dependsOn": [
+        "A-02",
+        "C-01"
+      ],
       "acceptance": "单专家无框直出；多专家行内协作区完成收起；并发单轮≤6/同时≤4；集合账本支持部分交付二轮",
       "note": ""
     },
@@ -70,7 +81,10 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 75,
-      "dependsOn": ["A-03", "B-02"],
+      "dependsOn": [
+        "A-03",
+        "B-02"
+      ],
       "acceptance": "清零供应商名；最小域授权；合入 V2 交付规范；ForbiddenVendorTokens 与引用存在性门禁全绿",
       "note": ""
     },
@@ -81,7 +95,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 75,
-      "dependsOn": ["D-03"],
+      "dependsOn": [
+        "D-03"
+      ],
       "acceptance": "覆盖新计价规则、自建专家/工作流映射审计、素材 v1 回填、老会话静态快照归一化；--dry-run 可跑",
       "note": ""
     },
@@ -92,7 +108,14 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 65,
-      "dependsOn": ["A-04", "A-05", "A-06", "A-07", "C-02", "D-03"],
+      "dependsOn": [
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "C-02",
+        "D-03"
+      ],
       "acceptance": "双模型对比/Code Mode/并发/二轮全通；对账差额为 0；彩排耗时与回滚验证记录完备",
       "note": ""
     },
@@ -103,7 +126,12 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 72,
-      "dependsOn": ["A-08", "A-10", "B-06", "C-04"],
+      "dependsOn": [
+        "A-08",
+        "A-10",
+        "B-06",
+        "C-04"
+      ],
       "acceptance": "6 条硬闸门全部通过后切流或锁定次周初切换窗口",
       "note": "01-09 周六封版日"
     },
@@ -114,7 +142,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 75,
-      "dependsOn": ["A-01"],
+      "dependsOn": [
+        "A-01"
+      ],
       "acceptance": "每日 17:30 同步一次 pre→dev 并记录 SHA；老 services/tool 改动按“一方业务 Bug 在 toolhub 复刻 / 老三方免同步”判别清零",
       "note": "持续贯穿 D1–D6，01-08 做封版前全量核对、01-09 上午终检"
     }
@@ -126,7 +156,11 @@
       "status": "open",
       "title": "泳道 D（toolhub 底座 / Builtin / 新计费 / 素材与 seq）尚未明确专人认领",
       "detail": "目前 3 人分工已明确业务编排、中台评测与组件调试；若全部由泳道 A 兼任 AI 驱动，Day 2-Day 3 联调负载偏高。",
-      "impactedLanes": ["lane-a", "lane-d", "lane-b"],
+      "impactedLanes": [
+        "lane-a",
+        "lane-d",
+        "lane-b"
+      ],
       "owner": "熊文杰",
       "mitigation": "12-30 当日确认是否增派第 4 位后端；否则严格裁剪边缘能力并多 worktree 并行 AI 推进。",
       "eta": "2026-12-31",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T16:48:34+08:00",
+  "generatedAt": "2026-12-30T16:48:38+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "targetWindow": "2026-12-30 ~ 2027-01-09（下周六）",
@@ -121,7 +121,7 @@
     "p0Blockers": 2,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 1
+    "totalUpdates": 2
   },
   "lanes": [
     {
@@ -130,11 +130,11 @@
       "role": "契约冻结 · 对话流 V2 · 意图 · 专家包 · ToolHub 接线（暂兼托管底座与计费）",
       "color": "#2f81f7",
       "owner": "熊文杰",
-      "updatedAt": "2026-12-30T16:50:00+08:00",
+      "updatedAt": "2026-12-30T16:48:38+08:00",
       "feasibility": {
         "score": 74,
         "level": "medium",
-        "summary": "下周延至 01-09 周六（6 个工作日），增加一天缓冲与 pre→dev 专项合入清零；主要风险仍是 12-31 中台清单锁定与泳道 D 认领。"
+        "summary": "多出周六一天缓冲且把 pre→dev 合入显式纳入每日动作，降低切流回退风险"
       },
       "stats": {
         "total": 10,
@@ -606,6 +606,28 @@
   ],
   "updates": [
     {
+      "id": "20261230-164838-lane-a-report",
+      "timestamp": "2026-12-30T16:48:38+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "report",
+      "summary": "调整排期至 01-09（周六）并补齐 pre→dev 双线专项合入机制（任务 A-10 与闸门 G6）",
+      "completed": [
+        "更新 sprint-schedule.md 与 master-refactor-plan.md 双线同步规则",
+        "线上画板新增 D6（01-09 周六）里程碑、A-10 与 G6 硬闸门"
+      ],
+      "next": [
+        "12-31 前冻结 4 份契约并完成中台全量拨测；D1 起每日 17:30 执行 pre→dev 同步盘点"
+      ],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 74,
+        "level": "medium",
+        "rationale": "多出周六一天缓冲且把 pre→dev 合入显式纳入每日动作，降低切流回退风险"
+      }
+    },
+    {
       "id": "20261230-1645-lane-a-init",
       "timestamp": "2026-12-30T16:45:00+08:00",
       "laneId": "lane-a",
@@ -640,6 +662,14 @@
       "overall": 70,
       "author": "熊文杰",
       "summary": "初始化全域重构进度画板：同步 4 条泳道共 23 项任务、5 条上线硬闸门与 2 个 P0 初始风险卡点。"
+    },
+    {
+      "timestamp": "2026-12-30T16:48:38+08:00",
+      "laneId": "lane-a",
+      "score": 74,
+      "overall": 74,
+      "author": "熊文杰",
+      "summary": "调整排期至 01-09（周六）并补齐 pre→dev 双线专项合入机制（任务 A-10 与闸门 G6）"
     }
   ]
 }

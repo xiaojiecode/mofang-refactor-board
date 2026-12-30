@@ -1,0 +1,22 @@
+{
+  "id": "20261230-164838-lane-a-report",
+  "timestamp": "2026-12-30T16:48:38+08:00",
+  "laneId": "lane-a",
+  "author": "熊文杰",
+  "kind": "report",
+  "summary": "调整排期至 01-09（周六）并补齐 pre→dev 双线专项合入机制（任务 A-10 与闸门 G6）",
+  "completed": [
+    "更新 sprint-schedule.md 与 master-refactor-plan.md 双线同步规则",
+    "线上画板新增 D6（01-09 周六）里程碑、A-10 与 G6 硬闸门"
+  ],
+  "next": [
+    "12-31 前冻结 4 份契约并完成中台全量拨测；D1 起每日 17:30 执行 pre→dev 同步盘点"
+  ],
+  "blockersAdded": [],
+  "blockersResolved": [],
+  "feasibility": {
+    "score": 74,
+    "level": "medium",
+    "rationale": "多出周六一天缓冲且把 pre→dev 合入显式纳入每日动作，降低切流回退风险"
+  }
+}
