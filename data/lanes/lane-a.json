@@ -1,11 +1,11 @@
 {
   "laneId": "lane-a",
   "owner": "熊文杰",
-  "updatedAt": "2026-12-31T16:58:14+08:00",
+  "updatedAt": "2026-12-31T22:32:26+08:00",
   "feasibility": {
-    "score": 88,
+    "score": 90,
     "level": "high",
-    "summary": "三仓统一集成枝已就绪且后端 D-01~D-04、前端 A-03~A-05 及节点 TC-06 全量过门禁；当前主要外部依赖收敛至 BLK-B1（中台拨测锁表）"
+    "summary": "lane-a 关键前置与 A-07 迁移工具已全部就绪并过真实 PG 与 SQL 门禁，lane-c 最新增量也已零冲突并入主集成枝，当前唯一主阻塞仍收敛在 BLK-B1 中台修复与 B-02 覆盖表锁定。"
   },
   "tasks": [
     {
@@ -79,29 +79,29 @@
       "milestone": "D3",
       "title": "更新 upgrade-experts-v2.mjs 并重写发布 18+2（共 20 位）官方专家包",
       "status": "in_progress",
-      "progress": 15,
-      "feasibility": 82,
+      "progress": 30,
+      "feasibility": 86,
       "dependsOn": [
         "A-03",
         "B-02",
         "D-02"
       ],
       "acceptance": "清零供应商名与 /toomcp 10 个 demo 工具引用；最小域授权；合入 V2 交付规范；ForbiddenVendorTokens 与引用存在性门禁全绿",
-      "note": "已完成 18 位官方专家包供应商词与旧工具扫描摸底及 upgrade-experts-v2.mjs --dry-run 基线校验（18/18 通过），等待 B-01/B-02 冻结中台可用能力清单后执行全量改写与发布"
+      "note": "upgrade-experts-v2.mjs 已新增 --v2-strict 严苛切流门禁（校验零供应商禁词、零 /toomcp 遗留与仅允许 toolhub/local 授权），默认 --dry-run 基线 18/18 通过，--v2-strict 已实测可精准捕获存量旧通道引用（提交 4a5aff7ba）；待 B-01/B-02 锁表后立即执行 18+2 官方专家全量改写发布。"
     },
     {
       "id": "A-07",
       "milestone": "D3",
       "title": "编写零兼容一次性迁移 CLI（scripts/migrate-cutover/ 覆盖 9 类物理库表）",
-      "status": "todo",
-      "progress": 0,
-      "feasibility": 75,
+      "status": "done",
+      "progress": 100,
+      "feasibility": 98,
       "dependsOn": [
         "D-03",
         "D-04"
       ],
       "acceptance": "pricing_rule 精确过滤（严禁误关 model_price/proxy/env/voice_asr）；自建专家 INSERT 新 expert_version（避不可变触发器）；覆盖 mofang_file 分区表、mf_workflow_node_instance、tc_task_plan、ecom_capability",
-      "note": ""
+      "note": "已完成 scripts/migrate-cutover/ 零兼容一次性迁移 CLI 与 3 份静态映射规范资产，覆盖全量 9 类物理库表（pricing_rule 4 类非工具规则 Go+SQL 双重保护、自建专家遵守 expert_version_immutable 仅 INSERT 新版本、拆表工作流 3 表扫描、tc_task_plan 仅置 is_enabled=false 绝不 DELETE、ecom_capability 切流、mofang_file HASHx16 分区表 v1 回填与 OSS 摘要守恒、S4 五项硬断言）。单元测试 + 真实 PostgreSQL 隔离 Schema 全流程演练（6/6，含二次幂等）零 SKIP 通过，零导入老 services/tool（提交 65007157e）。"
     },
     {
       "id": "A-08",
@@ -127,13 +127,13 @@
       "milestone": "D5",
       "title": "双线同步：pre 环境其他同事需求/改动/Bug 每日 17:30 专项合入 dev",
       "status": "in_progress",
-      "progress": 30,
-      "feasibility": 88,
+      "progress": 45,
+      "feasibility": 92,
       "dependsOn": [
         "A-01"
       ],
       "acceptance": "每日记录已同步 pre SHA；老 services/tool 改动按“一方业务/计费 Bug 在 toolhub 复刻 / 老三方专属免同步”判别清零（硬闸门 G6）",
-      "note": "2026-12-31 已同步最新 origin/dev（mofang-server f530043eb / mf-client 65cf3a435 / mofang_nodes 86938dab）至统一分支 refactor/20261230-toolhub-v2，新老隔离与 SQL 迁移门禁全绿"
+      "note": "2026-12-31 晚间已同步最新 origin/dev（mofang-server e51a02c7f -> f4285550b；mf-client 4c6e2f019 + 合入 lane-c feature/sxx/c-01-port-v2 5aa32356c -> 43affae9e）；G6 核查发现 dev 新增一方经营工具（ops_list_stores/ops_query_data/ops_compose_card），已复刻注册至 services/toolhub Builtin utility 域（提交 4a5aff7ba）；同时针对 B-01 拨测报告提前加固 toolhub/dataplatform（假 200 全 null 空壳过滤标 empty_upstream、目录供应商禁词脱敏与空描述兜底、超时支持至 300s）。双仓门禁与 make check-sql/make test-sql（65/65 零 SKIP）全绿。"
     },
     {
       "id": "A-09",

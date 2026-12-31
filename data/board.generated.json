@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T18:16:05+08:00",
+  "generatedAt": "2026-12-31T22:32:26+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -156,18 +156,18 @@
   "summary": {
     "totalTasks": 26,
     "cutTasks": 0,
-    "doneTasks": 9,
+    "doneTasks": 10,
     "inProgressTasks": 7,
     "blockedTasks": 0,
-    "todoTasks": 10,
-    "progress": 50,
+    "todoTasks": 9,
+    "progress": 55,
     "feasibilityScore": 75,
     "feasibilityLevel": "medium",
     "openBlockers": 1,
     "p0Blockers": 1,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 17
+    "totalUpdates": 24
   },
   "lanes": [
     {
@@ -176,20 +176,20 @@
       "role": "契约冻结 · 对话流 V2 · 意图 · 20 位专家包 · ToolHub 接线 · pre→dev 同步（暂兼托管底座）",
       "color": "#2f81f7",
       "owner": "熊文杰",
-      "updatedAt": "2026-12-31T16:58:14+08:00",
+      "updatedAt": "2026-12-31T22:32:26+08:00",
       "feasibility": {
-        "score": 88,
+        "score": 90,
         "level": "high",
-        "summary": "三仓统一集成枝已就绪且后端 D-01~D-04、前端 A-03~A-05 及节点 TC-06 全量过门禁；当前主要外部依赖收敛至 BLK-B1（中台拨测锁表）"
+        "summary": "lane-a 关键前置与 A-07 迁移工具已全部就绪并过真实 PG 与 SQL 门禁，lane-c 最新增量也已零冲突并入主集成枝，当前唯一主阻塞仍收敛在 BLK-B1 中台修复与 B-02 覆盖表锁定。"
       },
       "stats": {
         "total": 10,
         "cut": 0,
-        "done": 5,
+        "done": 6,
         "inProgress": 2,
         "blocked": 0,
-        "todo": 3,
-        "progress": 54,
+        "todo": 2,
+        "progress": 68,
         "openBlockers": 0
       }
     },
@@ -245,7 +245,7 @@
       "role": "services/toolhub · Builtin/ecom/config 切流 · 自管新计费 · mofang_file 多版本/seq",
       "color": "#d97706",
       "owner": "待认领（暂由熊文杰并行 AI 托管）",
-      "updatedAt": "2026-12-30T19:37:59+08:00",
+      "updatedAt": "2026-12-31T16:58:13+08:00",
       "feasibility": {
         "score": 65,
         "level": "medium",
@@ -340,30 +340,30 @@
       "milestone": "D3",
       "title": "更新 upgrade-experts-v2.mjs 并重写发布 18+2（共 20 位）官方专家包",
       "status": "in_progress",
-      "progress": 15,
-      "feasibility": 82,
+      "progress": 30,
+      "feasibility": 86,
       "dependsOn": [
         "A-03",
         "B-02",
         "D-02"
       ],
       "acceptance": "清零供应商名与 /toomcp 10 个 demo 工具引用；最小域授权；合入 V2 交付规范；ForbiddenVendorTokens 与引用存在性门禁全绿",
-      "note": "已完成 18 位官方专家包供应商词与旧工具扫描摸底及 upgrade-experts-v2.mjs --dry-run 基线校验（18/18 通过），等待 B-01/B-02 冻结中台可用能力清单后执行全量改写与发布",
+      "note": "upgrade-experts-v2.mjs 已新增 --v2-strict 严苛切流门禁（校验零供应商禁词、零 /toomcp 遗留与仅允许 toolhub/local 授权），默认 --dry-run 基线 18/18 通过，--v2-strict 已实测可精准捕获存量旧通道引用（提交 4a5aff7ba）；待 B-01/B-02 锁表后立即执行 18+2 官方专家全量改写发布。",
       "laneId": "lane-a"
     },
     {
       "id": "A-07",
       "milestone": "D3",
       "title": "编写零兼容一次性迁移 CLI（scripts/migrate-cutover/ 覆盖 9 类物理库表）",
-      "status": "todo",
-      "progress": 0,
-      "feasibility": 75,
+      "status": "done",
+      "progress": 100,
+      "feasibility": 98,
       "dependsOn": [
         "D-03",
         "D-04"
       ],
       "acceptance": "pricing_rule 精确过滤（严禁误关 model_price/proxy/env/voice_asr）；自建专家 INSERT 新 expert_version（避不可变触发器）；覆盖 mofang_file 分区表、mf_workflow_node_instance、tc_task_plan、ecom_capability",
-      "note": "",
+      "note": "已完成 scripts/migrate-cutover/ 零兼容一次性迁移 CLI 与 3 份静态映射规范资产，覆盖全量 9 类物理库表（pricing_rule 4 类非工具规则 Go+SQL 双重保护、自建专家遵守 expert_version_immutable 仅 INSERT 新版本、拆表工作流 3 表扫描、tc_task_plan 仅置 is_enabled=false 绝不 DELETE、ecom_capability 切流、mofang_file HASHx16 分区表 v1 回填与 OSS 摘要守恒、S4 五项硬断言）。单元测试 + 真实 PostgreSQL 隔离 Schema 全流程演练（6/6，含二次幂等）零 SKIP 通过，零导入老 services/tool（提交 65007157e）。",
       "laneId": "lane-a"
     },
     {
@@ -391,13 +391,13 @@
       "milestone": "D5",
       "title": "双线同步：pre 环境其他同事需求/改动/Bug 每日 17:30 专项合入 dev",
       "status": "in_progress",
-      "progress": 30,
-      "feasibility": 88,
+      "progress": 45,
+      "feasibility": 92,
       "dependsOn": [
         "A-01"
       ],
       "acceptance": "每日记录已同步 pre SHA；老 services/tool 改动按“一方业务/计费 Bug 在 toolhub 复刻 / 老三方专属免同步”判别清零（硬闸门 G6）",
-      "note": "2026-12-31 已同步最新 origin/dev（mofang-server f530043eb / mf-client 65cf3a435 / mofang_nodes 86938dab）至统一分支 refactor/20261230-toolhub-v2，新老隔离与 SQL 迁移门禁全绿",
+      "note": "2026-12-31 晚间已同步最新 origin/dev（mofang-server e51a02c7f -> f4285550b；mf-client 4c6e2f019 + 合入 lane-c feature/sxx/c-01-port-v2 5aa32356c -> 43affae9e）；G6 核查发现 dev 新增一方经营工具（ops_list_stores/ops_query_data/ops_compose_card），已复刻注册至 services/toolhub Builtin utility 域（提交 4a5aff7ba）；同时针对 B-01 拨测报告提前加固 toolhub/dataplatform（假 200 全 null 空壳过滤标 empty_upstream、目录供应商禁词脱敏与空描述兜底、超时支持至 300s）。双仓门禁与 make check-sql/make test-sql（65/65 零 SKIP）全绿。",
       "laneId": "lane-a"
     },
     {
@@ -637,12 +637,12 @@
       "title": "mofang_file 分区表素材多版本（is_primary）与 mf_clond 快照 seq 接口",
       "status": "done",
       "progress": 100,
-      "feasibility": 75,
+      "feasibility": 95,
       "dependsOn": [
         "A-02"
       ],
       "acceptance": "mofang_file.file 部分唯一索引含分区键 (workspace_id, asset_group_id) 且补齐 schema_pg_test.go 分区基表测试；services/cloud 快照支持 seq 单调校验与缺序拉取",
-      "note": "已在纯净 origin/dev 分支 feature/xwj/20261230-chat-foundation (569a57bcd) 完成 mofang_file 分区表素材多版本切主与 mf_clond 会话轻快照单调 seq/缺序补拉闭环，make check-sql 与 make test-sql (pass=64, skip=0) 全绿",
+      "note": "D-01~D-04 全量合入最新 origin/dev 并推送至统一分支 origin/refactor/20261230-toolhub-v2（ced6df942）：zero-import 门禁通过、make check-sql 通过、make test-sql 真实 PG 验证 65/65 零跳过、多服务 go build 与核心单测全绿",
       "laneId": "lane-d"
     }
   ],
@@ -683,6 +683,64 @@
     }
   ],
   "updates": [
+    {
+      "id": "20261231-223226-lane-a-report",
+      "timestamp": "2026-12-31T22:32:26+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "report",
+      "summary": "完成 A-07 九表零兼容迁移 CLI 及真实 PG 演练（6/6 零 SKIP）；晚间同步 origin/dev 与 lane-c（feature/sxx/c-01-port-v2），落地 G6 经营工具复刻、B-01 假 200 空壳/目录禁词防护与 A-06 --v2-strict 门禁；双仓已推送至 origin/refactor/20261230-toolhub-v2（mofang-server 4a5aff7ba、mf-client 43affae9e）。",
+      "completed": [
+        "A-07 九表零兼容迁移 CLI 与真实 PG 隔离演练全通（65007157e）",
+        "A-10 晚间同步 dev + 合入 lane-c c-01-port-v2（43affae9e）+ G6 复刻 3 个经营工具至 toolhub（4a5aff7ba）",
+        "结合 B-01 报告完成 toolhub 假 200 全 null 空壳过滤、目录禁词脱敏与 300s 超时加固",
+        "A-06 upgrade-experts-v2.mjs 新增 --v2-strict 切流硬门禁"
+      ],
+      "next": [
+        "待王炜 B-01/B-02 中台修复并锁表后，立即推进 A-06 官方专家包全量改写发布与 A-08 真模型回归/计费对账/克隆库切流演练"
+      ],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 90,
+        "level": "high",
+        "rationale": "lane-a 关键前置与 A-07 迁移工具已全部就绪并过真实 PG 与 SQL 门禁，lane-c 最新增量也已零冲突并入主集成枝，当前唯一主阻塞仍收敛在 BLK-B1 中台修复与 B-02 覆盖表锁定。"
+      }
+    },
+    {
+      "id": "20261231-223225-lane-a-task",
+      "timestamp": "2026-12-31T22:32:25+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 A-06：in_progress（30%） - upgrade-experts-v2.mjs 已新增 --v2-strict 严苛切流门禁（校验零供应商禁词、零 /toomcp 遗留与仅允许 toolhub/local 授权），默认 --dry-run 基线 18/18 通过，--v2-strict 已实测可精准捕获存量旧通道引用（提交 4a5aff7ba）；待 B-01/B-02 锁表后立即执行 18+2 官方专家全量改写发布。",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 86,
+        "level": "high",
+        "rationale": ""
+      }
+    },
+    {
+      "id": "20261231-223224-lane-a-task",
+      "timestamp": "2026-12-31T22:32:24+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 A-10：in_progress（45%） - 2026-12-31 晚间已同步最新 origin/dev（mofang-server e51a02c7f -> f4285550b；mf-client 4c6e2f019 + 合入 lane-c feature/sxx/c-01-port-v2 5aa32356c -> 43affae9e）；G6 核查发现 dev 新增一方经营工具（ops_list_stores/ops_query_data/ops_compose_card），已复刻注册至 services/toolhub Builtin utility 域（提交 4a5aff7ba）；同时针对 B-01 拨测报告提前加固 toolhub/dataplatform（假 200 全 null 空壳过滤标 empty_upstream、目录供应商禁词脱敏与空描述兜底、超时支持至 300s）。双仓门禁与 make check-sql/make test-sql（65/65 零 SKIP）全绿。",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 92,
+        "level": "high",
+        "rationale": ""
+      }
+    },
     {
       "id": "20261231-181605-lane-b-task",
       "timestamp": "2026-12-31T18:16:05+08:00",
@@ -775,6 +833,75 @@
         "score": 88,
         "level": "high",
         "rationale": "三仓统一集成枝已就绪且后端 D-01~D-04、前端 A-03~A-05 及节点 TC-06 全量过门禁；当前主要外部依赖收敛至 BLK-B1（中台拨测锁表）"
+      }
+    },
+    {
+      "id": "20261231-165813-lane-a-blocker-resolved",
+      "timestamp": "2026-12-31T16:58:13+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "blocker_resolved",
+      "summary": "解除卡点 BLK-A1：泳道 D（toolhub 底座 / Builtin+ecom+config / 新计费 / mofang_file）尚未指派专职后端（泳道 D（D-01~D-04）已全部完成、通过零引用与 PG 65/65 SQL 门禁并推送至三仓统一集成枝 refactor/20261230-toolhub-v2（ced6df942），后端底座阻塞已解除）",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [
+        "BLK-A1"
+      ]
+    },
+    {
+      "id": "20261231-165813-lane-a-task",
+      "timestamp": "2026-12-31T16:58:13+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 A-10：in_progress（30%） - 2026-12-31 已同步最新 origin/dev（mofang-server f530043eb / mf-client 65cf3a435 / mofang_nodes 86938dab）至统一分支 refactor/20261230-toolhub-v2，新老隔离与 SQL 迁移门禁全绿",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 88,
+        "level": "high",
+        "rationale": ""
+      }
+    },
+    {
+      "id": "20261231-165813-lane-d-task",
+      "timestamp": "2026-12-31T16:58:13+08:00",
+      "laneId": "lane-d",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 D-04：done（100%） - D-01~D-04 全量合入最新 origin/dev 并推送至统一分支 origin/refactor/20261230-toolhub-v2（ced6df942）：zero-import 门禁通过、make check-sql 通过、make test-sql 真实 PG 验证 65/65 零跳过、多服务 go build 与核心单测全绿",
+      "completed": [
+        "D-04 mofang_file 分区表素材多版本（is_primary）与 mf_clond 快照 seq 接口 -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 95,
+        "level": "high",
+        "rationale": ""
+      }
+    },
+    {
+      "id": "20261231-165812-lane-a-task",
+      "timestamp": "2026-12-31T16:58:12+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 A-05：done（100%） - 对话流 V2 全量合入统一集成枝：FlowPresentation/LoopBudget/OutcomeLedger + HandoffDataStore 集合账本与二轮续跑载荷、EXEC99-2(6/6/4)、FlowCollabCard/SummaryExpertsSection/ResultHeadline/LinkedMetricStrip/PickTable/AgentBoard/file_write_document、单专家直跑接管与 60s 自旋监控；同时无冲突合入 lane-c 的 card-kit(flow/geo/plan-card) 并退场 4 张旧结果卡（保留 4 个 V099DataCard 及 business-data/report-*）",
+      "completed": [
+        "A-05 对话流 V2 框架（FlowPresentation / 集合账本 / 分级弹性 Loop / EXEC99-2） -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 95,
+        "level": "high",
+        "rationale": ""
       }
     },
     {
@@ -1003,10 +1130,34 @@
       "summary": "排期策略切换：暂缓数据中台与 ToolHub V2 接入，单独基于纯净 origin/dev 分支 feature/xwj/20261230-chat-foundation 并行开发对话流基地重构"
     },
     {
-      "timestamp": "2026-12-31T16:58:14+08:00",
+      "timestamp": "2026-12-31T16:58:12+08:00",
+      "laneId": "lane-a",
+      "score": 95,
+      "overall": 95,
+      "author": "熊文杰",
+      "summary": "更新任务 A-05：done（100%） - 对话流 V2 全量合入统一集成枝：FlowPresentation/LoopBudget/OutcomeLedger + HandoffDataStore 集合账本与二轮续跑载荷、EXEC99-2(6/6/4)、FlowCollabCard/SummaryExpertsSection/ResultHeadline/LinkedMetricStrip/PickTable/AgentBoard/file_write_document、单专家直跑接管与 60s 自旋监控；同时无冲突合入 lane-c 的 card-kit(flow/geo/plan-card) 并退场 4 张旧结果卡（保留 4 个 V099DataCard 及 business-data/report-*）"
+    },
+    {
+      "timestamp": "2026-12-31T16:58:13+08:00",
       "laneId": "lane-a",
       "score": 88,
       "overall": 88,
+      "author": "熊文杰",
+      "summary": "更新任务 A-10：in_progress（30%） - 2026-12-31 已同步最新 origin/dev（mofang-server f530043eb / mf-client 65cf3a435 / mofang_nodes 86938dab）至统一分支 refactor/20261230-toolhub-v2，新老隔离与 SQL 迁移门禁全绿"
+    },
+    {
+      "timestamp": "2026-12-31T16:58:13+08:00",
+      "laneId": "lane-d",
+      "score": 95,
+      "overall": 92,
+      "author": "熊文杰",
+      "summary": "更新任务 D-04：done（100%） - D-01~D-04 全量合入最新 origin/dev 并推送至统一分支 origin/refactor/20261230-toolhub-v2（ced6df942）：zero-import 门禁通过、make check-sql 通过、make test-sql 真实 PG 验证 65/65 零跳过、多服务 go build 与核心单测全绿"
+    },
+    {
+      "timestamp": "2026-12-31T16:58:14+08:00",
+      "laneId": "lane-a",
+      "score": 88,
+      "overall": 92,
       "author": "熊文杰",
       "summary": "三仓统一分支 refactor/20261230-toolhub-v2 已全量推远端：D-01~D-04 与 A-01~A-05 全部完成过门禁，已无冲突合入 lane-c 卡片收口增量，可立即开展跨泳道联调"
     },
@@ -1014,7 +1165,7 @@
       "timestamp": "2026-12-31T17:48:06+08:00",
       "laneId": "lane-b",
       "score": 66,
-      "overall": 77,
+      "overall": 83,
       "author": "王炜",
       "summary": "更新任务 B-01：done（100%） - 已完成 dev 数据中台全量 132 项数据能力（182 次分片调用，含并发与串行复测）及 175 个模型（24 次多模态抽样）拨测，输出 docs/b01-dataplatform-audit.html 三档定表（上线可用 92 / 降级建议 31 / 暂下线 9）、siteFormat 与缓存计次实证、dev 250 活跃旧 tool 覆盖矩阵及 141 项参数 Diff；发现 1688 搜品/变体 502 与详情全 null、多模态火山接入点关闭/即梦凭据被拒/time 模型 404/mf-translate 超时、Sorftime 并发 502 熔断、实时目录 4 项泄名与 69 项空描述及 dev 后台 39 条旧快照脏文案；已书面确认 B-05 归档 product-research 与 product-research-dedup-v2（需前置处理 dev 官方流 TikTok选品优化上架引用）。BLK-B1 保留待审阅及产品签收。"
     },
@@ -1022,7 +1173,7 @@
       "timestamp": "2026-12-31T18:02:43+08:00",
       "laneId": "lane-b",
       "score": 66,
-      "overall": 77,
+      "overall": 83,
       "author": "王炜",
       "summary": "更新任务 B-01：in_progress（80%） - 已同步中台 剩下的等中台修复。已完成 dev 数据中台全量 132 项数据能力（182 次分片调用，含并发与串行复测）及 2 个实际已接入模型工具（model_watermark / model_translate）核查，输出 docs/b01-dataplatform-audit.html 三档定表（上线可用 92 / 降级建议 31 / 暂下线 9）、siteFormat 与缓存计次实证、dev 250 活跃旧 tool 覆盖矩阵（外部/模型/MCP 171 项：完全 116 / 降级 38 / 缺失待建或退场 17，另 79 Builtin）及 141 项参数 Diff；待中台修复项：1688 搜品/变体 502 与详情全 null、多模态火山接入点关闭/即梦凭据被拒/time 模型 404/mf-translate 与 mf-upscale 504 超时、Sorftime 并发 502 熔断、实时目录 4 项泄名/69 项空描述（旧 tool 有值、后台仅占位短词）/category-search-by-name 描述错写、product-compliance-check 缺 items 子 Schema、假 200 空壳记录；另需补建 gen_text/image_cutout/gen_image/doubao_video 模型工具。"
     },
@@ -1030,7 +1181,7 @@
       "timestamp": "2026-12-31T18:09:13+08:00",
       "laneId": "lane-b",
       "score": 66,
-      "overall": 77,
+      "overall": 83,
       "author": "王炜",
       "summary": "更新任务 B-01：in_progress（80%） - 已同步中台 剩下的等中台修复。报告在线查看：https://xiaojiecode.github.io/mofang-refactor-board/docs/b01-dataplatform-audit.html 。已完成 dev 数据中台全量 132 项数据能力（182 次分片调用，含并发与串行复测）及 2 个实际已接入模型工具（model_watermark / model_translate）核查，三档定表（上线可用 92 / 降级建议 31 / 暂下线 9）、siteFormat 与缓存计次实证、dev 250 活跃旧 tool 覆盖矩阵（外部/模型/MCP 171 项：完全 116 / 降级 38 / 缺失待建或退场 17，另 79 Builtin）及 141 项参数 Diff；待中台修复项：1688 搜品/变体 502 与详情全 null、多模态火山接入点关闭/即梦凭据被拒/time 模型 404/mf-translate 与 mf-upscale 504 超时、Sorftime 并发 502 熔断、实时目录 4 项泄名/69 项空描述（旧 tool 有值、后台仅占位短词）/category-search-by-name 描述错写、product-compliance-check 缺 items 子 Schema、假 200 空壳记录；另需补建 gen_text/image_cutout/gen_image/doubao_video 模型工具。"
     },
@@ -1038,9 +1189,33 @@
       "timestamp": "2026-12-31T18:16:05+08:00",
       "laneId": "lane-b",
       "score": 66,
-      "overall": 77,
+      "overall": 83,
       "author": "王炜",
       "summary": "更新任务 B-01：in_progress（80%） - 已同步中台 剩下的等中台修复。报告在线查看：https://xiaojiecode.github.io/mofang-refactor-board/docs/b01-dataplatform-audit.html （已补充端到端响应耗时分布、最慢 Top 15、MISS vs HIT 对比与按耗时排序）。耗时汇总（客户端端到端含 RTT）：首轮 182 次分片 P50 319ms / 均值 1363.8ms / P90 3710ms / P95 5870ms / P99 9782ms / 最大 30014ms（>=3s 28 次、>=5s 11 次、>=10s 2 次）；串行复测 36 项 P50 477ms / P95 5259ms；缓存命中由 177~321ms 降至 12~29ms（仍计 +1 次用量）。已完成 dev 数据中台全量 132 项数据能力（182 次分片调用，含并发与串行复测）及 2 个实际已接入模型工具（model_watermark / model_translate）核查，三档定表（上线可用 92 / 降级建议 31 / 暂下线 9）、siteFormat 与缓存计次实证、dev 250 活跃旧 tool 覆盖矩阵（外部/模型/MCP 171 项：完全 116 / 降级 38 / 缺失待建或退场 17，另 79 Builtin）及 141 项参数 Diff；待中台修复项：1688 搜品/变体 502 与详情全 null、多模态火山接入点关闭/即梦凭据被拒/time 模型 404/mf-translate 与 mf-upscale 504 超时、Sorftime 并发 502 熔断、实时目录 4 项泄名/69 项空描述（旧 tool 有值、后台仅占位短词）/category-search-by-name 描述错写、product-compliance-check 缺 items 子 Schema、假 200 空壳记录；另需补建 gen_text/image_cutout/gen_image/doubao_video 模型工具。"
+    },
+    {
+      "timestamp": "2026-12-31T22:32:24+08:00",
+      "laneId": "lane-a",
+      "score": 92,
+      "overall": 84,
+      "author": "熊文杰",
+      "summary": "更新任务 A-10：in_progress（45%） - 2026-12-31 晚间已同步最新 origin/dev（mofang-server e51a02c7f -> f4285550b；mf-client 4c6e2f019 + 合入 lane-c feature/sxx/c-01-port-v2 5aa32356c -> 43affae9e）；G6 核查发现 dev 新增一方经营工具（ops_list_stores/ops_query_data/ops_compose_card），已复刻注册至 services/toolhub Builtin utility 域（提交 4a5aff7ba）；同时针对 B-01 拨测报告提前加固 toolhub/dataplatform（假 200 全 null 空壳过滤标 empty_upstream、目录供应商禁词脱敏与空描述兜底、超时支持至 300s）。双仓门禁与 make check-sql/make test-sql（65/65 零 SKIP）全绿。"
+    },
+    {
+      "timestamp": "2026-12-31T22:32:25+08:00",
+      "laneId": "lane-a",
+      "score": 86,
+      "overall": 82,
+      "author": "熊文杰",
+      "summary": "更新任务 A-06：in_progress（30%） - upgrade-experts-v2.mjs 已新增 --v2-strict 严苛切流门禁（校验零供应商禁词、零 /toomcp 遗留与仅允许 toolhub/local 授权），默认 --dry-run 基线 18/18 通过，--v2-strict 已实测可精准捕获存量旧通道引用（提交 4a5aff7ba）；待 B-01/B-02 锁表后立即执行 18+2 官方专家全量改写发布。"
+    },
+    {
+      "timestamp": "2026-12-31T22:32:26+08:00",
+      "laneId": "lane-a",
+      "score": 90,
+      "overall": 84,
+      "author": "熊文杰",
+      "summary": "完成 A-07 九表零兼容迁移 CLI 及真实 PG 演练（6/6 零 SKIP）；晚间同步 origin/dev 与 lane-c（feature/sxx/c-01-port-v2），落地 G6 经营工具复刻、B-01 假 200 空壳/目录禁词防护与 A-06 --v2-strict 门禁；双仓已推送至 origin/refactor/20261230-toolhub-v2（mofang-server 4a5aff7ba、mf-client 43affae9e）。"
     }
   ]
 }
