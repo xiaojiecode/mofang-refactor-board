@@ -1,0 +1,12 @@
+{
+  "id": "20261231-160641-lane-c-task",
+  "timestamp": "2026-12-31T16:06:41+08:00",
+  "laneId": "lane-c",
+  "author": "时忻序",
+  "kind": "task",
+  "summary": "更新任务 C-03：in_progress（70%） - 可点指标与右侧筛选、部分交付二轮、方案确认撤销卡已完成；6 张旧卡已换成 card-kit 并删除。未完成：选品结果区依赖选品专家包 2.1.4，尚未提交发布，普通选品任务暂不出现；方案卡还没有业务服务接入；5 个 mock 待迁移；单测仍有改动前就存在的失败项，未达到全绿。",
+  "completed": [],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": []
+}

@@ -1,7 +1,7 @@
 {
   "laneId": "lane-c",
   "owner": "时忻序",
-  "updatedAt": "2026-12-31T16:06:24+08:00",
+  "updatedAt": "2026-12-31T16:06:41+08:00",
   "feasibility": {
     "score": 82,
     "level": "high",
@@ -36,14 +36,14 @@
       "id": "C-03",
       "milestone": "D2",
       "title": "补齐 V2 新积木并按白名单安全清理 card-host/v099/ 13 个旧结果卡",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 70,
       "feasibility": 82,
       "dependsOn": [
         "C-02"
       ],
       "acceptance": "同源可点指标 + 右侧筛选联动、部分交付二轮确认卡、方案确认撤销卡自测通过；business-data 与 generate_report 编译及单测全绿",
-      "note": ""
+      "note": "可点指标与右侧筛选、部分交付二轮、方案确认撤销卡已完成；6 张旧卡已换成 card-kit 并删除。未完成：选品结果区依赖选品专家包 2.1.4，尚未提交发布，普通选品任务暂不出现；方案卡还没有业务服务接入；5 个 mock 待迁移；单测仍有改动前就存在的失败项，未达到全绿。"
     },
     {
       "id": "C-04",
