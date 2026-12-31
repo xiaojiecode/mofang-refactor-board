@@ -1,7 +1,7 @@
 {
   "laneId": "lane-b",
   "owner": "王炜",
-  "updatedAt": "2026-12-30T17:35:00+08:00",
+  "updatedAt": "2026-12-31T17:48:06+08:00",
   "feasibility": {
     "score": 64,
     "level": "medium",
@@ -12,12 +12,12 @@
       "id": "B-01",
       "milestone": "D0",
       "title": "数据中台全量能力拨测 + 缺口清单定表 + 旧研究节点归档确认",
-      "status": "todo",
-      "progress": 0,
-      "feasibility": 68,
+      "status": "done",
+      "progress": 100,
+      "feasibility": 66,
       "dependsOn": [],
       "acceptance": "12-31 18:00 前输出《上线可用 / 降级建议 / 暂下线》表 + siteFormat/缓存/上游单次消耗参考表；确认将未进官方流且绑死 aoxia_* 的 product-research / product-research-dedup-v2 归档入 NON_PRODUCTION_NODE_CODES",
-      "note": "硬闸门 G1：重点核查非美 Amazon、1688 搜品/变体/同款、Temu、Shopee/Walmart、多模态与原业务 MCP"
+      "note": "已完成 dev 数据中台全量 132 项数据能力（182 次分片调用，含并发与串行复测）及 175 个模型（24 次多模态抽样）拨测，输出 docs/b01-dataplatform-audit.html 三档定表（上线可用 92 / 降级建议 31 / 暂下线 9）、siteFormat 与缓存计次实证、dev 250 活跃旧 tool 覆盖矩阵及 141 项参数 Diff；发现 1688 搜品/变体 502 与详情全 null、多模态火山接入点关闭/即梦凭据被拒/time 模型 404/mf-translate 超时、Sorftime 并发 502 熔断、实时目录 4 项泄名与 69 项空描述及 dev 后台 39 条旧快照脏文案；已书面确认 B-05 归档 product-research 与 product-research-dedup-v2（需前置处理 dev 官方流 TikTok选品优化上架引用）。BLK-B1 保留待审阅及产品签收。"
     },
     {
       "id": "B-02",
@@ -26,7 +26,10 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 72,
-      "dependsOn": ["B-01", "A-02"],
+      "dependsOn": [
+        "B-01",
+        "A-02"
+      ],
       "acceptance": "全量可用中台能力配齐中文摘要/useWhen/avoidWhen/platforms/siteFormat/effectMode/pricingKey，沙盒调用零空串报错",
       "note": ""
     },
@@ -37,7 +40,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 82,
-      "dependsOn": ["B-01"],
+      "dependsOn": [
+        "B-01"
+      ],
       "acceptance": "覆盖美站、英/德非美站、合规正负样本、1688 货源及 20-30 组同原图生图/视频样本",
       "note": ""
     },
@@ -48,7 +53,10 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 72,
-      "dependsOn": ["A-02", "D-02"],
+      "dependsOn": [
+        "A-02",
+        "D-02"
+      ],
       "acceptance": "升级 tooling/sync-contracts/tools.mjs 拉取 @semver 快照并启用 TC-06；完成 9 个 dp_* 节点 + 6 个纯一方业务节点过 gates",
       "note": ""
     },
@@ -59,7 +67,10 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 64,
-      "dependsOn": ["B-04", "B-02"],
+      "dependsOn": [
+        "B-04",
+        "B-02"
+      ],
       "acceptance": "完成 market-analysis / product-evaluation(21工具) / supplier-sourcing / product-optimization(23工具) / product-publishing / compliance / product-sourcing-collection 迁移；全仓 24 生产节点 node tooling/cli.mjs gates 与 npm run verify 全绿",
       "note": "注意清理 LEGACY_RETIRED_TOOLS 里的 image_translation 等旧豁免项"
     },
@@ -70,7 +81,10 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 65,
-      "dependsOn": ["B-03", "B-05"],
+      "dependsOn": [
+        "B-03",
+        "B-05"
+      ],
       "acceptance": "13 条官方工作流（含异步预冻结与余额不足拦截）实测通过；输出双盲评测明细（过线 / 需调参 / 建议暂下线）",
       "note": ""
     },
@@ -81,7 +95,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 72,
-      "dependsOn": ["B-06"],
+      "dependsOn": [
+        "B-06"
+      ],
       "acceptance": "验证 mf_node_rollout_job 刷新工作流实例引用；出具最终版双盲评测签收报告支撑硬闸门 G3",
       "note": ""
     }
@@ -93,7 +109,10 @@
       "status": "open",
       "title": "中台部分平台/业务缺口（非美站/1688/多模态/原外部业务 MCP）交付范围待拨测锁死",
       "detail": "原 20261223 梳理仍有 Amazon 非美站、1688 搜品与变体、Temu 类目、Shopee/Walmart 以及外部发信/海外仓/广告等缺口；零兼容一刀切下赶不上的能力需在 12-31 前书面确认暂下线或降级。",
-      "impactedLanes": ["lane-b", "lane-a"],
+      "impactedLanes": [
+        "lane-b",
+        "lane-a"
+      ],
       "owner": "王炜",
       "mitigation": "12-31 18:00 前完成全量拨测锁死实际可用清单，与产品签收降级/下线范围，不阻塞下周主线联调。",
       "eta": "2026-12-31",

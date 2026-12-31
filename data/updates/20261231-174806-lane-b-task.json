@@ -1,0 +1,19 @@
+{
+  "id": "20261231-174806-lane-b-task",
+  "timestamp": "2026-12-31T17:48:06+08:00",
+  "laneId": "lane-b",
+  "author": "王炜",
+  "kind": "task",
+  "summary": "更新任务 B-01：done（100%） - 已完成 dev 数据中台全量 132 项数据能力（182 次分片调用，含并发与串行复测）及 175 个模型（24 次多模态抽样）拨测，输出 docs/b01-dataplatform-audit.html 三档定表（上线可用 92 / 降级建议 31 / 暂下线 9）、siteFormat 与缓存计次实证、dev 250 活跃旧 tool 覆盖矩阵及 141 项参数 Diff；发现 1688 搜品/变体 502 与详情全 null、多模态火山接入点关闭/即梦凭据被拒/time 模型 404/mf-translate 超时、Sorftime 并发 502 熔断、实时目录 4 项泄名与 69 项空描述及 dev 后台 39 条旧快照脏文案；已书面确认 B-05 归档 product-research 与 product-research-dedup-v2（需前置处理 dev 官方流 TikTok选品优化上架引用）。BLK-B1 保留待审阅及产品签收。",
+  "completed": [
+    "B-01 数据中台全量能力拨测 + 缺口清单定表 + 旧研究节点归档确认 -> 100%"
+  ],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": [],
+  "feasibility": {
+    "score": 66,
+    "level": "medium",
+    "rationale": ""
+  }
+}
