@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:06:41+08:00",
+  "generatedAt": "2026-12-31T16:07:02+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -157,17 +157,17 @@
     "totalTasks": 26,
     "cutTasks": 0,
     "doneTasks": 6,
-    "inProgressTasks": 5,
+    "inProgressTasks": 6,
     "blockedTasks": 0,
-    "todoTasks": 15,
-    "progress": 34,
+    "todoTasks": 14,
+    "progress": 35,
     "feasibilityScore": 74,
     "feasibilityLevel": "medium",
     "openBlockers": 2,
     "p0Blockers": 2,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 11
+    "totalUpdates": 12
   },
   "lanes": [
     {
@@ -222,7 +222,7 @@
       "role": "card-kit 统一收口 · V2 新积木 · v099 白名单清理 · 暗色/窄屏/焦点/老会话验收",
       "color": "#8250df",
       "owner": "时忻序",
-      "updatedAt": "2026-12-31T16:06:41+08:00",
+      "updatedAt": "2026-12-31T16:07:02+08:00",
       "feasibility": {
         "score": 82,
         "level": "high",
@@ -232,10 +232,10 @@
         "total": 5,
         "cut": 0,
         "done": 0,
-        "inProgress": 3,
+        "inProgress": 4,
         "blocked": 0,
-        "todo": 2,
-        "progress": 47,
+        "todo": 1,
+        "progress": 55,
         "openBlockers": 0
       }
     },
@@ -561,8 +561,8 @@
       "id": "C-04",
       "milestone": "D3",
       "title": "真流式事件联调 + 历史 TeamPlanSnapshot 老会话静态只读回放 + 多态视觉首轮走查",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 40,
       "feasibility": 78,
       "dependsOn": [
         "C-03",
@@ -570,7 +570,7 @@
         "D-04"
       ],
       "acceptance": "真后端驱动无白屏/闪烁/错位；老会话抽检静态只读打开零白屏；在 D4 完成暗色/窄屏/大列表/键盘焦点走查与修复",
-      "note": "",
+      "note": "老会话已用 100 个真实会话副本回放，最后一轮全部正常打开；窄屏和键盘首轮走查已做。未完成：真流式联调等待 A-05；老会话旧按钮尚未改为只读，需先确定老会话的划分口径。",
       "laneId": "lane-c"
     },
     {
@@ -682,6 +682,18 @@
     }
   ],
   "updates": [
+    {
+      "id": "20261231-160702-lane-c-task",
+      "timestamp": "2026-12-31T16:07:02+08:00",
+      "laneId": "lane-c",
+      "author": "时忻序",
+      "kind": "task",
+      "summary": "更新任务 C-04：in_progress（40%） - 老会话已用 100 个真实会话副本回放，最后一轮全部正常打开；窄屏和键盘首轮走查已做。未完成：真流式联调等待 A-05；老会话旧按钮尚未改为只读，需先确定老会话的划分口径。",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
     {
       "id": "20261231-160641-lane-c-task",
       "timestamp": "2026-12-31T16:06:41+08:00",

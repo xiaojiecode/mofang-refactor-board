@@ -1,7 +1,7 @@
 {
   "laneId": "lane-c",
   "owner": "时忻序",
-  "updatedAt": "2026-12-31T16:06:41+08:00",
+  "updatedAt": "2026-12-31T16:07:02+08:00",
   "feasibility": {
     "score": 82,
     "level": "high",
@@ -49,8 +49,8 @@
       "id": "C-04",
       "milestone": "D3",
       "title": "真流式事件联调 + 历史 TeamPlanSnapshot 老会话静态只读回放 + 多态视觉首轮走查",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 40,
       "feasibility": 78,
       "dependsOn": [
         "C-03",
@@ -58,7 +58,7 @@
         "D-04"
       ],
       "acceptance": "真后端驱动无白屏/闪烁/错位；老会话抽检静态只读打开零白屏；在 D4 完成暗色/窄屏/大列表/键盘焦点走查与修复",
-      "note": ""
+      "note": "老会话已用 100 个真实会话副本回放，最后一轮全部正常打开；窄屏和键盘首轮走查已做。未完成：真流式联调等待 A-05；老会话旧按钮尚未改为只读，需先确定老会话的划分口径。"
     },
     {
       "id": "C-05",
