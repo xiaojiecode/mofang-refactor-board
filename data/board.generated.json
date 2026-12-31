@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T19:37:59+08:00",
+  "generatedAt": "2026-12-31T16:01:50+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -157,17 +157,17 @@
     "totalTasks": 26,
     "cutTasks": 0,
     "doneTasks": 6,
-    "inProgressTasks": 4,
+    "inProgressTasks": 3,
     "blockedTasks": 0,
-    "todoTasks": 16,
-    "progress": 27,
+    "todoTasks": 17,
+    "progress": 28,
     "feasibilityScore": 74,
     "feasibilityLevel": "medium",
     "openBlockers": 2,
     "p0Blockers": 2,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 16
+    "totalUpdates": 9
   },
   "lanes": [
     {
@@ -222,7 +222,7 @@
       "role": "card-kit 统一收口 · V2 新积木 · v099 白名单清理 · 暗色/窄屏/焦点/老会话验收",
       "color": "#8250df",
       "owner": "时忻序",
-      "updatedAt": "2026-12-30T19:07:29+08:00",
+      "updatedAt": "2026-12-31T16:01:49+08:00",
       "feasibility": {
         "score": 82,
         "level": "high",
@@ -232,10 +232,10 @@
         "total": 5,
         "cut": 0,
         "done": 0,
-        "inProgress": 2,
+        "inProgress": 1,
         "blocked": 0,
-        "todo": 3,
-        "progress": 14,
+        "todo": 4,
+        "progress": 16,
         "openBlockers": 0
       }
     },
@@ -522,25 +522,25 @@
       "milestone": "D0",
       "title": "对齐 FlowPresentation props、card-kit 3+1 目录收口清单与 v099 白名单",
       "status": "in_progress",
-      "progress": 50,
+      "progress": 80,
       "feasibility": 90,
       "dependsOn": [],
       "acceptance": "确认 TeamCard*（16 文件）替换范围与 card-host/v099/ 13 个可删旧卡白名单（明确保护 business-data 共享图表与 report-* 图文报告引擎）",
-      "note": "子代理并行推进 card-kit 目录收口与 v099 白名单对齐",
+      "note": "TeamCard 16 个文件的替换范围和 v099 可删名单已逐个核对。名单实际匹配 15 个文件：6 个可删；V099DataCard 相关 4 个经营数据页仍在用，不能删，请从名单移除；5 个 mock 要先迁走引用。待办：核对 FlowPresentation 冻结版本（远程暂未看到对应分支），补齐 6 类 mock。",
       "laneId": "lane-c"
     },
     {
       "id": "C-02",
       "milestone": "D1",
       "title": "card-kit 主体收口（行内协作区/状态栏联动/单专家无框 + message.tsx 与右栏回看修复）",
-      "status": "in_progress",
-      "progress": 20,
+      "status": "todo",
+      "progress": 0,
       "feasibility": 85,
       "dependsOn": [
         "C-01"
       ],
       "acceptance": "解除 message.tsx teamAbsorbsReply 吞主回复；修复 output-subagent-workspace.tsx 终态自动关页签；本地 mock 态全部可交互预览",
-      "note": "子代理并行推进 card-kit 行内协作区、单专家无框、message.tsx 与右栏回看修复",
+      "note": "",
       "laneId": "lane-c"
     },
     {
@@ -683,6 +683,18 @@
   ],
   "updates": [
     {
+      "id": "20261231-160149-lane-c-task",
+      "timestamp": "2026-12-31T16:01:49+08:00",
+      "laneId": "lane-c",
+      "author": "时忻序",
+      "kind": "task",
+      "summary": "更新任务 C-01：in_progress（80%） - TeamCard 16 个文件的替换范围和 v099 可删名单已逐个核对。名单实际匹配 15 个文件：6 个可删；V099DataCard 相关 4 个经营数据页仍在用，不能删，请从名单移除；5 个 mock 要先迁走引用。待办：核对 FlowPresentation 冻结版本（远程暂未看到对应分支），补齐 6 类 mock。",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": []
+    },
+    {
       "id": "20261230-193759-lane-d-task",
       "timestamp": "2026-12-30T19:37:59+08:00",
       "laneId": "lane-d",
@@ -731,56 +743,6 @@
       "blockersResolved": []
     },
     {
-      "id": "20261230-190729-lane-a-task",
-      "timestamp": "2026-12-30T19:07:29+08:00",
-      "laneId": "lane-a",
-      "author": "熊文杰",
-      "kind": "task",
-      "summary": "更新任务 A-05：in_progress（20%） - 子代理并行推进对话流 V2 框架（FlowPresentation / 集合账本 / 分级弹性 Loop / EXEC99-2）",
-      "completed": [],
-      "next": [],
-      "blockersAdded": [],
-      "blockersResolved": []
-    },
-    {
-      "id": "20261230-190729-lane-c-task",
-      "timestamp": "2026-12-30T19:07:29+08:00",
-      "laneId": "lane-c",
-      "author": "熊文杰",
-      "kind": "task",
-      "summary": "更新任务 C-02：in_progress（20%） - 子代理并行推进 card-kit 行内协作区、单专家无框、message.tsx 与右栏回看修复",
-      "completed": [],
-      "next": [],
-      "blockersAdded": [],
-      "blockersResolved": []
-    },
-    {
-      "id": "20261230-190728-lane-a-task",
-      "timestamp": "2026-12-30T19:07:28+08:00",
-      "laneId": "lane-a",
-      "author": "熊文杰",
-      "kind": "task",
-      "summary": "更新任务 A-03：in_progress（20%） - 并行推进前后端 L0/L1 意图同源、清退 8 个旧 HTTP MCP 与提示词模板同步",
-      "completed": [],
-      "next": [],
-      "blockersAdded": [],
-      "blockersResolved": []
-    },
-    {
-      "id": "20261230-190728-lane-d-task",
-      "timestamp": "2026-12-30T19:07:28+08:00",
-      "laneId": "lane-d",
-      "author": "熊文杰",
-      "kind": "task",
-      "summary": "更新任务 D-02：done（100%） - 完成 services/toolhub 数据中台 V2 客户端、20 项第一方 Builtin 目录（含 CRM 退订拦截与 TikTok/Amazon 物流价卡）、复合分项合账执行器，并打通 config/ecom/gateway (/v1/client/tools/{catalog,search,call}) 切流与 zero-import 门禁",
-      "completed": [
-        "D-02 toolhub 中台同步索引 + Builtin 全套重写 + services/config 与 services/ecom 切流 -> 100%"
-      ],
-      "next": [],
-      "blockersAdded": [],
-      "blockersResolved": []
-    },
-    {
       "id": "20261230-184952-lane-d-task",
       "timestamp": "2026-12-30T18:49:52+08:00",
       "laneId": "lane-d",
@@ -793,20 +755,6 @@
       "blockersResolved": []
     },
     {
-      "id": "20261230-184950-lane-d-task",
-      "timestamp": "2026-12-30T18:49:50+08:00",
-      "laneId": "lane-d",
-      "author": "熊文杰",
-      "kind": "task",
-      "summary": "更新任务 D-03：done（100%） - 完成 20261230_toolhub_v2_pricing_and_reservation.sql、SettleReservation 原子结算、toolhub_v2 账单标题映射与 billing.Engine，make check-sql 与 make test-sql (pass=64, skip=0) 全绿",
-      "completed": [
-        "D-03 自管新计费规则表 + SettleReservation/resolveBillIdentity + toolhub 计费中间件 -> 100%"
-      ],
-      "next": [],
-      "blockersAdded": [],
-      "blockersResolved": []
-    },
-    {
       "id": "20261230-183943-lane-d-task",
       "timestamp": "2026-12-30T18:39:43+08:00",
       "laneId": "lane-d",
@@ -814,48 +762,6 @@
       "kind": "task",
       "summary": "更新任务 D-03：in_progress（20%） - 开始实施 mofang_credit 新计费规则表、SettleReservation 原子结算与 toolhub_v2 账单标题映射",
       "completed": [],
-      "next": [],
-      "blockersAdded": [],
-      "blockersResolved": []
-    },
-    {
-      "id": "20261230-183942-lane-a-task",
-      "timestamp": "2026-12-30T18:39:42+08:00",
-      "laneId": "lane-a",
-      "author": "熊文杰",
-      "kind": "task",
-      "summary": "更新任务 A-02：done（100%） - 4 份跨端接口契约（tooltaxonomy/toolhub.thrift/contract.yaml/FlowPresentation）全部编译单测通过并冻结提交",
-      "completed": [
-        "A-02 冻结 4 份跨端契约（ToolSpec / toolhub.thrift / 计价键 / FlowPresentation） -> 100%"
-      ],
-      "next": [],
-      "blockersAdded": [],
-      "blockersResolved": []
-    },
-    {
-      "id": "20261230-183942-lane-d-task",
-      "timestamp": "2026-12-30T18:39:42+08:00",
-      "laneId": "lane-d",
-      "author": "熊文杰",
-      "kind": "task",
-      "summary": "更新任务 D-01：done（100%） - services/toolhub (:8845) 物理隔离骨架、ETag 目录、自管计费阻断守卫与 isolation_gate_test 100% 全绿；mofang_nodes TC-06 门禁全绿",
-      "completed": [
-        "D-01 搭建物理隔离 services/toolhub/ 骨架（:8845）+ 日志脱敏 + zero-import 门禁 -> 100%"
-      ],
-      "next": [],
-      "blockersAdded": [],
-      "blockersResolved": []
-    },
-    {
-      "id": "20261230-183941-lane-a-task",
-      "timestamp": "2026-12-30T18:39:41+08:00",
-      "laneId": "lane-a",
-      "author": "熊文杰",
-      "kind": "task",
-      "summary": "更新任务 A-01：done（100%） - 三仓隔离工作树 feature/xwj/20261230-toolhub-v2 基于最新 origin/dev 创建并提交基线",
-      "completed": [
-        "A-01 三仓从 origin/dev 切出 refactor/20261230-toolhub-v2 并摘取 20261223 纯净资产 -> 100%"
-      ],
       "next": [],
       "blockersAdded": [],
       "blockersResolved": []

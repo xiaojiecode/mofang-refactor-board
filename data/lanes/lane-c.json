@@ -1,7 +1,7 @@
 {
   "laneId": "lane-c",
   "owner": "时忻序",
-  "updatedAt": "2026-12-30T17:35:00+08:00",
+  "updatedAt": "2026-12-31T16:01:49+08:00",
   "feasibility": {
     "score": 82,
     "level": "high",
@@ -12,12 +12,12 @@
       "id": "C-01",
       "milestone": "D0",
       "title": "对齐 FlowPresentation props、card-kit 3+1 目录收口清单与 v099 白名单",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 80,
       "feasibility": 90,
       "dependsOn": [],
       "acceptance": "确认 TeamCard*（16 文件）替换范围与 card-host/v099/ 13 个可删旧卡白名单（明确保护 business-data 共享图表与 report-* 图文报告引擎）",
-      "note": "详见 docs/chat-v2-spec.md 第 00 节源码映射表"
+      "note": "TeamCard 16 个文件的替换范围和 v099 可删名单已逐个核对。名单实际匹配 15 个文件：6 个可删；V099DataCard 相关 4 个经营数据页仍在用，不能删，请从名单移除；5 个 mock 要先迁走引用。待办：核对 FlowPresentation 冻结版本（远程暂未看到对应分支），补齐 6 类 mock。"
     },
     {
       "id": "C-02",
@@ -26,7 +26,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 85,
-      "dependsOn": ["C-01"],
+      "dependsOn": [
+        "C-01"
+      ],
       "acceptance": "解除 message.tsx teamAbsorbsReply 吞主回复；修复 output-subagent-workspace.tsx 终态自动关页签；本地 mock 态全部可交互预览",
       "note": ""
     },
@@ -37,7 +39,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 82,
-      "dependsOn": ["C-02"],
+      "dependsOn": [
+        "C-02"
+      ],
       "acceptance": "同源可点指标 + 右侧筛选联动、部分交付二轮确认卡、方案确认撤销卡自测通过；business-data 与 generate_report 编译及单测全绿",
       "note": ""
     },
@@ -48,7 +52,11 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 78,
-      "dependsOn": ["C-03", "A-05", "D-04"],
+      "dependsOn": [
+        "C-03",
+        "A-05",
+        "D-04"
+      ],
       "acceptance": "真后端驱动无白屏/闪烁/错位；老会话抽检静态只读打开零白屏；在 D4 完成暗色/窄屏/大列表/键盘焦点走查与修复",
       "note": ""
     },
@@ -59,7 +67,9 @@
       "status": "todo",
       "progress": 0,
       "feasibility": 85,
-      "dependsOn": ["C-04"],
+      "dependsOn": [
+        "C-04"
+      ],
       "acceptance": "UI 与交互 P0/P1 缺陷零遗留，支撑硬闸门 G5 签收",
       "note": ""
     }

@@ -1,0 +1,12 @@
+{
+  "id": "20261231-160149-lane-c-task",
+  "timestamp": "2026-12-31T16:01:49+08:00",
+  "laneId": "lane-c",
+  "author": "时忻序",
+  "kind": "task",
+  "summary": "更新任务 C-01：in_progress（80%） - TeamCard 16 个文件的替换范围和 v099 可删名单已逐个核对。名单实际匹配 15 个文件：6 个可删；V099DataCard 相关 4 个经营数据页仍在用，不能删，请从名单移除；5 个 mock 要先迁走引用。待办：核对 FlowPresentation 冻结版本（远程暂未看到对应分支），补齐 6 类 mock。",
+  "completed": [],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": []
+}
