@@ -1,7 +1,7 @@
 {
   "laneId": "lane-c",
   "owner": "时忻序",
-  "updatedAt": "2026-12-31T16:01:49+08:00",
+  "updatedAt": "2026-12-31T16:06:24+08:00",
   "feasibility": {
     "score": 82,
     "level": "high",
@@ -23,14 +23,14 @@
       "id": "C-02",
       "milestone": "D1",
       "title": "card-kit 主体收口（行内协作区/状态栏联动/单专家无框 + message.tsx 与右栏回看修复）",
-      "status": "todo",
-      "progress": 0,
+      "status": "in_progress",
+      "progress": 85,
       "feasibility": 85,
       "dependsOn": [
         "C-01"
       ],
       "acceptance": "解除 message.tsx teamAbsorbsReply 吞主回复；修复 output-subagent-workspace.tsx 终态自动关页签；本地 mock 态全部可交互预览",
-      "note": ""
+      "note": "代码在 feature/sxx/stream-v2。主回复不再被吞、专家页签结束后不再自动关闭、本地 mock 可交互预览，三条验收点已实现；TeamCardTabs 已删除，由行内协作区替代。真实任务里协作行文字过长、结果区与 V2 原型仍有差距，正在修改，部分改动未提交。"
     },
     {
       "id": "C-03",

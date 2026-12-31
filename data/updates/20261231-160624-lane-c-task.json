@@ -1,0 +1,12 @@
+{
+  "id": "20261231-160624-lane-c-task",
+  "timestamp": "2026-12-31T16:06:24+08:00",
+  "laneId": "lane-c",
+  "author": "时忻序",
+  "kind": "task",
+  "summary": "更新任务 C-02：in_progress（85%） - 代码在 feature/sxx/stream-v2。主回复不再被吞、专家页签结束后不再自动关闭、本地 mock 可交互预览，三条验收点已实现；TeamCardTabs 已删除，由行内协作区替代。真实任务里协作行文字过长、结果区与 V2 原型仍有差距，正在修改，部分改动未提交。",
+  "completed": [],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": []
+}
