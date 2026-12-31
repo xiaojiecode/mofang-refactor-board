@@ -1,7 +1,7 @@
 {
   "laneId": "lane-b",
   "owner": "王炜",
-  "updatedAt": "2026-12-31T18:09:13+08:00",
+  "updatedAt": "2026-12-31T18:16:05+08:00",
   "feasibility": {
     "score": 64,
     "level": "medium",
@@ -17,7 +17,7 @@
       "feasibility": 66,
       "dependsOn": [],
       "acceptance": "12-31 18:00 前输出《上线可用 / 降级建议 / 暂下线》表 + siteFormat/缓存/上游单次消耗参考表；确认将未进官方流且绑死 aoxia_* 的 product-research / product-research-dedup-v2 归档入 NON_PRODUCTION_NODE_CODES",
-      "note": "已同步中台 剩下的等中台修复。报告在线查看：https://xiaojiecode.github.io/mofang-refactor-board/docs/b01-dataplatform-audit.html 。已完成 dev 数据中台全量 132 项数据能力（182 次分片调用，含并发与串行复测）及 2 个实际已接入模型工具（model_watermark / model_translate）核查，三档定表（上线可用 92 / 降级建议 31 / 暂下线 9）、siteFormat 与缓存计次实证、dev 250 活跃旧 tool 覆盖矩阵（外部/模型/MCP 171 项：完全 116 / 降级 38 / 缺失待建或退场 17，另 79 Builtin）及 141 项参数 Diff；待中台修复项：1688 搜品/变体 502 与详情全 null、多模态火山接入点关闭/即梦凭据被拒/time 模型 404/mf-translate 与 mf-upscale 504 超时、Sorftime 并发 502 熔断、实时目录 4 项泄名/69 项空描述（旧 tool 有值、后台仅占位短词）/category-search-by-name 描述错写、product-compliance-check 缺 items 子 Schema、假 200 空壳记录；另需补建 gen_text/image_cutout/gen_image/doubao_video 模型工具。"
+      "note": "已同步中台 剩下的等中台修复。报告在线查看：https://xiaojiecode.github.io/mofang-refactor-board/docs/b01-dataplatform-audit.html （已补充端到端响应耗时分布、最慢 Top 15、MISS vs HIT 对比与按耗时排序）。耗时汇总（客户端端到端含 RTT）：首轮 182 次分片 P50 319ms / 均值 1363.8ms / P90 3710ms / P95 5870ms / P99 9782ms / 最大 30014ms（>=3s 28 次、>=5s 11 次、>=10s 2 次）；串行复测 36 项 P50 477ms / P95 5259ms；缓存命中由 177~321ms 降至 12~29ms（仍计 +1 次用量）。已完成 dev 数据中台全量 132 项数据能力（182 次分片调用，含并发与串行复测）及 2 个实际已接入模型工具（model_watermark / model_translate）核查，三档定表（上线可用 92 / 降级建议 31 / 暂下线 9）、siteFormat 与缓存计次实证、dev 250 活跃旧 tool 覆盖矩阵（外部/模型/MCP 171 项：完全 116 / 降级 38 / 缺失待建或退场 17，另 79 Builtin）及 141 项参数 Diff；待中台修复项：1688 搜品/变体 502 与详情全 null、多模态火山接入点关闭/即梦凭据被拒/time 模型 404/mf-translate 与 mf-upscale 504 超时、Sorftime 并发 502 熔断、实时目录 4 项泄名/69 项空描述（旧 tool 有值、后台仅占位短词）/category-search-by-name 描述错写、product-compliance-check 缺 items 子 Schema、假 200 空壳记录；另需补建 gen_text/image_cutout/gen_image/doubao_video 模型工具。"
     },
     {
       "id": "B-02",
