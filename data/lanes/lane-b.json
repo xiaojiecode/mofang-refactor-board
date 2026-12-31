@@ -1,7 +1,7 @@
 {
   "laneId": "lane-b",
   "owner": "王炜",
-  "updatedAt": "2026-12-31T17:48:06+08:00",
+  "updatedAt": "2026-12-31T18:02:43+08:00",
   "feasibility": {
     "score": 64,
     "level": "medium",
@@ -12,12 +12,12 @@
       "id": "B-01",
       "milestone": "D0",
       "title": "数据中台全量能力拨测 + 缺口清单定表 + 旧研究节点归档确认",
-      "status": "done",
-      "progress": 100,
+      "status": "in_progress",
+      "progress": 80,
       "feasibility": 66,
       "dependsOn": [],
       "acceptance": "12-31 18:00 前输出《上线可用 / 降级建议 / 暂下线》表 + siteFormat/缓存/上游单次消耗参考表；确认将未进官方流且绑死 aoxia_* 的 product-research / product-research-dedup-v2 归档入 NON_PRODUCTION_NODE_CODES",
-      "note": "已完成 dev 数据中台全量 132 项数据能力（182 次分片调用，含并发与串行复测）及 175 个模型（24 次多模态抽样）拨测，输出 docs/b01-dataplatform-audit.html 三档定表（上线可用 92 / 降级建议 31 / 暂下线 9）、siteFormat 与缓存计次实证、dev 250 活跃旧 tool 覆盖矩阵及 141 项参数 Diff；发现 1688 搜品/变体 502 与详情全 null、多模态火山接入点关闭/即梦凭据被拒/time 模型 404/mf-translate 超时、Sorftime 并发 502 熔断、实时目录 4 项泄名与 69 项空描述及 dev 后台 39 条旧快照脏文案；已书面确认 B-05 归档 product-research 与 product-research-dedup-v2（需前置处理 dev 官方流 TikTok选品优化上架引用）。BLK-B1 保留待审阅及产品签收。"
+      "note": "已同步中台 剩下的等中台修复。已完成 dev 数据中台全量 132 项数据能力（182 次分片调用，含并发与串行复测）及 2 个实际已接入模型工具（model_watermark / model_translate）核查，输出 docs/b01-dataplatform-audit.html 三档定表（上线可用 92 / 降级建议 31 / 暂下线 9）、siteFormat 与缓存计次实证、dev 250 活跃旧 tool 覆盖矩阵（外部/模型/MCP 171 项：完全 116 / 降级 38 / 缺失待建或退场 17，另 79 Builtin）及 141 项参数 Diff；待中台修复项：1688 搜品/变体 502 与详情全 null、多模态火山接入点关闭/即梦凭据被拒/time 模型 404/mf-translate 与 mf-upscale 504 超时、Sorftime 并发 502 熔断、实时目录 4 项泄名/69 项空描述（旧 tool 有值、后台仅占位短词）/category-search-by-name 描述错写、product-compliance-check 缺 items 子 Schema、假 200 空壳记录；另需补建 gen_text/image_cutout/gen_image/doubao_video 模型工具。"
     },
     {
       "id": "B-02",
