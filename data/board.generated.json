@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:07:02+08:00",
+  "generatedAt": "2026-12-31T16:58:14+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -156,18 +156,18 @@
   "summary": {
     "totalTasks": 26,
     "cutTasks": 0,
-    "doneTasks": 6,
+    "doneTasks": 9,
     "inProgressTasks": 6,
     "blockedTasks": 0,
-    "todoTasks": 14,
-    "progress": 35,
-    "feasibilityScore": 74,
+    "todoTasks": 11,
+    "progress": 47,
+    "feasibilityScore": 75,
     "feasibilityLevel": "medium",
-    "openBlockers": 2,
-    "p0Blockers": 2,
+    "openBlockers": 1,
+    "p0Blockers": 1,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 12
+    "totalUpdates": 17
   },
   "lanes": [
     {
@@ -176,21 +176,21 @@
       "role": "契约冻结 · 对话流 V2 · 意图 · 20 位专家包 · ToolHub 接线 · pre→dev 同步（暂兼托管底座）",
       "color": "#2f81f7",
       "owner": "熊文杰",
-      "updatedAt": "2026-12-30T19:22:08+08:00",
+      "updatedAt": "2026-12-31T16:58:14+08:00",
       "feasibility": {
-        "score": 86,
+        "score": 88,
         "level": "high",
-        "summary": "剥离数据中台外部缺口耦合后，对话流基地完全基于稳定 dev 工具生态独立闭环，风险显著收敛"
+        "summary": "三仓统一集成枝已就绪且后端 D-01~D-04、前端 A-03~A-05 及节点 TC-06 全量过门禁；当前主要外部依赖收敛至 BLK-B1（中台拨测锁表）"
       },
       "stats": {
         "total": 10,
         "cut": 0,
-        "done": 2,
+        "done": 5,
         "inProgress": 2,
         "blocked": 0,
-        "todo": 6,
-        "progress": 24,
-        "openBlockers": 1
+        "todo": 3,
+        "progress": 54,
+        "openBlockers": 0
       }
     },
     {
@@ -245,7 +245,7 @@
       "role": "services/toolhub · Builtin/ecom/config 切流 · 自管新计费 · mofang_file 多版本/seq",
       "color": "#d97706",
       "owner": "待认领（暂由熊文杰并行 AI 托管）",
-      "updatedAt": "2026-12-30T19:37:59+08:00",
+      "updatedAt": "2026-12-31T16:58:13+08:00",
       "feasibility": {
         "score": 65,
         "level": "medium",
@@ -270,10 +270,10 @@
       "title": "三仓从 origin/dev 切出 refactor/20261230-toolhub-v2 并摘取 20261223 纯净资产",
       "status": "done",
       "progress": 100,
-      "feasibility": 90,
+      "feasibility": 98,
       "dependsOn": [],
       "acceptance": "保留本地未提交改动；mofang-server / mf-client / mofang_nodes 统一新分支就绪；dbx 核实 2 个库内官方专家 ID",
-      "note": "三仓隔离工作树 feature/xwj/20261230-toolhub-v2 基于最新 origin/dev 创建并提交基线",
+      "note": "三仓统一集成枝 refactor/20261230-toolhub-v2 已基于最新 origin/dev 建好并全部推送远端（mofang-server ced6df942 / mf-client f4b184592 / mofang_nodes cd0bfb88）",
       "laneId": "lane-a"
     },
     {
@@ -294,61 +294,61 @@
       "id": "A-03",
       "milestone": "D1",
       "title": "前后端 L0/L1 意图同源改造、清退 8 个残留 HTTP MCP 与 8 份提示词模板同步",
-      "status": "in_progress",
-      "progress": 20,
-      "feasibility": 85,
+      "status": "done",
+      "progress": 100,
+      "feasibility": 96,
       "dependsOn": [
         "A-02"
       ],
       "acceptance": "gateway intent_classify.go + 前端 l0-rules.ts 同源；codex-config.ts 8 个旧 MCP 移入 RETIRED_MCP_SERVERS；8 份 .templateprompt（含 shared-canvas-widgets/team-dispatch-guard）与单测全绿",
-      "note": "并行推进前后端 L0/L1 意图同源、清退 8 个旧 HTTP MCP 与提示词模板同步",
+      "note": "前后端 L0/L1 意图同源接入 tooltaxonomy 正交字典并去供应商名；codex-config/runtime-helpers 8 个旧业务 HTTP MCP 全部退场至 RETIRED_MCP_SERVERS（保留 mf_mcp）；提示词模板同步完成，gateway/internal/llm 与前端 intent-router/codex-config 单测全绿",
       "laneId": "lane-a"
     },
     {
       "id": "A-04",
       "milestone": "D2",
       "title": "前端 ToolHub 接线 + 7 处 gw.* 直调点收口 + Code Mode 按 effectMode 放行",
-      "status": "todo",
-      "progress": 0,
-      "feasibility": 75,
+      "status": "done",
+      "progress": 100,
+      "feasibility": 90,
       "dependsOn": [
         "A-02",
         "D-02",
         "B-02"
       ],
       "acceptance": "保留 /v1/client/tools/catalog ETag 快照缓存；修复 hub-code-mode-data.ts 子专家快照漏查；改齐画布/codex-middleware/AsyncJobWatcher 等 7 处硬编码点；typecheck 与单测全绿",
-      "note": "",
+      "note": "前端 ToolHub V2 接线完成：保留 ETag 目录缓存与 100% local_library_ops/usePageTools；修复 hub-code-mode-data 子专家 getExpertSnapshot/ensureExpertCatalog 查表与 effectMode=read 精确放行；收口画布策划/生图视频契约(兼容 x-mofang-image.sizes)/可信绑定/异步轮询重试/视觉分析/工作流试调/免审批标签 7 处直调点；tsc/oxlint 与 43 个 Vitest 套件（374 项测试）全绿（待 B-02 冻结后做真中台端到端联调）",
       "laneId": "lane-a"
     },
     {
       "id": "A-05",
       "milestone": "D2",
       "title": "对话流 V2 框架（FlowPresentation / 集合账本 / 分级弹性 Loop / EXEC99-2）",
-      "status": "in_progress",
-      "progress": 20,
-      "feasibility": 72,
+      "status": "done",
+      "progress": 100,
+      "feasibility": 95,
       "dependsOn": [
         "A-02",
         "C-01"
       ],
       "acceptance": "handoff-data-store 扩展集合投影；coordinator.ts (6/6/4) + core-catalog.ts team_plan_dispatch maxItems=6；支持部分交付二轮补选",
-      "note": "子代理并行推进对话流 V2 框架（FlowPresentation / 集合账本 / 分级弹性 Loop / EXEC99-2）",
+      "note": "对话流 V2 全量合入统一集成枝：FlowPresentation/LoopBudget/OutcomeLedger + HandoffDataStore 集合账本与二轮续跑载荷、EXEC99-2(6/6/4)、FlowCollabCard/SummaryExpertsSection/ResultHeadline/LinkedMetricStrip/PickTable/AgentBoard/file_write_document、单专家直跑接管与 60s 自旋监控；同时无冲突合入 lane-c 的 card-kit(flow/geo/plan-card) 并退场 4 张旧结果卡（保留 4 个 V099DataCard 及 business-data/report-*）",
       "laneId": "lane-a"
     },
     {
       "id": "A-06",
       "milestone": "D3",
       "title": "更新 upgrade-experts-v2.mjs 并重写发布 18+2（共 20 位）官方专家包",
-      "status": "todo",
-      "progress": 0,
-      "feasibility": 78,
+      "status": "in_progress",
+      "progress": 15,
+      "feasibility": 82,
       "dependsOn": [
         "A-03",
         "B-02",
         "D-02"
       ],
       "acceptance": "清零供应商名与 /toomcp 10 个 demo 工具引用；最小域授权；合入 V2 交付规范；ForbiddenVendorTokens 与引用存在性门禁全绿",
-      "note": "",
+      "note": "已完成 18 位官方专家包供应商词与旧工具扫描摸底及 upgrade-experts-v2.mjs --dry-run 基线校验（18/18 通过），等待 B-01/B-02 冻结中台可用能力清单后执行全量改写与发布",
       "laneId": "lane-a"
     },
     {
@@ -390,14 +390,14 @@
       "id": "A-10",
       "milestone": "D5",
       "title": "双线同步：pre 环境其他同事需求/改动/Bug 每日 17:30 专项合入 dev",
-      "status": "todo",
-      "progress": 0,
-      "feasibility": 78,
+      "status": "in_progress",
+      "progress": 30,
+      "feasibility": 88,
       "dependsOn": [
         "A-01"
       ],
       "acceptance": "每日记录已同步 pre SHA；老 services/tool 改动按“一方业务/计费 Bug 在 toolhub 复刻 / 老三方专属免同步”判别清零（硬闸门 G6）",
-      "note": "贯穿 D1–D6，01-08 全量审计，01-09 上午终检",
+      "note": "2026-12-31 已同步最新 origin/dev（mofang-server f530043eb / mf-client 65cf3a435 / mofang_nodes 86938dab）至统一分支 refactor/20261230-toolhub-v2，新老隔离与 SQL 迁移门禁全绿",
       "laneId": "lane-a"
     },
     {
@@ -637,33 +637,16 @@
       "title": "mofang_file 分区表素材多版本（is_primary）与 mf_clond 快照 seq 接口",
       "status": "done",
       "progress": 100,
-      "feasibility": 75,
+      "feasibility": 95,
       "dependsOn": [
         "A-02"
       ],
       "acceptance": "mofang_file.file 部分唯一索引含分区键 (workspace_id, asset_group_id) 且补齐 schema_pg_test.go 分区基表测试；services/cloud 快照支持 seq 单调校验与缺序拉取",
-      "note": "已在纯净 origin/dev 分支 feature/xwj/20261230-chat-foundation (569a57bcd) 完成 mofang_file 分区表素材多版本切主与 mf_clond 会话轻快照单调 seq/缺序补拉闭环，make check-sql 与 make test-sql (pass=64, skip=0) 全绿",
+      "note": "D-01~D-04 全量合入最新 origin/dev 并推送至统一分支 origin/refactor/20261230-toolhub-v2（ced6df942）：zero-import 门禁通过、make check-sql 通过、make test-sql 真实 PG 验证 65/65 零跳过、多服务 go build 与核心单测全绿",
       "laneId": "lane-d"
     }
   ],
   "blockers": [
-    {
-      "id": "BLK-A1",
-      "severity": "P0",
-      "status": "open",
-      "title": "泳道 D（toolhub 底座 / Builtin+ecom+config / 新计费 / mofang_file）尚未指派专职后端",
-      "detail": "当前已明确三人分工（熊文杰、王炜、时忻序）；若泳道 D 全部由泳道 A 并行 AI Worktree 托管，Day 1~Day 2 后端改造与联调密度较高。",
-      "impactedLanes": [
-        "lane-a",
-        "lane-d",
-        "lane-b"
-      ],
-      "owner": "熊文杰",
-      "mitigation": "12-30~12-31 确认是否增派第 4 位后端接手 lane-d；否则严格执行多 Worktree AI 隔离并在 01-05 启用边缘能力裁剪阀。",
-      "eta": "2026-12-31",
-      "createdAt": "2026-12-30T16:45:00+08:00",
-      "sourceLane": "lane-a"
-    },
     {
       "id": "BLK-B1",
       "severity": "P0",
@@ -679,9 +662,120 @@
       "eta": "2026-12-31",
       "createdAt": "2026-12-30T16:45:00+08:00",
       "sourceLane": "lane-b"
+    },
+    {
+      "id": "BLK-A1",
+      "severity": "P0",
+      "status": "resolved",
+      "title": "泳道 D（toolhub 底座 / Builtin+ecom+config / 新计费 / mofang_file）尚未指派专职后端",
+      "detail": "当前已明确三人分工（熊文杰、王炜、时忻序）；若泳道 D 全部由泳道 A 并行 AI Worktree 托管，Day 1~Day 2 后端改造与联调密度较高。",
+      "impactedLanes": [
+        "lane-a",
+        "lane-d",
+        "lane-b"
+      ],
+      "owner": "熊文杰",
+      "mitigation": "12-30~12-31 确认是否增派第 4 位后端接手 lane-d；否则严格执行多 Worktree AI 隔离并在 01-05 启用边缘能力裁剪阀。 | 已解除：泳道 D（D-01~D-04）已全部完成、通过零引用与 PG 65/65 SQL 门禁并推送至三仓统一集成枝 refactor/20261230-toolhub-v2（ced6df942），后端底座阻塞已解除",
+      "eta": "2026-12-31",
+      "createdAt": "2026-12-30T16:45:00+08:00",
+      "resolvedAt": "2026-12-31T16:58:13+08:00",
+      "sourceLane": "lane-a"
     }
   ],
   "updates": [
+    {
+      "id": "20261231-165814-lane-a-report",
+      "timestamp": "2026-12-31T16:58:14+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "report",
+      "summary": "三仓统一分支 refactor/20261230-toolhub-v2 已全量推远端：D-01~D-04 与 A-01~A-05 全部完成过门禁，已无冲突合入 lane-c 卡片收口增量，可立即开展跨泳道联调",
+      "completed": [
+        "mofang-server (ced6df942): D-01~D-04 + 单专家直跑 + A-03 意图正交化，zero-import 与 make test-sql 65/65 零跳过全绿",
+        "mf-client (f4b184592): A-02~A-05 全部落地（旧 8 MCP 清退、7 处直调点收口、Code Mode effectMode 放行与子专家快照修复、Flow V2 协作与右侧画板）+ 合入 lane-c card-kit 增量并退场 4 张旧结果卡",
+        "mofang_nodes (cd0bfb88): TC-06 静态门禁合入，gates/build/verify 30 节点 13 工作流全绿"
+      ],
+      "next": [
+        "联调协作：请时忻序（lane-c）基于 origin/refactor/20261230-toolhub-v2 对齐 C-04 真流式与老会话只读验收；请王炜（lane-b）基于节点仓 refactor/20261230-toolhub-v2 推进 B-01/B-02 锁定中台可用表",
+        "推进 A-07 零兼容一次性迁移 CLI，并在 B-02 锁定后完成 A-06 20 位官方专家包重写发布"
+      ],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 88,
+        "level": "high",
+        "rationale": "三仓统一集成枝已就绪且后端 D-01~D-04、前端 A-03~A-05 及节点 TC-06 全量过门禁；当前主要外部依赖收敛至 BLK-B1（中台拨测锁表）"
+      }
+    },
+    {
+      "id": "20261231-165813-lane-a-blocker-resolved",
+      "timestamp": "2026-12-31T16:58:13+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "blocker_resolved",
+      "summary": "解除卡点 BLK-A1：泳道 D（toolhub 底座 / Builtin+ecom+config / 新计费 / mofang_file）尚未指派专职后端（泳道 D（D-01~D-04）已全部完成、通过零引用与 PG 65/65 SQL 门禁并推送至三仓统一集成枝 refactor/20261230-toolhub-v2（ced6df942），后端底座阻塞已解除）",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [
+        "BLK-A1"
+      ]
+    },
+    {
+      "id": "20261231-165813-lane-a-task",
+      "timestamp": "2026-12-31T16:58:13+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 A-10：in_progress（30%） - 2026-12-31 已同步最新 origin/dev（mofang-server f530043eb / mf-client 65cf3a435 / mofang_nodes 86938dab）至统一分支 refactor/20261230-toolhub-v2，新老隔离与 SQL 迁移门禁全绿",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 88,
+        "level": "high",
+        "rationale": ""
+      }
+    },
+    {
+      "id": "20261231-165813-lane-d-task",
+      "timestamp": "2026-12-31T16:58:13+08:00",
+      "laneId": "lane-d",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 D-04：done（100%） - D-01~D-04 全量合入最新 origin/dev 并推送至统一分支 origin/refactor/20261230-toolhub-v2（ced6df942）：zero-import 门禁通过、make check-sql 通过、make test-sql 真实 PG 验证 65/65 零跳过、多服务 go build 与核心单测全绿",
+      "completed": [
+        "D-04 mofang_file 分区表素材多版本（is_primary）与 mf_clond 快照 seq 接口 -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 95,
+        "level": "high",
+        "rationale": ""
+      }
+    },
+    {
+      "id": "20261231-165812-lane-a-task",
+      "timestamp": "2026-12-31T16:58:12+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "task",
+      "summary": "更新任务 A-05：done（100%） - 对话流 V2 全量合入统一集成枝：FlowPresentation/LoopBudget/OutcomeLedger + HandoffDataStore 集合账本与二轮续跑载荷、EXEC99-2(6/6/4)、FlowCollabCard/SummaryExpertsSection/ResultHeadline/LinkedMetricStrip/PickTable/AgentBoard/file_write_document、单专家直跑接管与 60s 自旋监控；同时无冲突合入 lane-c 的 card-kit(flow/geo/plan-card) 并退场 4 张旧结果卡（保留 4 个 V099DataCard 及 business-data/report-*）",
+      "completed": [
+        "A-05 对话流 V2 框架（FlowPresentation / 集合账本 / 分级弹性 Loop / EXEC99-2） -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 95,
+        "level": "high",
+        "rationale": ""
+      }
+    },
     {
       "id": "20261231-160702-lane-c-task",
       "timestamp": "2026-12-31T16:07:02+08:00",
@@ -906,6 +1000,38 @@
       "overall": 86,
       "author": "熊文杰",
       "summary": "排期策略切换：暂缓数据中台与 ToolHub V2 接入，单独基于纯净 origin/dev 分支 feature/xwj/20261230-chat-foundation 并行开发对话流基地重构"
+    },
+    {
+      "timestamp": "2026-12-31T16:58:12+08:00",
+      "laneId": "lane-a",
+      "score": 95,
+      "overall": 95,
+      "author": "熊文杰",
+      "summary": "更新任务 A-05：done（100%） - 对话流 V2 全量合入统一集成枝：FlowPresentation/LoopBudget/OutcomeLedger + HandoffDataStore 集合账本与二轮续跑载荷、EXEC99-2(6/6/4)、FlowCollabCard/SummaryExpertsSection/ResultHeadline/LinkedMetricStrip/PickTable/AgentBoard/file_write_document、单专家直跑接管与 60s 自旋监控；同时无冲突合入 lane-c 的 card-kit(flow/geo/plan-card) 并退场 4 张旧结果卡（保留 4 个 V099DataCard 及 business-data/report-*）"
+    },
+    {
+      "timestamp": "2026-12-31T16:58:13+08:00",
+      "laneId": "lane-a",
+      "score": 88,
+      "overall": 88,
+      "author": "熊文杰",
+      "summary": "更新任务 A-10：in_progress（30%） - 2026-12-31 已同步最新 origin/dev（mofang-server f530043eb / mf-client 65cf3a435 / mofang_nodes 86938dab）至统一分支 refactor/20261230-toolhub-v2，新老隔离与 SQL 迁移门禁全绿"
+    },
+    {
+      "timestamp": "2026-12-31T16:58:13+08:00",
+      "laneId": "lane-d",
+      "score": 95,
+      "overall": 92,
+      "author": "熊文杰",
+      "summary": "更新任务 D-04：done（100%） - D-01~D-04 全量合入最新 origin/dev 并推送至统一分支 origin/refactor/20261230-toolhub-v2（ced6df942）：zero-import 门禁通过、make check-sql 通过、make test-sql 真实 PG 验证 65/65 零跳过、多服务 go build 与核心单测全绿"
+    },
+    {
+      "timestamp": "2026-12-31T16:58:14+08:00",
+      "laneId": "lane-a",
+      "score": 88,
+      "overall": 92,
+      "author": "熊文杰",
+      "summary": "三仓统一分支 refactor/20261230-toolhub-v2 已全量推远端：D-01~D-04 与 A-01~A-05 全部完成过门禁，已无冲突合入 lane-c 卡片收口增量，可立即开展跨泳道联调"
     }
   ]
 }

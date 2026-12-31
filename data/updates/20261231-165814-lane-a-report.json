@@ -1,0 +1,24 @@
+{
+  "id": "20261231-165814-lane-a-report",
+  "timestamp": "2026-12-31T16:58:14+08:00",
+  "laneId": "lane-a",
+  "author": "熊文杰",
+  "kind": "report",
+  "summary": "三仓统一分支 refactor/20261230-toolhub-v2 已全量推远端：D-01~D-04 与 A-01~A-05 全部完成过门禁，已无冲突合入 lane-c 卡片收口增量，可立即开展跨泳道联调",
+  "completed": [
+    "mofang-server (ced6df942): D-01~D-04 + 单专家直跑 + A-03 意图正交化，zero-import 与 make test-sql 65/65 零跳过全绿",
+    "mf-client (f4b184592): A-02~A-05 全部落地（旧 8 MCP 清退、7 处直调点收口、Code Mode effectMode 放行与子专家快照修复、Flow V2 协作与右侧画板）+ 合入 lane-c card-kit 增量并退场 4 张旧结果卡",
+    "mofang_nodes (cd0bfb88): TC-06 静态门禁合入，gates/build/verify 30 节点 13 工作流全绿"
+  ],
+  "next": [
+    "联调协作：请时忻序（lane-c）基于 origin/refactor/20261230-toolhub-v2 对齐 C-04 真流式与老会话只读验收；请王炜（lane-b）基于节点仓 refactor/20261230-toolhub-v2 推进 B-01/B-02 锁定中台可用表",
+    "推进 A-07 零兼容一次性迁移 CLI，并在 B-02 锁定后完成 A-06 20 位官方专家包重写发布"
+  ],
+  "blockersAdded": [],
+  "blockersResolved": [],
+  "feasibility": {
+    "score": 88,
+    "level": "high",
+    "rationale": "三仓统一集成枝已就绪且后端 D-01~D-04、前端 A-03~A-05 及节点 TC-06 全量过门禁；当前主要外部依赖收敛至 BLK-B1（中台拨测锁表）"
+  }
+}
