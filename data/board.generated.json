@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T14:44:25+08:00",
+  "generatedAt": "2027-01-01T14:59:31+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -156,18 +156,18 @@
   "summary": {
     "totalTasks": 26,
     "cutTasks": 0,
-    "doneTasks": 10,
-    "inProgressTasks": 8,
+    "doneTasks": 11,
+    "inProgressTasks": 7,
     "blockedTasks": 0,
     "todoTasks": 8,
-    "progress": 55,
+    "progress": 59,
     "feasibilityScore": 76,
     "feasibilityLevel": "medium",
     "openBlockers": 1,
     "p0Blockers": 1,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 22
+    "totalUpdates": 23
   },
   "lanes": [
     {
@@ -199,7 +199,7 @@
       "role": "中台能力适配 · 质量双盲评测 · 精修覆盖配置 · 工作流 24 个生产节点（13 条官方流）",
       "color": "#1a7f37",
       "owner": "王炜",
-      "updatedAt": "2027-01-01T14:44:24+08:00",
+      "updatedAt": "2027-01-01T14:59:31+08:00",
       "feasibility": {
         "score": 64,
         "level": "medium",
@@ -208,11 +208,11 @@
       "stats": {
         "total": 7,
         "cut": 0,
-        "done": 0,
-        "inProgress": 2,
+        "done": 1,
+        "inProgress": 1,
         "blocked": 0,
         "todo": 5,
-        "progress": 13,
+        "progress": 26,
         "openBlockers": 1
       }
     },
@@ -433,15 +433,15 @@
       "id": "B-02",
       "milestone": "D1",
       "title": "补齐中台精修覆盖配置（overrides/*.yaml）并通过沙盒实测",
-      "status": "in_progress",
-      "progress": 10,
-      "feasibility": 78,
+      "status": "done",
+      "progress": 100,
+      "feasibility": 92,
       "dependsOn": [
         "B-01",
         "A-02"
       ],
       "acceptance": "全量可用中台能力配齐中文摘要/useWhen/avoidWhen/platforms/siteFormat/effectMode/pricingKey，沙盒调用零空串报错",
-      "note": "已拉取最新 1702d5e4d 并完成方案澄清与执行计划落盘，开始补齐 toolhub scopes/uk-lower/并发限流并生成分域 overrides/*.yaml",
+      "note": "已完成 services/toolhub/resources/overrides/*.yaml 10 份域级精修配置（覆盖 131 项中台能力，启用 122 项含 7 raw_only，暂关闭 9 项故障/重复占位，零禁用供应商词，每叶子域<=20，复用 13 种子 pricingKey）；同步补齐多平台 scopes 透传、LEGACY_UK_LOWER (uk) 站点码与数组站点码转换及 dataplatform 并发信号量；loader_test/isolation_gate_test 全绿，dev 真实沙盒 15/15 PASS（含空串剥离、UK/GB/uk 转换、1688 故障分片拦截与 gpt-image-2 生图通路）。",
       "laneId": "lane-b"
     },
     {
@@ -683,6 +683,25 @@
     }
   ],
   "updates": [
+    {
+      "id": "20270101-145931-lane-b-task",
+      "timestamp": "2027-01-01T14:59:31+08:00",
+      "laneId": "lane-b",
+      "author": "王炜",
+      "kind": "task",
+      "summary": "更新任务 B-02：done（100%） - 已完成 services/toolhub/resources/overrides/*.yaml 10 份域级精修配置（覆盖 131 项中台能力，启用 122 项含 7 raw_only，暂关闭 9 项故障/重复占位，零禁用供应商词，每叶子域<=20，复用 13 种子 pricingKey）；同步补齐多平台 scopes 透传、LEGACY_UK_LOWER (uk) 站点码与数组站点码转换及 dataplatform 并发信号量；loader_test/isolation_gate_test 全绿，dev 真实沙盒 15/15 PASS（含空串剥离、UK/GB/uk 转换、1688 故障分片拦截与 gpt-image-2 生图通路）。",
+      "completed": [
+        "B-02 补齐中台精修覆盖配置（overrides/*.yaml）并通过沙盒实测 -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 92,
+        "level": "high",
+        "rationale": ""
+      }
+    },
     {
       "id": "20270101-144424-lane-b-task",
       "timestamp": "2027-01-01T14:44:24+08:00",
@@ -1197,6 +1216,14 @@
       "overall": 85,
       "author": "王炜",
       "summary": "更新任务 B-02：in_progress（10%） - 已拉取最新 1702d5e4d 并完成方案澄清与执行计划落盘，开始补齐 toolhub scopes/uk-lower/并发限流并生成分域 overrides/*.yaml"
+    },
+    {
+      "timestamp": "2027-01-01T14:59:31+08:00",
+      "laneId": "lane-b",
+      "score": 92,
+      "overall": 92,
+      "author": "王炜",
+      "summary": "更新任务 B-02：done（100%） - 已完成 services/toolhub/resources/overrides/*.yaml 10 份域级精修配置（覆盖 131 项中台能力，启用 122 项含 7 raw_only，暂关闭 9 项故障/重复占位，零禁用供应商词，每叶子域<=20，复用 13 种子 pricingKey）；同步补齐多平台 scopes 透传、LEGACY_UK_LOWER (uk) 站点码与数组站点码转换及 dataplatform 并发信号量；loader_test/isolation_gate_test 全绿，dev 真实沙盒 15/15 PASS（含空串剥离、UK/GB/uk 转换、1688 故障分片拦截与 gpt-image-2 生图通路）。"
     }
   ]
 }

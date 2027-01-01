@@ -1,0 +1,19 @@
+{
+  "id": "20270101-145931-lane-b-task",
+  "timestamp": "2027-01-01T14:59:31+08:00",
+  "laneId": "lane-b",
+  "author": "王炜",
+  "kind": "task",
+  "summary": "更新任务 B-02：done（100%） - 已完成 services/toolhub/resources/overrides/*.yaml 10 份域级精修配置（覆盖 131 项中台能力，启用 122 项含 7 raw_only，暂关闭 9 项故障/重复占位，零禁用供应商词，每叶子域<=20，复用 13 种子 pricingKey）；同步补齐多平台 scopes 透传、LEGACY_UK_LOWER (uk) 站点码与数组站点码转换及 dataplatform 并发信号量；loader_test/isolation_gate_test 全绿，dev 真实沙盒 15/15 PASS（含空串剥离、UK/GB/uk 转换、1688 故障分片拦截与 gpt-image-2 生图通路）。",
+  "completed": [
+    "B-02 补齐中台精修覆盖配置（overrides/*.yaml）并通过沙盒实测 -> 100%"
+  ],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": [],
+  "feasibility": {
+    "score": 92,
+    "level": "high",
+    "rationale": ""
+  }
+}
