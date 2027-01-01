@@ -1,11 +1,11 @@
 {
   "laneId": "lane-a",
   "owner": "熊文杰",
-  "updatedAt": "2026-12-31T22:32:26+08:00",
+  "updatedAt": "2027-01-01T12:12:18+08:00",
   "feasibility": {
-    "score": 90,
+    "score": 88,
     "level": "high",
-    "summary": "lane-a 关键前置与 A-07 迁移工具已全部就绪并过真实 PG 与 SQL 门禁，lane-c 最新增量也已零冲突并入主集成枝，当前唯一主阻塞仍收敛在 BLK-B1 中台修复与 B-02 覆盖表锁定。"
+    "summary": "四仓编译、隔离红线、SQL 迁移零 SKIP 与核心单测全绿，仅余中台侧能力缺口（BLK-B1）需跨组协同"
   },
   "tasks": [
     {

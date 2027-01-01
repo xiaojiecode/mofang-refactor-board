@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T22:32:26+08:00",
+  "generatedAt": "2027-01-01T12:12:18+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -167,7 +167,7 @@
     "p0Blockers": 1,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 24
+    "totalUpdates": 25
   },
   "lanes": [
     {
@@ -176,11 +176,11 @@
       "role": "契约冻结 · 对话流 V2 · 意图 · 20 位专家包 · ToolHub 接线 · pre→dev 同步（暂兼托管底座）",
       "color": "#2f81f7",
       "owner": "熊文杰",
-      "updatedAt": "2026-12-31T22:32:26+08:00",
+      "updatedAt": "2027-01-01T12:12:18+08:00",
       "feasibility": {
-        "score": 90,
+        "score": 88,
         "level": "high",
-        "summary": "lane-a 关键前置与 A-07 迁移工具已全部就绪并过真实 PG 与 SQL 门禁，lane-c 最新增量也已零冲突并入主集成枝，当前唯一主阻塞仍收敛在 BLK-B1 中台修复与 B-02 覆盖表锁定。"
+        "summary": "四仓编译、隔离红线、SQL 迁移零 SKIP 与核心单测全绿，仅余中台侧能力缺口（BLK-B1）需跨组协同"
       },
       "stats": {
         "total": 10,
@@ -683,6 +683,33 @@
     }
   ],
   "updates": [
+    {
+      "id": "20270101-121218-lane-a-report",
+      "timestamp": "2027-01-01T12:12:18+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "report",
+      "summary": "refactor/20261230-toolhub-v2 全 7 波次（Wave 1/2/3/4/4.5/4.6/5）代码落地与单测/构建/实机验证完成并四仓推送",
+      "completed": [
+        "W1 同步 origin/dev 与前端视觉验收",
+        "W2 toolhub 第一方 Builtin RPC 桥接、workflow 适配器、A-08 克隆库迁移回滚彩排（RTO 2.47s）与 24 节点 18 专家兼容探针",
+        "W3 模型目录迁移 toolhub、媒体模型动态切换（#3024）与客户端 BYOK 自定义模型",
+        "W4 工作流确认卡改造与缺前提澄清（#3389/#3386）、记忆确认顺序（#3059）、推理失败恢复与同轮熔断（#3393/#3320）",
+        "W4.5 magic-client fast_ipc v2 裸帧直通与 mf-client Dedicated Worker 接通",
+        "W4.6 WorkspaceFrameManager 三级 iframe 生命周期、P0 relay.reset 守卫、content-visibility:hidden 隐藏与 0 Detached IFrame 实测通过",
+        "W5 客户端本地 @hypit/hypit 视频复刻执行器（#3149）与真实 MP4 渲染端到端跑通"
+      ],
+      "next": [
+        "与产品及研发评审 TB 拟发评论并跟进中台 B-01 缺失能力清单收敛"
+      ],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 88,
+        "level": "high",
+        "rationale": "四仓编译、隔离红线、SQL 迁移零 SKIP 与核心单测全绿，仅余中台侧能力缺口（BLK-B1）需跨组协同"
+      }
+    },
     {
       "id": "20261231-223226-lane-a-report",
       "timestamp": "2026-12-31T22:32:26+08:00",
@@ -1216,6 +1243,14 @@
       "overall": 84,
       "author": "熊文杰",
       "summary": "完成 A-07 九表零兼容迁移 CLI 及真实 PG 演练（6/6 零 SKIP）；晚间同步 origin/dev 与 lane-c（feature/sxx/c-01-port-v2），落地 G6 经营工具复刻、B-01 假 200 空壳/目录禁词防护与 A-06 --v2-strict 门禁；双仓已推送至 origin/refactor/20261230-toolhub-v2（mofang-server 4a5aff7ba、mf-client 43affae9e）。"
+    },
+    {
+      "timestamp": "2027-01-01T12:12:18+08:00",
+      "laneId": "lane-a",
+      "score": 88,
+      "overall": 83,
+      "author": "熊文杰",
+      "summary": "refactor/20261230-toolhub-v2 全 7 波次（Wave 1/2/3/4/4.5/4.6/5）代码落地与单测/构建/实机验证完成并四仓推送"
     }
   ]
 }

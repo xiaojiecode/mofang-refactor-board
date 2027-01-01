@@ -1,0 +1,27 @@
+{
+  "id": "20270101-121218-lane-a-report",
+  "timestamp": "2027-01-01T12:12:18+08:00",
+  "laneId": "lane-a",
+  "author": "熊文杰",
+  "kind": "report",
+  "summary": "refactor/20261230-toolhub-v2 全 7 波次（Wave 1/2/3/4/4.5/4.6/5）代码落地与单测/构建/实机验证完成并四仓推送",
+  "completed": [
+    "W1 同步 origin/dev 与前端视觉验收",
+    "W2 toolhub 第一方 Builtin RPC 桥接、workflow 适配器、A-08 克隆库迁移回滚彩排（RTO 2.47s）与 24 节点 18 专家兼容探针",
+    "W3 模型目录迁移 toolhub、媒体模型动态切换（#3024）与客户端 BYOK 自定义模型",
+    "W4 工作流确认卡改造与缺前提澄清（#3389/#3386）、记忆确认顺序（#3059）、推理失败恢复与同轮熔断（#3393/#3320）",
+    "W4.5 magic-client fast_ipc v2 裸帧直通与 mf-client Dedicated Worker 接通",
+    "W4.6 WorkspaceFrameManager 三级 iframe 生命周期、P0 relay.reset 守卫、content-visibility:hidden 隐藏与 0 Detached IFrame 实测通过",
+    "W5 客户端本地 @hypit/hypit 视频复刻执行器（#3149）与真实 MP4 渲染端到端跑通"
+  ],
+  "next": [
+    "与产品及研发评审 TB 拟发评论并跟进中台 B-01 缺失能力清单收敛"
+  ],
+  "blockersAdded": [],
+  "blockersResolved": [],
+  "feasibility": {
+    "score": 88,
+    "level": "high",
+    "rationale": "四仓编译、隔离红线、SQL 迁移零 SKIP 与核心单测全绿，仅余中台侧能力缺口（BLK-B1）需跨组协同"
+  }
+}
