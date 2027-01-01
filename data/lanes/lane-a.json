@@ -1,11 +1,11 @@
 {
   "laneId": "lane-a",
   "owner": "熊文杰",
-  "updatedAt": "2027-01-01T12:12:18+08:00",
+  "updatedAt": "2027-01-01T12:50:59+08:00",
   "feasibility": {
-    "score": 88,
+    "score": 90,
     "level": "high",
-    "summary": "四仓编译、隔离红线、SQL 迁移零 SKIP 与核心单测全绿，仅余中台侧能力缺口（BLK-B1）需跨组协同"
+    "summary": "4 项独立复核缺口全部闭环，四仓单测/真实 PG/Rust/前端类型与零导入门禁全绿，剩余唯一跨组变量为 BLK-B1 中台精修目录回填。"
   },
   "tasks": [
     {

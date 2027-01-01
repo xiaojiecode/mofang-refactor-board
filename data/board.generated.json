@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T12:12:18+08:00",
+  "generatedAt": "2027-01-01T12:50:59+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -167,7 +167,7 @@
     "p0Blockers": 1,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 25
+    "totalUpdates": 26
   },
   "lanes": [
     {
@@ -176,11 +176,11 @@
       "role": "契约冻结 · 对话流 V2 · 意图 · 20 位专家包 · ToolHub 接线 · pre→dev 同步（暂兼托管底座）",
       "color": "#2f81f7",
       "owner": "熊文杰",
-      "updatedAt": "2027-01-01T12:12:18+08:00",
+      "updatedAt": "2027-01-01T12:50:59+08:00",
       "feasibility": {
-        "score": 88,
+        "score": 90,
         "level": "high",
-        "summary": "四仓编译、隔离红线、SQL 迁移零 SKIP 与核心单测全绿，仅余中台侧能力缺口（BLK-B1）需跨组协同"
+        "summary": "4 项独立复核缺口全部闭环，四仓单测/真实 PG/Rust/前端类型与零导入门禁全绿，剩余唯一跨组变量为 BLK-B1 中台精修目录回填。"
       },
       "stats": {
         "total": 10,
@@ -683,6 +683,30 @@
     }
   ],
   "updates": [
+    {
+      "id": "20270101-125059-lane-a-report",
+      "timestamp": "2027-01-01T12:50:59+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "report",
+      "summary": "完成续跑收口 4 项独立审计缺口并推送四仓最终基线（mofang-server 5e25dc6f2、mf-client 29c95c52f、magic-client b4790e7a、mofang_nodes 25213673）：ToolHub ModelCatalogService 接入 PG 持久化与重启保留实测、magic-client 媒体 CLI PATH 兜底解析（nvm/fnm/volta）、BYOK 连通性测试强探活 /responses、兼容性缺口报告刷新（26/26 Builtin 全通）及 8 条 TB 待办草稿。",
+      "completed": [
+        "ModelCatalogService 接入 mofang_config PostgreSQL 持久化并通过隔离 schema 重启实测（mofang-server 5e25dc6f2，make test-sql 65/65 零 SKIP）",
+        "magic-client 受控媒体 CLI（hypit/ffmpeg/ffprobe/node）扩展 PATH 只读兜底并守住白名单边界（magic-client b4790e7a，cargo test 207/207）",
+        "BYOK 连通性测试强制探活 /responses 协议兼容并阻断仅 Chat Completions 误报（mf-client 29c95c52f，9 套 130/130 单测 + tsc -b + oxlint 全绿）",
+        "刷新全量兼容性缺口报告（26/26 Builtin 全通、修正 prospect 旧三方归类与 image/video-agent Wave 3/5 状态）并产出 8 条本地待审 TB 草稿"
+      ],
+      "next": [
+        "等待 lane-b（王炜）锁定 B-01/B-02 中台覆盖配置（BLK-B1）后合并切流并择期安排 Dev 联调发布与 TB 人工确认流转"
+      ],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 90,
+        "level": "high",
+        "rationale": "4 项独立复核缺口全部闭环，四仓单测/真实 PG/Rust/前端类型与零导入门禁全绿，剩余唯一跨组变量为 BLK-B1 中台精修目录回填。"
+      }
+    },
     {
       "id": "20270101-121218-lane-a-report",
       "timestamp": "2027-01-01T12:12:18+08:00",
@@ -1251,6 +1275,14 @@
       "overall": 83,
       "author": "熊文杰",
       "summary": "refactor/20261230-toolhub-v2 全 7 波次（Wave 1/2/3/4/4.5/4.6/5）代码落地与单测/构建/实机验证完成并四仓推送"
+    },
+    {
+      "timestamp": "2027-01-01T12:50:59+08:00",
+      "laneId": "lane-a",
+      "score": 90,
+      "overall": 84,
+      "author": "熊文杰",
+      "summary": "完成续跑收口 4 项独立审计缺口并推送四仓最终基线（mofang-server 5e25dc6f2、mf-client 29c95c52f、magic-client b4790e7a、mofang_nodes 25213673）：ToolHub ModelCatalogService 接入 PG 持久化与重启保留实测、magic-client 媒体 CLI PATH 兜底解析（nvm/fnm/volta）、BYOK 连通性测试强探活 /responses、兼容性缺口报告刷新（26/26 Builtin 全通）及 8 条 TB 待办草稿。"
     }
   ]
 }
