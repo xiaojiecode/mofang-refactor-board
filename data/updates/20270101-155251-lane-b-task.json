@@ -1,0 +1,19 @@
+{
+  "id": "20270101-155251-lane-b-task",
+  "timestamp": "2027-01-01T15:52:51+08:00",
+  "laneId": "lane-b",
+  "author": "王炜",
+  "kind": "task",
+  "summary": "更新任务 B-03：done（100%） - 已按 dev 线上真实路由（CallToolService + sorftime MCP + fastmoss 物化库 + atomic_v2 + mediatask + 官方合规解析器）重采全部 65 题基线，0 假失败：59/65 成功（90.8%），平均字段饱满度 97.8%；Sorftime 美/英/德/日 15/15、1688 6/6、合规 15/15（官方解析器正样本召回 7/8、负样本误报 2/7）、多模态 22/25（gen_image 10/10、cutout 5/5、watermark 5/5、doubao_video 2/2 均落盘 OSS 产物）。仅剩 6 项真实线上阻塞已留证：FastMoss 跨年 token 过期 3 题与 image_translation(model.model_translate) 中台 60s 超时 3 题。双盲工作台已更新：https://xiaojiecode.github.io/mofang-refactor-board/docs/b03-blind-eval-workbench.html",
+  "completed": [
+    "B-03 搭建重构前后同题双盲评测题库与基线样本 -> 100%"
+  ],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": [],
+  "feasibility": {
+    "score": 96,
+    "level": "high",
+    "rationale": ""
+  }
+}

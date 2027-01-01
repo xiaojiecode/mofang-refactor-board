@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T15:06:01+08:00",
+  "generatedAt": "2027-01-01T15:52:51+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -156,18 +156,18 @@
   "summary": {
     "totalTasks": 26,
     "cutTasks": 0,
-    "doneTasks": 11,
-    "inProgressTasks": 8,
+    "doneTasks": 12,
+    "inProgressTasks": 7,
     "blockedTasks": 0,
     "todoTasks": 7,
-    "progress": 62,
+    "progress": 63,
     "feasibilityScore": 76,
     "feasibilityLevel": "medium",
     "openBlockers": 1,
     "p0Blockers": 1,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 25
+    "totalUpdates": 26
   },
   "lanes": [
     {
@@ -199,7 +199,7 @@
       "role": "中台能力适配 · 质量双盲评测 · 精修覆盖配置 · 工作流 24 个生产节点（13 条官方流）",
       "color": "#1a7f37",
       "owner": "王炜",
-      "updatedAt": "2027-01-01T15:06:01+08:00",
+      "updatedAt": "2027-01-01T15:52:51+08:00",
       "feasibility": {
         "score": 64,
         "level": "medium",
@@ -208,11 +208,11 @@
       "stats": {
         "total": 7,
         "cut": 0,
-        "done": 1,
-        "inProgress": 2,
+        "done": 2,
+        "inProgress": 1,
         "blocked": 0,
         "todo": 4,
-        "progress": 38,
+        "progress": 40,
         "openBlockers": 1
       }
     },
@@ -448,14 +448,14 @@
       "id": "B-03",
       "milestone": "D1",
       "title": "搭建重构前后同题双盲评测题库与基线样本",
-      "status": "in_progress",
-      "progress": 85,
-      "feasibility": 90,
+      "status": "done",
+      "progress": 100,
+      "feasibility": 96,
       "dependsOn": [
         "B-01"
       ],
       "acceptance": "覆盖美站、英/德非美站、合规正负样本、1688 货源及 20-30 组同原图生图/视频样本",
-      "note": "已完成 65 题双盲评测题库（docs/eval/b03-blind-eval-suite.json：美站 10 + 非美英德日 9 + 合规正负样本 15 + 1688 货源 6 + 25 组 dev 真实电商原图多模态）、老链路基线采集（docs/eval/b03-legacy-baseline.json，26/65 直调落盘，平均字段饱满度 87.6%，其中合规正负样本 15/15 全绿：召回 8/8、误报 0/7，1688 6/6 全绿，美站核心 5/5 全绿）及离线 A/B 双盲评测工作台（在线查看：https://xiaojiecode.github.io/mofang-refactor-board/docs/b03-blind-eval-workbench.html ）。未覆盖项：dev 老 FastMoss 凭据过期(4)、老 Aoxia 积分耗尽(3)、本地无 mediatask 异步后端及 FakeIP 导致 25 组老多模态基线产物待在 dev 集群内补跑一次。",
+      "note": "已按 dev 线上真实路由（CallToolService + sorftime MCP + fastmoss 物化库 + atomic_v2 + mediatask + 官方合规解析器）重采全部 65 题基线，0 假失败：59/65 成功（90.8%），平均字段饱满度 97.8%；Sorftime 美/英/德/日 15/15、1688 6/6、合规 15/15（官方解析器正样本召回 7/8、负样本误报 2/7）、多模态 22/25（gen_image 10/10、cutout 5/5、watermark 5/5、doubao_video 2/2 均落盘 OSS 产物）。仅剩 6 项真实线上阻塞已留证：FastMoss 跨年 token 过期 3 题与 image_translation(model.model_translate) 中台 60s 超时 3 题。双盲工作台已更新：https://xiaojiecode.github.io/mofang-refactor-board/docs/b03-blind-eval-workbench.html",
       "laneId": "lane-b"
     },
     {
@@ -683,6 +683,25 @@
     }
   ],
   "updates": [
+    {
+      "id": "20270101-155251-lane-b-task",
+      "timestamp": "2027-01-01T15:52:51+08:00",
+      "laneId": "lane-b",
+      "author": "王炜",
+      "kind": "task",
+      "summary": "更新任务 B-03：done（100%） - 已按 dev 线上真实路由（CallToolService + sorftime MCP + fastmoss 物化库 + atomic_v2 + mediatask + 官方合规解析器）重采全部 65 题基线，0 假失败：59/65 成功（90.8%），平均字段饱满度 97.8%；Sorftime 美/英/德/日 15/15、1688 6/6、合规 15/15（官方解析器正样本召回 7/8、负样本误报 2/7）、多模态 22/25（gen_image 10/10、cutout 5/5、watermark 5/5、doubao_video 2/2 均落盘 OSS 产物）。仅剩 6 项真实线上阻塞已留证：FastMoss 跨年 token 过期 3 题与 image_translation(model.model_translate) 中台 60s 超时 3 题。双盲工作台已更新：https://xiaojiecode.github.io/mofang-refactor-board/docs/b03-blind-eval-workbench.html",
+      "completed": [
+        "B-03 搭建重构前后同题双盲评测题库与基线样本 -> 100%"
+      ],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 96,
+        "level": "high",
+        "rationale": ""
+      }
+    },
     {
       "id": "20270101-150601-lane-b-task",
       "timestamp": "2027-01-01T15:06:01+08:00",
@@ -1274,6 +1293,14 @@
       "overall": 91,
       "author": "王炜",
       "summary": "更新任务 B-03：in_progress（85%） - 已完成 65 题双盲评测题库（docs/eval/b03-blind-eval-suite.json：美站 10 + 非美英德日 9 + 合规正负样本 15 + 1688 货源 6 + 25 组 dev 真实电商原图多模态）、老链路基线采集（docs/eval/b03-legacy-baseline.json，26/65 直调落盘，平均字段饱满度 87.6%，其中合规正负样本 15/15 全绿：召回 8/8、误报 0/7，1688 6/6 全绿，美站核心 5/5 全绿）及离线 A/B 双盲评测工作台（在线查看：https://xiaojiecode.github.io/mofang-refactor-board/docs/b03-blind-eval-workbench.html ）。未覆盖项：dev 老 FastMoss 凭据过期(4)、老 Aoxia 积分耗尽(3)、本地无 mediatask 异步后端及 FakeIP 导致 25 组老多模态基线产物待在 dev 集群内补跑一次。"
+    },
+    {
+      "timestamp": "2027-01-01T15:52:51+08:00",
+      "laneId": "lane-b",
+      "score": 96,
+      "overall": 94,
+      "author": "王炜",
+      "summary": "更新任务 B-03：done（100%） - 已按 dev 线上真实路由（CallToolService + sorftime MCP + fastmoss 物化库 + atomic_v2 + mediatask + 官方合规解析器）重采全部 65 题基线，0 假失败：59/65 成功（90.8%），平均字段饱满度 97.8%；Sorftime 美/英/德/日 15/15、1688 6/6、合规 15/15（官方解析器正样本召回 7/8、负样本误报 2/7）、多模态 22/25（gen_image 10/10、cutout 5/5、watermark 5/5、doubao_video 2/2 均落盘 OSS 产物）。仅剩 6 项真实线上阻塞已留证：FastMoss 跨年 token 过期 3 题与 image_translation(model.model_translate) 中台 60s 超时 3 题。双盲工作台已更新：https://xiaojiecode.github.io/mofang-refactor-board/docs/b03-blind-eval-workbench.html"
     }
   ]
 }
