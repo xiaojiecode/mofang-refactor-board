@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T12:50:59+08:00",
+  "generatedAt": "2027-01-01T13:04:11+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -161,13 +161,13 @@
     "blockedTasks": 0,
     "todoTasks": 9,
     "progress": 55,
-    "feasibilityScore": 75,
+    "feasibilityScore": 76,
     "feasibilityLevel": "medium",
     "openBlockers": 1,
     "p0Blockers": 1,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 26
+    "totalUpdates": 27
   },
   "lanes": [
     {
@@ -176,11 +176,11 @@
       "role": "契约冻结 · 对话流 V2 · 意图 · 20 位专家包 · ToolHub 接线 · pre→dev 同步（暂兼托管底座）",
       "color": "#2f81f7",
       "owner": "熊文杰",
-      "updatedAt": "2027-01-01T12:50:59+08:00",
+      "updatedAt": "2027-01-01T13:04:11+08:00",
       "feasibility": {
-        "score": 90,
+        "score": 92,
         "level": "high",
-        "summary": "4 项独立复核缺口全部闭环，四仓单测/真实 PG/Rust/前端类型与零导入门禁全绿，剩余唯一跨组变量为 BLK-B1 中台精修目录回填。"
+        "summary": "四仓重构分支门禁、真实 PG/SQL 迁移与复核发现的并发/GUI/假 200 边界缺陷均已闭环修复并推送远端，剩余仅外部 Dev 部署与 B-02 中台覆盖依赖"
       },
       "stats": {
         "total": 10,
@@ -683,6 +683,30 @@
     }
   ],
   "updates": [
+    {
+      "id": "20270101-130411-lane-a-report",
+      "timestamp": "2027-01-01T13:04:11+08:00",
+      "laneId": "lane-a",
+      "author": "熊文杰",
+      "kind": "report",
+      "summary": "完成续跑 4 项缺口复核与深度加固并全绿过门禁（mofang-server 1702d5e4d、mf-client 13ad0091d、magic-client 621d1ebf、mofang_nodes 25213673）",
+      "completed": [
+        "Gap 1：ModelCatalogService PG 持久化补齐种子同步保护、停用/下线默认角色守卫与并发默认切换咨询锁（-race 真实 PG 隔离 schema 零 SKIP + make test-sql 65/65）",
+        "Gap 2：magic-client 补齐 GUI 精简 PATH 下 nvm/fnm/volta 标准只读目录发现与多文件名目录优先级（cargo test --lib 208/208，已同步本地 chromium 壳）",
+        "Gap 3：BYOK testCustomModelConnection 阻断假 200 HTML/错误体误报、支持受限 Key /models 403 回落、补齐超时与表单变更清空态（Vitest 9 文件 130/130 + tsc -b + oxlint 零告警）",
+        "Gap 4：修正兼容性报告专家声明 Server 列与缺口列一致，并刷新本地 8 条 TB 待审评论草稿（未向 TB 写入）"
+      ],
+      "next": [
+        "等待 Dev 环境部署与泳道 B 精修覆盖配置回填（B-02/BLK-B1）后完成端到端实测与 TB 评论审阅流转"
+      ],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 92,
+        "level": "high",
+        "rationale": "四仓重构分支门禁、真实 PG/SQL 迁移与复核发现的并发/GUI/假 200 边界缺陷均已闭环修复并推送远端，剩余仅外部 Dev 部署与 B-02 中台覆盖依赖"
+      }
+    },
     {
       "id": "20270101-125059-lane-a-report",
       "timestamp": "2027-01-01T12:50:59+08:00",
@@ -1283,6 +1307,14 @@
       "overall": 84,
       "author": "熊文杰",
       "summary": "完成续跑收口 4 项独立审计缺口并推送四仓最终基线（mofang-server 5e25dc6f2、mf-client 29c95c52f、magic-client b4790e7a、mofang_nodes 25213673）：ToolHub ModelCatalogService 接入 PG 持久化与重启保留实测、magic-client 媒体 CLI PATH 兜底解析（nvm/fnm/volta）、BYOK 连通性测试强探活 /responses、兼容性缺口报告刷新（26/26 Builtin 全通）及 8 条 TB 待办草稿。"
+    },
+    {
+      "timestamp": "2027-01-01T13:04:11+08:00",
+      "laneId": "lane-a",
+      "score": 92,
+      "overall": 84,
+      "author": "熊文杰",
+      "summary": "完成续跑 4 项缺口复核与深度加固并全绿过门禁（mofang-server 1702d5e4d、mf-client 13ad0091d、magic-client 621d1ebf、mofang_nodes 25213673）"
     }
   ]
 }
