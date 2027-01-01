@@ -1,0 +1,17 @@
+{
+  "id": "20270101-145936-lane-b-task",
+  "timestamp": "2027-01-01T14:59:36+08:00",
+  "laneId": "lane-b",
+  "author": "王炜",
+  "kind": "task",
+  "summary": "更新任务 B-03：in_progress（60%） - 已完成 65 题双盲评测题库（docs/eval/b03-blind-eval-suite.json：美站 10 + 非美英德日 9 + 合规正负样本 15 + 1688 货源 6 + 25 组真实 dev 电商原图多模态），正在采集 dev 老链路基线样本",
+  "completed": [],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": [],
+  "feasibility": {
+    "score": 88,
+    "level": "high",
+    "rationale": ""
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T14:59:31+08:00",
+  "generatedAt": "2027-01-01T14:59:36+08:00",
   "project": "魔方全域重构（数据中台一刀切 · toolhub · 自管新计费 · 对话流 V2 · 工作流 V2）",
   "repo": "xiaojiecode/mofang-refactor-board",
   "branch": "refactor/20261230-toolhub-v2",
@@ -157,17 +157,17 @@
     "totalTasks": 26,
     "cutTasks": 0,
     "doneTasks": 11,
-    "inProgressTasks": 7,
+    "inProgressTasks": 8,
     "blockedTasks": 0,
-    "todoTasks": 8,
-    "progress": 59,
+    "todoTasks": 7,
+    "progress": 61,
     "feasibilityScore": 76,
     "feasibilityLevel": "medium",
     "openBlockers": 1,
     "p0Blockers": 1,
     "p1Blockers": 0,
     "p2Blockers": 0,
-    "totalUpdates": 23
+    "totalUpdates": 24
   },
   "lanes": [
     {
@@ -199,7 +199,7 @@
       "role": "中台能力适配 · 质量双盲评测 · 精修覆盖配置 · 工作流 24 个生产节点（13 条官方流）",
       "color": "#1a7f37",
       "owner": "王炜",
-      "updatedAt": "2027-01-01T14:59:31+08:00",
+      "updatedAt": "2027-01-01T14:59:36+08:00",
       "feasibility": {
         "score": 64,
         "level": "medium",
@@ -209,10 +209,10 @@
         "total": 7,
         "cut": 0,
         "done": 1,
-        "inProgress": 1,
+        "inProgress": 2,
         "blocked": 0,
-        "todo": 5,
-        "progress": 26,
+        "todo": 4,
+        "progress": 34,
         "openBlockers": 1
       }
     },
@@ -448,14 +448,14 @@
       "id": "B-03",
       "milestone": "D1",
       "title": "搭建重构前后同题双盲评测题库与基线样本",
-      "status": "todo",
-      "progress": 0,
-      "feasibility": 82,
+      "status": "in_progress",
+      "progress": 60,
+      "feasibility": 88,
       "dependsOn": [
         "B-01"
       ],
       "acceptance": "覆盖美站、英/德非美站、合规正负样本、1688 货源及 20-30 组同原图生图/视频样本",
-      "note": "",
+      "note": "已完成 65 题双盲评测题库（docs/eval/b03-blind-eval-suite.json：美站 10 + 非美英德日 9 + 合规正负样本 15 + 1688 货源 6 + 25 组真实 dev 电商原图多模态），正在采集 dev 老链路基线样本",
       "laneId": "lane-b"
     },
     {
@@ -683,6 +683,23 @@
     }
   ],
   "updates": [
+    {
+      "id": "20270101-145936-lane-b-task",
+      "timestamp": "2027-01-01T14:59:36+08:00",
+      "laneId": "lane-b",
+      "author": "王炜",
+      "kind": "task",
+      "summary": "更新任务 B-03：in_progress（60%） - 已完成 65 题双盲评测题库（docs/eval/b03-blind-eval-suite.json：美站 10 + 非美英德日 9 + 合规正负样本 15 + 1688 货源 6 + 25 组真实 dev 电商原图多模态），正在采集 dev 老链路基线样本",
+      "completed": [],
+      "next": [],
+      "blockersAdded": [],
+      "blockersResolved": [],
+      "feasibility": {
+        "score": 88,
+        "level": "high",
+        "rationale": ""
+      }
+    },
     {
       "id": "20270101-145931-lane-b-task",
       "timestamp": "2027-01-01T14:59:31+08:00",
@@ -1224,6 +1241,14 @@
       "overall": 92,
       "author": "王炜",
       "summary": "更新任务 B-02：done（100%） - 已完成 services/toolhub/resources/overrides/*.yaml 10 份域级精修配置（覆盖 131 项中台能力，启用 122 项含 7 raw_only，暂关闭 9 项故障/重复占位，零禁用供应商词，每叶子域<=20，复用 13 种子 pricingKey）；同步补齐多平台 scopes 透传、LEGACY_UK_LOWER (uk) 站点码与数组站点码转换及 dataplatform 并发信号量；loader_test/isolation_gate_test 全绿，dev 真实沙盒 15/15 PASS（含空串剥离、UK/GB/uk 转换、1688 故障分片拦截与 gpt-image-2 生图通路）。"
+    },
+    {
+      "timestamp": "2027-01-01T14:59:36+08:00",
+      "laneId": "lane-b",
+      "score": 88,
+      "overall": 90,
+      "author": "王炜",
+      "summary": "更新任务 B-03：in_progress（60%） - 已完成 65 题双盲评测题库（docs/eval/b03-blind-eval-suite.json：美站 10 + 非美英德日 9 + 合规正负样本 15 + 1688 货源 6 + 25 组真实 dev 电商原图多模态），正在采集 dev 老链路基线样本"
     }
   ]
 }

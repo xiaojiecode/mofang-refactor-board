@@ -1,7 +1,7 @@
 {
   "laneId": "lane-b",
   "owner": "王炜",
-  "updatedAt": "2027-01-01T14:59:31+08:00",
+  "updatedAt": "2027-01-01T14:59:36+08:00",
   "feasibility": {
     "score": 64,
     "level": "medium",
@@ -37,14 +37,14 @@
       "id": "B-03",
       "milestone": "D1",
       "title": "搭建重构前后同题双盲评测题库与基线样本",
-      "status": "todo",
-      "progress": 0,
-      "feasibility": 82,
+      "status": "in_progress",
+      "progress": 60,
+      "feasibility": 88,
       "dependsOn": [
         "B-01"
       ],
       "acceptance": "覆盖美站、英/德非美站、合规正负样本、1688 货源及 20-30 组同原图生图/视频样本",
-      "note": ""
+      "note": "已完成 65 题双盲评测题库（docs/eval/b03-blind-eval-suite.json：美站 10 + 非美英德日 9 + 合规正负样本 15 + 1688 货源 6 + 25 组真实 dev 电商原图多模态），正在采集 dev 老链路基线样本"
     },
     {
       "id": "B-04",
