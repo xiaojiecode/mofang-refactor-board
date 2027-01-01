@@ -1,7 +1,7 @@
 {
   "laneId": "lane-b",
   "owner": "王炜",
-  "updatedAt": "2026-12-31T18:16:05+08:00",
+  "updatedAt": "2027-01-01T14:44:24+08:00",
   "feasibility": {
     "score": 64,
     "level": "medium",
@@ -23,15 +23,15 @@
       "id": "B-02",
       "milestone": "D1",
       "title": "补齐中台精修覆盖配置（overrides/*.yaml）并通过沙盒实测",
-      "status": "todo",
-      "progress": 0,
-      "feasibility": 72,
+      "status": "in_progress",
+      "progress": 10,
+      "feasibility": 78,
       "dependsOn": [
         "B-01",
         "A-02"
       ],
       "acceptance": "全量可用中台能力配齐中文摘要/useWhen/avoidWhen/platforms/siteFormat/effectMode/pricingKey，沙盒调用零空串报错",
-      "note": ""
+      "note": "已拉取最新 1702d5e4d 并完成方案澄清与执行计划落盘，开始补齐 toolhub scopes/uk-lower/并发限流并生成分域 overrides/*.yaml"
     },
     {
       "id": "B-03",

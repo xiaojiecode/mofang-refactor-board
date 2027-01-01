@@ -1,0 +1,17 @@
+{
+  "id": "20270101-144424-lane-b-task",
+  "timestamp": "2027-01-01T14:44:24+08:00",
+  "laneId": "lane-b",
+  "author": "王炜",
+  "kind": "task",
+  "summary": "更新任务 B-02：in_progress（10%） - 已拉取最新 1702d5e4d 并完成方案澄清与执行计划落盘，开始补齐 toolhub scopes/uk-lower/并发限流并生成分域 overrides/*.yaml",
+  "completed": [],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": [],
+  "feasibility": {
+    "score": 78,
+    "level": "medium",
+    "rationale": ""
+  }
+}
