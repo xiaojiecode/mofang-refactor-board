@@ -1,0 +1,17 @@
+{
+  "id": "20270101-150601-lane-b-task",
+  "timestamp": "2027-01-01T15:06:01+08:00",
+  "laneId": "lane-b",
+  "author": "王炜",
+  "kind": "task",
+  "summary": "更新任务 B-03：in_progress（85%） - 已完成 65 题双盲评测题库（docs/eval/b03-blind-eval-suite.json：美站 10 + 非美英德日 9 + 合规正负样本 15 + 1688 货源 6 + 25 组 dev 真实电商原图多模态）、老链路基线采集（docs/eval/b03-legacy-baseline.json，26/65 直调落盘，平均字段饱满度 87.6%，其中合规正负样本 15/15 全绿：召回 8/8、误报 0/7，1688 6/6 全绿，美站核心 5/5 全绿）及离线 A/B 双盲评测工作台（在线查看：https://xiaojiecode.github.io/mofang-refactor-board/docs/b03-blind-eval-workbench.html ）。未覆盖项：dev 老 FastMoss 凭据过期(4)、老 Aoxia 积分耗尽(3)、本地无 mediatask 异步后端及 FakeIP 导致 25 组老多模态基线产物待在 dev 集群内补跑一次。",
+  "completed": [],
+  "next": [],
+  "blockersAdded": [],
+  "blockersResolved": [],
+  "feasibility": {
+    "score": 90,
+    "level": "high",
+    "rationale": ""
+  }
+}
